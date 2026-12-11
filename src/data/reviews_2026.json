@@ -1,0 +1,245 @@
+{
+  "count": 12,
+  "top_badges": [
+    [
+      "Amazing problem solver",
+      12
+    ],
+    [
+      "Technically competent",
+      12
+    ],
+    [
+      "Constructive",
+      8
+    ],
+    [
+      "Insightful",
+      7
+    ],
+    [
+      "Amazing communicator",
+      7
+    ],
+    [
+      "Very motivational",
+      7
+    ],
+    [
+      "Positive attitude",
+      7
+    ],
+    [
+      "Approachable",
+      5
+    ],
+    [
+      "Professional",
+      5
+    ],
+    [
+      "Honest",
+      3
+    ]
+  ],
+  "reviews": [
+    {
+      "date": "November 06, 2026",
+      "author": "Mrunali Bhangale",
+      "flag": "🇬🇧",
+      "role": "Product Designer, Priority Pass",
+      "quote": "I had an outstanding experience with Elizabeth as my mentor. In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies. Her feedback was thoughtful and well-structured, and she went the extra mile by sharing relevant references and resources. I left with useful insights and would highly recommend her as a mentor.",
+      "badges": [
+        "Amazing problem solver",
+        "Technically competent",
+        "Constructive",
+        "Trustworthy",
+        "Approachable",
+        "Insightful"
+      ]
+    },
+    {
+      "date": "October 30, 2026",
+      "author": "Yichun Liu",
+      "flag": "🇺🇸",
+      "role": "Senior Experience Designer, J.P. Morgan Chase",
+      "quote": "Elizabeth is a great mentor. Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later. She is easy to talk to, which made our conversation open and honest, and the ideas we exchanged were really valuable. I am grateful for her time and guidance.",
+      "badges": [
+        "Amazing communicator",
+        "Very motivational",
+        "Amazing problem solver",
+        "Technically competent",
+        "Constructive",
+        "Mindful",
+        "Honest",
+        "Professional",
+        "Approachable"
+      ]
+    },
+    {
+      "date": "October 30, 2026",
+      "author": "Dora Kontha",
+      "flag": "🇩🇰",
+      "role": "",
+      "quote": "Elizabeth was thoughtful, professional and easy to talk to. I really valued our open, honest discussion and her fresh perspective on my portfolio. I came away with practical ideas and a lot to think about. Thank you so much!",
+      "badges": [
+        "Amazing communicator",
+        "Very motivational",
+        "Amazing problem solver",
+        "Technically competent",
+        "Constructive",
+        "Detail-oriented",
+        "Insightful",
+        "Professional",
+        "Honest"
+      ]
+    },
+    {
+      "date": "October 10, 2026",
+      "author": "Parvana Isgandarova",
+      "flag": "🇦🇿",
+      "role": "UX Researcher, Future Lab by PASHA Innovation",
+      "quote": "Elizabeth is a very supportive and encouraging mentor. She helped me gain confidence in my career goals, validated my aspirations, and shared constructive, actionable feedback on my portfolio and interview preparation. I really appreciated her honesty, practical advice, and encouragement. I left the session feeling more confident and motivated. Highly recommend her mentorship! :)",
+      "badges": [
+        "Amazing problem solver",
+        "Technically competent",
+        "Positive attitude",
+        "Insightful",
+        "Encouraging",
+        "Professional",
+        "Resourceful"
+      ]
+    },
+    {
+      "date": "October 09, 2026",
+      "author": "Edward T Chase",
+      "flag": "🇺🇸",
+      "role": "Lead UX/UI Designer, MoodShare LLC",
+      "quote": "Very insightful, honest and very understanding. Helped me getting a bigger picture on rooms of improvement and things I need to work on.",
+      "badges": [
+        "Technically competent",
+        "Amazing problem solver",
+        "Analytical",
+        "Positive attitude",
+        "Constructive",
+        "Encouraging"
+      ]
+    },
+    {
+      "date": "October 09, 2026",
+      "author": "Sarthak Sidharth Pany",
+      "flag": "🇮🇳",
+      "role": "UX designer, Incor Group",
+      "quote": "One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX. Thank you for your time Elizabeth.",
+      "badges": [
+        "Technically competent",
+        "Amazing problem solver",
+        "Constructive",
+        "Encouraging",
+        "Resourceful",
+        "Approachable"
+      ]
+    },
+    {
+      "date": "April 27, 2026",
+      "author": "Yashvardhan Bhardwaj",
+      "flag": "🇮🇳",
+      "role": "Senior User Experience Designer, JPMorganChase",
+      "quote": "I had an outstanding experience with my mentor. She provided amazing communication and problem-solving skills, offering detailed feedback that highlighted both my strengths and areas for improvement. Her expert knowledge and motivating guidance truly set me up for success, especially with the interview preparation guide she shared. I highly recommend booking a session with her.",
+      "badges": [
+        "Technically competent",
+        "Very motivational",
+        "Amazing communicator",
+        "Amazing problem solver",
+        "Positive attitude",
+        "Constructive",
+        "Mindful",
+        "Transparent"
+      ]
+    },
+    {
+      "date": "April 18, 2026",
+      "author": "Alexey Komarov",
+      "flag": "🇬🇧",
+      "role": "Product Design Leader, Tinkoff",
+      "quote": "Had an excellent call with Elizabeth. It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer’s portfolio right now, and which skills are worth focusing on. After the session, she also shared some useful materials. Would definitely recommend!",
+      "badges": [
+        "Technically competent",
+        "Very motivational",
+        "Amazing communicator",
+        "Amazing problem solver",
+        "Positive attitude",
+        "Tactful",
+        "Insightful",
+        "Professional",
+        "Honest"
+      ]
+    },
+    {
+      "date": "March 27, 2026",
+      "author": "Sourav",
+      "flag": "🇮🇳",
+      "role": "Lead Designer, Samsung R&D",
+      "quote": "Mentorship sessions with Elizabeth are always great! She is very friendly, approachable and shares a lot of valuable insights.",
+      "badges": [
+        "Amazing communicator",
+        "Very motivational",
+        "Amazing problem solver",
+        "Technically competent",
+        "Positive attitude",
+        "Constructive"
+      ]
+    },
+    {
+      "date": "March 23, 2026",
+      "author": "Kareem",
+      "flag": "🇪🇬",
+      "role": "Designer, FreeLancer",
+      "quote": "I had a great session with Eliabeth. She's really focused, precise, and insightful. Looking forward to meeting her again :)",
+      "badges": [
+        "Technically competent",
+        "Very motivational",
+        "Amazing communicator",
+        "Amazing problem solver",
+        "Analytical",
+        "Positive attitude",
+        "Insightful",
+        "Approachable"
+      ]
+    },
+    {
+      "date": "February 20, 2026",
+      "author": "Halyna Sabat",
+      "flag": "🇵🇱",
+      "role": "Product Designer, AltexSoft",
+      "quote": "Elizabeth is a wonderful mentor. I received answers to all my questions and even more. She provided me with a clear direction and the resources I need to achieve my goals. The session was incredibly helpful and filled with valuable insights",
+      "badges": [
+        "Technically competent",
+        "Very motivational",
+        "Amazing communicator",
+        "Amazing problem solver",
+        "Positive attitude",
+        "Insightful",
+        "Clear",
+        "Resourceful",
+        "Professional"
+      ]
+    },
+    {
+      "date": "January 09, 2026",
+      "author": "Anurag Shastri",
+      "flag": "🇮🇳",
+      "role": "Senior Product Designer, noon",
+      "quote": "Elizabeth's great! Probably one of the best mentors I've interacted with here!",
+      "badges": [
+        "Amazing problem solver",
+        "Technically competent",
+        "Constructive",
+        "Detail-oriented",
+        "Trustworthy",
+        "Approachable",
+        "Insightful"
+      ]
+    }
+  ]
+}

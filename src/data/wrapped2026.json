@@ -1,0 +1,6478 @@
+{
+  "meta": {
+    "year": 2026,
+    "theme": "Elizawrapped 2026",
+    "subtitle": "Off social media since Jan 2026 · New dog (Odin) · New flat · New job · 2007 Orange Point & Shoot",
+    "lastSynced": "2026-12-11",
+    "isYearEndFinal": false,
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1CxWyPhjLPEtT9DORKBm8OnAOsYjXXykFk5IU59BjBrc/edit"
+  },
+  "goals": [
+    {
+      "goal": "Maintain my mentorship commitment",
+      "status": "Yes",
+      "progress": "92 sessions / 3,030 mins YTD through Nov 28 (already surpassed 2025's 66 sessions!)",
+      "linkedTab": "Mentorship",
+      "storyAngle": "Compare sessions/countries vs 2025 (66 sessions, 15 countries)"
+    },
+    {
+      "goal": "Pass the UK driver's test and get a license",
+      "status": "No",
+      "progress": "Carrying into 2027!",
+      "linkedTab": "Goals & Milestones",
+      "storyAngle": "Great honest/relatable quiz answer ('Which goal did I fail?')"
+    },
+    {
+      "goal": "Get UK citizenship & passport",
+      "status": "WIP",
+      "progress": "Applying Dec 3, 2026 (awaiting decision into 2027)",
+      "linkedTab": "Travel / Events",
+      "storyAngle": "Tie-in with 'Days spent out of the UK' tracking"
+    },
+    {
+      "goal": "Read 50 books",
+      "status": "WIP",
+      "progress": "47 books / 21,573 pages as of Nov 28 — already beat 2025's page record (21,227), 3 books from 50!",
+      "linkedTab": "Books",
+      "storyAngle": "3-year trend (51 → 49 → 50?); Dec 31 'Careless People' bridge"
+    },
+    {
+      "goal": "Make more silly projects to share with friends",
+      "status": "Yes",
+      "progress": "Belgium murder mystery, QUILL, Grape Job, crafts & more",
+      "linkedTab": "Projects & Skills",
+      "storyAngle": "Highlight both digital builds and offline/analog creations"
+    }
+  ],
+  "lifeShifts": [
+    {
+      "date": "January 2026",
+      "milestone": "Disabled social media",
+      "category": "Intentionality",
+      "note": "Right after finishing 'Careless People' on Dec 31, 2025! Replaced scrolling with reading, making, and in-person time.",
+      "dataConnection": "Books, Projects, Events, Media"
+    },
+    {
+      "date": "Sep 2026",
+      "milestone": "Got a new dog (Odin)",
+      "category": "Life",
+      "note": "Odin joined the family in September 2026!",
+      "dataConnection": "Google Photos spike!"
+    },
+    {
+      "date": "Oct 2026",
+      "milestone": "Moved into a new flat",
+      "category": "Life",
+      "note": "Picked up keys & moved Oct 16–17, 2026",
+      "dataConnection": "Home projects / YouTube / Photos"
+    },
+    {
+      "date": "2026",
+      "milestone": "Started a new job",
+      "category": "Career",
+      "note": "Add start month / role shift if sharing",
+      "dataConnection": "Events / Skills"
+    },
+    {
+      "date": "May 2026",
+      "milestone": "Thrifted a 2007 Orange Point & Shoot camera",
+      "category": "Intentionality / Craft",
+      "note": "Changed how you think about tech & capturing memories",
+      "dataConnection": "Google Photos (camera EXIF split)"
+    },
+    {
+      "date": "Dec 3, 2026",
+      "milestone": "Submitted UK citizenship application",
+      "category": "Milestone",
+      "note": "Major milestone even if passport arrives in 2027",
+      "dataConnection": "Travel (days out of UK)"
+    }
+  ],
+  "books": {
+    "goal": 50,
+    "ytdCount": 50,
+    "csvLoaded": true,
+    "totalPages": 23350,
+    "yearlyComparison": [
+      {
+        "year": 2024,
+        "books": 51,
+        "pages": 19406
+      },
+      {
+        "year": 2025,
+        "books": 49,
+        "pages": 21227
+      },
+      {
+        "year": 2026,
+        "books": 50,
+        "pages": 23350,
+        "inProgress": true
+      }
+    ],
+    "carelessPeopleBridge": {
+      "title": "Careless People: A Cautionary Tale of Power, Greed, and Lost Idealism",
+      "author": "Sarah Wynn-Williams",
+      "dateRead": "2025-12-31",
+      "note": "Finished on Dec 31, 2025 — disabled social media the very next month."
+    },
+    "items": [
+      {
+        "title": "Everything Happens So Much",
+        "author": "Andrew Hunter Murray",
+        "myRating": null,
+        "avgRating": 3.97,
+        "dateRead": "",
+        "pages": 321,
+        "type": "Fiction",
+        "genre": "Science Fiction",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Angel Country",
+        "author": "Alex T. Singer",
+        "myRating": null,
+        "avgRating": 3.86,
+        "dateRead": "",
+        "pages": 448,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Words of Radiance (The Stormlight Archive, #2)",
+        "author": "Brandon Sanderson",
+        "myRating": 5.0,
+        "avgRating": 4.76,
+        "dateRead": "2026-11-30",
+        "pages": 1008,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Castles: A Fortified History of the World",
+        "author": "Dan Jones",
+        "myRating": 3.0,
+        "avgRating": 4.14,
+        "dateRead": "2026-11-22",
+        "pages": 416,
+        "type": "Non-fiction",
+        "genre": "History",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "A Court of Splintered Harmony (A Court of Thorns and Roses, #6)",
+        "author": "Sarah J. Maas",
+        "myRating": 2.0,
+        "avgRating": 3.79,
+        "dateRead": "2026-11-09",
+        "pages": 352,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "The Way of Kings (The Stormlight Archive, #1)",
+        "author": "Brandon Sanderson",
+        "myRating": 4.0,
+        "avgRating": 4.66,
+        "dateRead": "2026-10-29",
+        "pages": 1007,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Maintenance of Everything: Part One",
+        "author": "Stewart Brand",
+        "myRating": 4.0,
+        "avgRating": 3.94,
+        "dateRead": "2026-10-20",
+        "pages": 308,
+        "type": "Non-fiction",
+        "genre": "History",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Braver New World: The Countries Daring to Do Things Others Won't",
+        "author": "John Kampfner",
+        "myRating": 4.0,
+        "avgRating": 4.04,
+        "dateRead": "2026-10-10",
+        "pages": 387,
+        "type": "Non-fiction",
+        "genre": "Politics",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Squeeze Me (Skink #8)",
+        "author": "Carl Hiaasen",
+        "myRating": 4.0,
+        "avgRating": 4.03,
+        "dateRead": "2026-10-02",
+        "pages": 353,
+        "type": "Fiction",
+        "genre": "Mystery",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Time to Burn",
+        "author": "Ellery Lloyd",
+        "myRating": 4.0,
+        "avgRating": 3.98,
+        "dateRead": "2026-09-20",
+        "pages": 320,
+        "type": "Fiction",
+        "genre": "Thriller",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "The Feather Thief: Beauty, Obsession, and the Natural History Heist of the Century",
+        "author": "Kirk W. Johnson",
+        "myRating": 4.0,
+        "avgRating": 4.01,
+        "dateRead": "2026-09-13",
+        "pages": 336,
+        "type": "Non-fiction",
+        "genre": "True Crime",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Goldfinch (The Plated Prisoner, #6)",
+        "author": "Raven Kennedy",
+        "myRating": 3.0,
+        "avgRating": 4.26,
+        "dateRead": "2026-09-09",
+        "pages": 688,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "This Way Up: When Maps Go Wrong",
+        "author": "Mark Cooper-Jones",
+        "myRating": 4.0,
+        "avgRating": 4.01,
+        "dateRead": "2026-09-08",
+        "pages": 384,
+        "type": "Non-fiction",
+        "genre": "Geography",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "River of the Gods: Genius, Courage and Betrayal in the Search for the Source of the Nile",
+        "author": "Candice Millard",
+        "myRating": 4.0,
+        "avgRating": 3.84,
+        "dateRead": "2026-08-20",
+        "pages": 349,
+        "type": "Non-fiction",
+        "genre": "History",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Gold (The Plated Prisoner, #5)",
+        "author": "Raven Kennedy",
+        "myRating": 4.0,
+        "avgRating": 4.1,
+        "dateRead": "2026-08-20",
+        "pages": 674,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "All In",
+        "author": "Claire Powell",
+        "myRating": 3.0,
+        "avgRating": 3.64,
+        "dateRead": "2026-08-06",
+        "pages": 310,
+        "type": "Fiction",
+        "genre": "Contemporary",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "myRating": 4.0,
+        "avgRating": 3.81,
+        "dateRead": "2026-08-02",
+        "pages": 400,
+        "type": "Fiction",
+        "genre": "Historical Fiction",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Glow (The Plated Prisoner, #4)",
+        "author": "Raven Kennedy",
+        "myRating": 3.0,
+        "avgRating": 4.11,
+        "dateRead": "2026-07-29",
+        "pages": 738,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Eat Bitter: A Story About Guts, and Food",
+        "author": "Lydia Pang",
+        "myRating": 4.0,
+        "avgRating": 3.79,
+        "dateRead": "2026-07-21",
+        "pages": 288,
+        "type": "Non-fiction",
+        "genre": "Memoir",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Gleam (The Plated Prisoner, #3)",
+        "author": "Raven Kennedy",
+        "myRating": 4.0,
+        "avgRating": 4.36,
+        "dateRead": "2026-07-11",
+        "pages": 482,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Glint (The Plated Prisoner, #2)",
+        "author": "Raven Kennedy",
+        "myRating": 3.0,
+        "avgRating": 4.15,
+        "dateRead": "2026-07-06",
+        "pages": 401,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Gild (Plated Prisoner, #1)",
+        "author": "Raven Kennedy",
+        "myRating": 3.0,
+        "avgRating": 3.62,
+        "dateRead": "2026-07-04",
+        "pages": 681,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Look What You Made Me Do",
+        "author": "John Lanchester",
+        "myRating": 4.0,
+        "avgRating": 3.39,
+        "dateRead": "2026-06-25",
+        "pages": 304,
+        "type": "Fiction",
+        "genre": "Thriller",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "The Green Ages: Medieval Innovations in Sustainability",
+        "author": "Annette Kehnel",
+        "myRating": 3.0,
+        "avgRating": 3.54,
+        "dateRead": "2026-06-20",
+        "pages": 352,
+        "type": "Non-fiction",
+        "genre": "History",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Sea of Ruin (Sea of Ruin, #1)",
+        "author": "Pam Godwin",
+        "myRating": 4.0,
+        "avgRating": 3.88,
+        "dateRead": "2026-06-18",
+        "pages": 467,
+        "type": "Fiction",
+        "genre": "Romance",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "This Is How You Lose the Time War",
+        "author": "Amal El-Mohtar",
+        "myRating": 5.0,
+        "avgRating": 3.81,
+        "dateRead": "2026-06-12",
+        "pages": 209,
+        "type": "Fiction",
+        "genre": "Science Fiction",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Moderation",
+        "author": "Elaine Castillo",
+        "myRating": 4.0,
+        "avgRating": 3.42,
+        "dateRead": "2026-06-10",
+        "pages": 320,
+        "type": "Fiction",
+        "genre": "Literary Fiction",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Fury Bound (The Wolves of Ruin, #2)",
+        "author": "Sable Sorensen",
+        "myRating": 4.0,
+        "avgRating": 3.95,
+        "dateRead": "2026-06-04",
+        "pages": 608,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Lucien",
+        "author": "J.R. Thornton",
+        "myRating": 4.0,
+        "avgRating": 3.52,
+        "dateRead": "2026-06-02",
+        "pages": 320,
+        "type": "Fiction",
+        "genre": "Thriller",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Hooked",
+        "author": "Asako Yuzuki",
+        "myRating": 4.0,
+        "avgRating": 3.46,
+        "dateRead": "2026-05-19",
+        "pages": 400,
+        "type": "Fiction",
+        "genre": "Thriller",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "The Empire of Gold (The Daevabad Trilogy, #3)",
+        "author": "S.A. Chakraborty",
+        "myRating": 5.0,
+        "avgRating": 4.49,
+        "dateRead": "2026-05-13",
+        "pages": 766,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "The Kingdom of Copper (The Daevabad Trilogy, #2)",
+        "author": "S.A. Chakraborty",
+        "myRating": 5.0,
+        "avgRating": 4.38,
+        "dateRead": "2026-05-02",
+        "pages": 625,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "A World Appears: A Journey into Consciousness",
+        "author": "Michael Pollan",
+        "myRating": 3.0,
+        "avgRating": 3.98,
+        "dateRead": "2026-04-19",
+        "pages": 320,
+        "type": "Non-fiction",
+        "genre": "Science",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "The City of Brass (The Daevabad Trilogy, #1)",
+        "author": "S.A. Chakraborty",
+        "myRating": 4.0,
+        "avgRating": 4.13,
+        "dateRead": "2026-04-14",
+        "pages": 532,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Dark Sisters",
+        "author": "Kristi DeMeester",
+        "myRating": 4.0,
+        "avgRating": 3.79,
+        "dateRead": "2026-04-08",
+        "pages": 326,
+        "type": "Fiction",
+        "genre": "Horror",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Ocean: Earth's Last Wilderness",
+        "author": "David Attenborough",
+        "myRating": 5.0,
+        "avgRating": 4.41,
+        "dateRead": "2026-04-06",
+        "pages": 400,
+        "type": "Non-fiction",
+        "genre": "Science",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Useful Not True",
+        "author": "Derek Sivers",
+        "myRating": 5.0,
+        "avgRating": 4.3,
+        "dateRead": "2026-03-29",
+        "pages": 106,
+        "type": "Non-fiction",
+        "genre": "Philosophy",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Assassin's Fate (The Fitz and the Fool, #3)",
+        "author": "Robin Hobb",
+        "myRating": 5.0,
+        "avgRating": 4.67,
+        "dateRead": "2026-03-28",
+        "pages": 847,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Superfan",
+        "author": "Jenny Tinghui Zhang",
+        "myRating": 4.0,
+        "avgRating": 3.48,
+        "dateRead": "2026-03-25",
+        "pages": 320,
+        "type": "Fiction",
+        "genre": "Contemporary",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Concorde: The Thrilling Account of History's Most Extraordinary Airliner",
+        "author": "Mike Bannister",
+        "myRating": 4.0,
+        "avgRating": 4.5,
+        "dateRead": "2026-03-13",
+        "pages": 464,
+        "type": "Non-fiction",
+        "genre": "History",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Fool's Quest (The Fitz and the Fool, #2)",
+        "author": "Robin Hobb",
+        "myRating": 5.0,
+        "avgRating": 4.54,
+        "dateRead": "2026-03-11",
+        "pages": 757,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Fool's Assassin (The Fitz and the Fool, #1)",
+        "author": "Robin Hobb",
+        "myRating": 3.0,
+        "avgRating": 4.44,
+        "dateRead": "2026-03-05",
+        "pages": 706,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "May We Feed the King",
+        "author": "Rebecca Perry",
+        "myRating": 5.0,
+        "avgRating": 3.7,
+        "dateRead": "2026-02-14",
+        "pages": 263,
+        "type": "Fiction",
+        "genre": "Historical Fiction",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "Blood of Dragons (Rain Wild Chronicles, #4)",
+        "author": "Robin Hobb",
+        "myRating": 3.0,
+        "avgRating": 4.19,
+        "dateRead": "2026-02-08",
+        "pages": 448,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Before I Forget",
+        "author": "Tory Henwood Hoen",
+        "myRating": 4.0,
+        "avgRating": 4.16,
+        "dateRead": "2026-02-02",
+        "pages": 274,
+        "type": "Fiction",
+        "genre": "Contemporary",
+        "series": false,
+        "publishedYear": 0
+      },
+      {
+        "title": "City of Dragons (Rain Wild Chronicles, #3)",
+        "author": "Robin Hobb",
+        "myRating": 4.0,
+        "avgRating": 4.1,
+        "dateRead": "2026-01-30",
+        "pages": 334,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Dragon Haven (Rain Wild Chronicles, #2)",
+        "author": "Robin Hobb",
+        "myRating": 4.0,
+        "avgRating": 4.1,
+        "dateRead": "2026-01-21",
+        "pages": 508,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "The Dragon Keeper (Rain Wild Chronicles, #1)",
+        "author": "Robin Hobb",
+        "myRating": 3.0,
+        "avgRating": 3.96,
+        "dateRead": "2026-01-16",
+        "pages": 553,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Fool's Fate (Tawny Man, #3)",
+        "author": "Robin Hobb",
+        "myRating": 4.0,
+        "avgRating": 4.52,
+        "dateRead": "2026-01-05",
+        "pages": 914,
+        "type": "Fiction",
+        "genre": "Fantasy",
+        "series": true,
+        "publishedYear": 0
+      },
+      {
+        "title": "Television",
+        "author": "Lauren Rothery",
+        "myRating": 2.0,
+        "avgRating": 2.99,
+        "dateRead": "2026-01-05",
+        "pages": 256,
+        "type": "Fiction",
+        "genre": "Literary Fiction",
+        "series": false,
+        "publishedYear": 0
+      }
+    ]
+  },
+  "mentorship": {
+    "ytd": {
+      "minutes": 3030.0,
+      "sessions": 92.0,
+      "uniqueDesigners": 38.0,
+      "countriesCount": null,
+      "notes": {
+        "minutes": "YTD via Calendar through Nov 28 (50.5 hrs; +60m scheduled Dec) — verify w/ ADPList",
+        "sessions": "YTD via Calendar through Nov 28 (94 incl. Dec) — verify w/ ADPList",
+        "uniqueDesigners": "YTD unique mentees via Calendar — verify w/ ADPList",
+        "countriesCount": "At least 7 in 2026 reviews (UK, US, IN, DK, AZ, EG, PL) — pull full count from ADPList"
+      }
+    },
+    "baseline2025": {
+      "minutes": 1980,
+      "sessions": 66,
+      "uniqueDesigners": 40,
+      "countriesCount": 15
+    },
+    "topics": [
+      {
+        "topic": "Portfolio reviews & case studies",
+        "frequency": "Top theme (2026 reviews)",
+        "takeaway": "Personal brand, case study clarity & what actually matters in UX portfolios right now"
+      },
+      {
+        "topic": "Interview prep & breaking into FAANG",
+        "frequency": "Frequent theme",
+        "takeaway": "Actionable feedback, interview prep guide & QUILL bot"
+      },
+      {
+        "topic": "Career transitions & direction",
+        "frequency": "Frequent theme",
+        "takeaway": "Validating career goals, prioritizing skills & breaking into UX"
+      },
+      {
+        "topic": "Live meeting notes & resources",
+        "frequency": "Highlighted across reviews",
+        "takeaway": "Mentees repeatedly praised live action reports & Elizabeth's UX Toolkit"
+      }
+    ],
+    "topBadges": [
+      {
+        "badge": "Amazing problem solver",
+        "count": 12
+      },
+      {
+        "badge": "Technically competent",
+        "count": 12
+      },
+      {
+        "badge": "Constructive",
+        "count": 8
+      },
+      {
+        "badge": "Insightful",
+        "count": 7
+      },
+      {
+        "badge": "Amazing communicator",
+        "count": 7
+      },
+      {
+        "badge": "Very motivational",
+        "count": 7
+      },
+      {
+        "badge": "Positive attitude",
+        "count": 7
+      },
+      {
+        "badge": "Approachable",
+        "count": 5
+      },
+      {
+        "badge": "Professional",
+        "count": 5
+      },
+      {
+        "badge": "Honest",
+        "count": 3
+      }
+    ],
+    "reviews": [
+      {
+        "date": "November 06, 2026",
+        "author": "Mrunali Bhangale",
+        "flag": "🇬🇧",
+        "role": "Product Designer, Priority Pass",
+        "quote": "I had an outstanding experience with Elizabeth as my mentor. In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies. Her feedback was thoughtful and well-structured, and she went the extra mile by sharing relevant references and resources. I left with useful insights and would highly recommend her as a mentor.",
+        "badges": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Constructive",
+          "Trustworthy",
+          "Approachable",
+          "Insightful"
+        ]
+      },
+      {
+        "date": "October 30, 2026",
+        "author": "Yichun Liu",
+        "flag": "🇺🇸",
+        "role": "Senior Experience Designer, J.P. Morgan Chase",
+        "quote": "Elizabeth is a great mentor. Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later. She is easy to talk to, which made our conversation open and honest, and the ideas we exchanged were really valuable. I am grateful for her time and guidance.",
+        "badges": [
+          "Amazing communicator",
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent",
+          "Constructive",
+          "Mindful",
+          "Honest",
+          "Professional",
+          "Approachable"
+        ]
+      },
+      {
+        "date": "October 30, 2026",
+        "author": "Dora Kontha",
+        "flag": "🇩🇰",
+        "role": "",
+        "quote": "Elizabeth was thoughtful, professional and easy to talk to. I really valued our open, honest discussion and her fresh perspective on my portfolio. I came away with practical ideas and a lot to think about. Thank you so much!",
+        "badges": [
+          "Amazing communicator",
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent",
+          "Constructive",
+          "Detail-oriented",
+          "Insightful",
+          "Professional",
+          "Honest"
+        ]
+      },
+      {
+        "date": "October 10, 2026",
+        "author": "Parvana Isgandarova",
+        "flag": "🇦🇿",
+        "role": "UX Researcher, Future Lab by PASHA Innovation",
+        "quote": "Elizabeth is a very supportive and encouraging mentor. She helped me gain confidence in my career goals, validated my aspirations, and shared constructive, actionable feedback on my portfolio and interview preparation. I really appreciated her honesty, practical advice, and encouragement. I left the session feeling more confident and motivated. Highly recommend her mentorship! :)",
+        "badges": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Positive attitude",
+          "Insightful",
+          "Encouraging",
+          "Professional",
+          "Resourceful"
+        ]
+      },
+      {
+        "date": "October 09, 2026",
+        "author": "Edward T Chase",
+        "flag": "🇺🇸",
+        "role": "Lead UX/UI Designer, MoodShare LLC",
+        "quote": "Very insightful, honest and very understanding. Helped me getting a bigger picture on rooms of improvement and things I need to work on.",
+        "badges": [
+          "Technically competent",
+          "Amazing problem solver",
+          "Analytical",
+          "Positive attitude",
+          "Constructive",
+          "Encouraging"
+        ]
+      },
+      {
+        "date": "October 09, 2026",
+        "author": "Sarthak Sidharth Pany",
+        "flag": "🇮🇳",
+        "role": "UX designer, Incor Group",
+        "quote": "One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX. Thank you for your time Elizabeth.",
+        "badges": [
+          "Technically competent",
+          "Amazing problem solver",
+          "Constructive",
+          "Encouraging",
+          "Resourceful",
+          "Approachable"
+        ]
+      },
+      {
+        "date": "April 27, 2026",
+        "author": "Yashvardhan Bhardwaj",
+        "flag": "🇮🇳",
+        "role": "Senior User Experience Designer, JPMorganChase",
+        "quote": "I had an outstanding experience with my mentor. She provided amazing communication and problem-solving skills, offering detailed feedback that highlighted both my strengths and areas for improvement. Her expert knowledge and motivating guidance truly set me up for success, especially with the interview preparation guide she shared. I highly recommend booking a session with her.",
+        "badges": [
+          "Technically competent",
+          "Very motivational",
+          "Amazing communicator",
+          "Amazing problem solver",
+          "Positive attitude",
+          "Constructive",
+          "Mindful",
+          "Transparent"
+        ]
+      },
+      {
+        "date": "April 18, 2026",
+        "author": "Alexey Komarov",
+        "flag": "🇬🇧",
+        "role": "Product Design Leader, Tinkoff",
+        "quote": "Had an excellent call with Elizabeth. It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer’s portfolio right now, and which skills are worth focusing on. After the session, she also shared some useful materials. Would definitely recommend!",
+        "badges": [
+          "Technically competent",
+          "Very motivational",
+          "Amazing communicator",
+          "Amazing problem solver",
+          "Positive attitude",
+          "Tactful",
+          "Insightful",
+          "Professional",
+          "Honest"
+        ]
+      },
+      {
+        "date": "March 27, 2026",
+        "author": "Sourav",
+        "flag": "🇮🇳",
+        "role": "Lead Designer, Samsung R&D",
+        "quote": "Mentorship sessions with Elizabeth are always great! She is very friendly, approachable and shares a lot of valuable insights.",
+        "badges": [
+          "Amazing communicator",
+          "Very motivational",
+          "Amazing problem solver",
+          "Technically competent",
+          "Positive attitude",
+          "Constructive"
+        ]
+      },
+      {
+        "date": "March 23, 2026",
+        "author": "Kareem",
+        "flag": "🇪🇬",
+        "role": "Designer, FreeLancer",
+        "quote": "I had a great session with Eliabeth. She's really focused, precise, and insightful. Looking forward to meeting her again :)",
+        "badges": [
+          "Technically competent",
+          "Very motivational",
+          "Amazing communicator",
+          "Amazing problem solver",
+          "Analytical",
+          "Positive attitude",
+          "Insightful",
+          "Approachable"
+        ]
+      },
+      {
+        "date": "February 20, 2026",
+        "author": "Halyna Sabat",
+        "flag": "🇵🇱",
+        "role": "Product Designer, AltexSoft",
+        "quote": "Elizabeth is a wonderful mentor. I received answers to all my questions and even more. She provided me with a clear direction and the resources I need to achieve my goals. The session was incredibly helpful and filled with valuable insights",
+        "badges": [
+          "Technically competent",
+          "Very motivational",
+          "Amazing communicator",
+          "Amazing problem solver",
+          "Positive attitude",
+          "Insightful",
+          "Clear",
+          "Resourceful",
+          "Professional"
+        ]
+      },
+      {
+        "date": "January 09, 2026",
+        "author": "Anurag Shastri",
+        "flag": "🇮🇳",
+        "role": "Senior Product Designer, noon",
+        "quote": "Elizabeth's great! Probably one of the best mentors I've interacted with here!",
+        "badges": [
+          "Amazing problem solver",
+          "Technically competent",
+          "Constructive",
+          "Detail-oriented",
+          "Trustworthy",
+          "Approachable",
+          "Insightful"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "QUILL (UX Interview Logic & Learning)",
+      "slug": "quill-ux-interview-logic-learning",
+      "category": "Digital / AI",
+      "date": "Feb 2026",
+      "skills": "Interactive bot design, AI prototyping",
+      "sharedWith": "UX Mentees / Public",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/quip-qualitative-ux-interview-prep",
+      "notes": "Helps UXers prep for interviews",
+      "image": "/projects/quill-ux-interview-logic-learning.jpg",
+      "gallery": null
+    },
+    {
+      "name": "Grape Job (Global Wine Production Viz)",
+      "slug": "grape-job-global-wine-production-viz",
+      "category": "Data Viz",
+      "date": "Mar 2026",
+      "skills": "Data visualization, chart recreation",
+      "sharedWith": "Friends / Public",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/grape-job",
+      "notes": "Friend challenge",
+      "image": "/projects/grape-job-global-wine-production-viz.jpg",
+      "gallery": null
+    },
+    {
+      "name": "Orange Point & Shoot",
+      "slug": "orange-point-shoot",
+      "category": "Photography / Analog",
+      "date": "May 2026",
+      "skills": "2007 digicam workflow, intentional photography",
+      "sharedWith": "Public",
+      "status": "Ongoing",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/orange-point-amp-shoot",
+      "notes": "Thrifted 2007 camera",
+      "image": "/projects/orange-point-shoot.jpg",
+      "gallery": null
+    },
+    {
+      "name": "SXSW London 2026 Takeaways",
+      "slug": "sxsw-london-2026-takeaways",
+      "category": "Writing / Event",
+      "date": "Jun 2026",
+      "skills": "Synthesis, public reflection",
+      "sharedWith": "UX Community / Public",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/takeaways-from-sxsw-london-2026",
+      "notes": "Conference takeaways",
+      "image": "/projects/sxsw-london-2026-takeaways.jpg",
+      "gallery": null
+    },
+    {
+      "name": "Belgium Scavenger Hunt & Murder Mystery",
+      "slug": "belgium-scavenger-hunt-murder-mystery",
+      "category": "Game / In-Person",
+      "date": "2026-06-26",
+      "skills": "Game design, puzzle writing, hosting",
+      "sharedWith": "Friends",
+      "status": "Shipped",
+      "link": "",
+      "notes": "In-person game for friends in Belgium",
+      "image": "/projects/belgium-scavenger-hunt-murder-mystery/09.jpg",
+      "gallery": {
+        "slug": "belgium-scavenger-hunt-murder-mystery",
+        "cover": "/projects/belgium-scavenger-hunt-murder-mystery/09.jpg",
+        "coverJpg": "/projects/belgium-scavenger-hunt-murder-mystery.jpg",
+        "photoCount": 9,
+        "startDate": "2026-06-22",
+        "endDate": "2026-06-29",
+        "dateRangeLabel": "Jun 22 – Jun 29",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/01.jpg",
+            "origName": "PXL_20260622_105342397.jpg",
+            "takenAt": "2026-06-22T11:53:42",
+            "dateShort": "Jun 22",
+            "dateLabel": "Jun 22, 2026 · 11:53",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/02.jpg",
+            "origName": "PXL_20260622_131138136.jpg",
+            "takenAt": "2026-06-22T14:11:38",
+            "dateShort": "Jun 22",
+            "dateLabel": "Jun 22, 2026 · 14:11",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/03.jpg",
+            "origName": "DSC00974.JPG",
+            "takenAt": "2026-06-22T17:27:40",
+            "dateShort": "Jun 22",
+            "dateLabel": "Jun 22, 2026 · 17:27",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/04.jpg",
+            "origName": "PXL_20260622_172343814.jpg",
+            "takenAt": "2026-06-22T18:23:43",
+            "dateShort": "Jun 22",
+            "dateLabel": "Jun 22, 2026 · 18:23",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/05.jpg",
+            "origName": "PXL_20260625_203755391.jpg",
+            "takenAt": "2026-06-25T21:37:55",
+            "dateShort": "Jun 25",
+            "dateLabel": "Jun 25, 2026 · 21:37",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/06.jpg",
+            "origName": "DSC00977.JPG",
+            "takenAt": "2026-06-26T07:12:15",
+            "dateShort": "Jun 26",
+            "dateLabel": "Jun 26, 2026 · 07:12",
+            "width": 1365,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/07.jpg",
+            "origName": "PXL_20260628_092807803.jpg",
+            "takenAt": "2026-06-28T11:28:07",
+            "dateShort": "Jun 28",
+            "dateLabel": "Jun 28, 2026 · 11:28",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/08.jpg",
+            "origName": "PXL_20260628_205143211.jpg",
+            "takenAt": "2026-06-28T22:51:43",
+            "dateShort": "Jun 28",
+            "dateLabel": "Jun 28, 2026 · 22:51",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/belgium-scavenger-hunt-murder-mystery/09.jpg",
+            "origName": "PXL_20260629_075731852.MP.jpg",
+            "takenAt": "2026-06-29T09:57:31",
+            "dateShort": "Jun 29",
+            "dateLabel": "Jun 29, 2026 · 09:57",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hand & Lock: Embroidery Class",
+      "slug": "hand-lock-embroidery-class",
+      "category": "Sewing & Embroidery",
+      "date": "2026-03-20",
+      "skills": "Hand embroidery foundations",
+      "sharedWith": "Personal / Friends",
+      "status": "Completed",
+      "link": "Hand & Lock, London",
+      "notes": "Beetle embroidery class at Hand & Lock (Mar 20–21, 9 progress photos)",
+      "image": "/projects/hand-lock-embroidery-class/09.jpg",
+      "gallery": {
+        "slug": "hand-lock-embroidery-class",
+        "cover": "/projects/hand-lock-embroidery-class/09.jpg",
+        "coverJpg": "/projects/hand-lock-embroidery-class.jpg",
+        "photoCount": 9,
+        "startDate": "2026-03-20",
+        "endDate": "2026-03-21",
+        "dateRangeLabel": "Mar 20 – Mar 21",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/hand-lock-embroidery-class/01.jpg",
+            "origName": "PXL_20260320_100349103.jpg",
+            "takenAt": "2026-03-20T10:03:49",
+            "dateShort": "Mar 20",
+            "dateLabel": "Mar 20, 2026 · 10:03",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/hand-lock-embroidery-class/02.jpg",
+            "origName": "PXL_20260320_102953569.jpg",
+            "takenAt": "2026-03-20T10:29:53",
+            "dateShort": "Mar 20",
+            "dateLabel": "Mar 20, 2026 · 10:29",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/hand-lock-embroidery-class/03.jpg",
+            "origName": "PXL_20260320_120150372.jpg",
+            "takenAt": "2026-03-20T12:01:50",
+            "dateShort": "Mar 20",
+            "dateLabel": "Mar 20, 2026 · 12:01",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/hand-lock-embroidery-class/04.jpg",
+            "origName": "PXL_20260320_152334248.jpg",
+            "takenAt": "2026-03-20T15:23:34",
+            "dateShort": "Mar 20",
+            "dateLabel": "Mar 20, 2026 · 15:23",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/hand-lock-embroidery-class/05.jpg",
+            "origName": "PXL_20260320_160607189.jpg",
+            "takenAt": "2026-03-20T16:06:07",
+            "dateShort": "Mar 20",
+            "dateLabel": "Mar 20, 2026 · 16:06",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/hand-lock-embroidery-class/06.jpg",
+            "origName": "PXL_20260321_103058345.jpg",
+            "takenAt": "2026-03-21T10:30:58",
+            "dateShort": "Mar 21",
+            "dateLabel": "Mar 21, 2026 · 10:30",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/hand-lock-embroidery-class/07.jpg",
+            "origName": "PXL_20260321_170702510.jpg",
+            "takenAt": "2026-03-21T17:07:02",
+            "dateShort": "Mar 21",
+            "dateLabel": "Mar 21, 2026 · 17:07",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/hand-lock-embroidery-class/08.jpg",
+            "origName": "PXL_20260321_174641297.jpg",
+            "takenAt": "2026-03-21T17:46:41",
+            "dateShort": "Mar 21",
+            "dateLabel": "Mar 21, 2026 · 17:46",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/hand-lock-embroidery-class/09.jpg",
+            "origName": "PXL_20260321_174645987.jpg",
+            "takenAt": "2026-03-21T17:46:45",
+            "dateShort": "Mar 21",
+            "dateLabel": "Mar 21, 2026 · 17:46",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hand & Lock: Classical Monogramming",
+      "slug": "hand-lock-classical-monogramming",
+      "category": "Sewing & Embroidery",
+      "date": "2026-07-18",
+      "skills": "Classical monogramming & stitch precision",
+      "sharedWith": "Personal / Friends",
+      "status": "Completed",
+      "link": "Hand & Lock, London",
+      "notes": "Pulled from Google Calendar",
+      "image": "/projects/hand-lock-classical-monogramming/04.jpg",
+      "gallery": {
+        "slug": "hand-lock-classical-monogramming",
+        "cover": "/projects/hand-lock-classical-monogramming/04.jpg",
+        "coverJpg": "/projects/hand-lock-classical-monogramming.jpg",
+        "photoCount": 4,
+        "startDate": "2026-07-18",
+        "endDate": "2026-07-19",
+        "dateRangeLabel": "Jul 18 – Jul 19",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/hand-lock-classical-monogramming/01.jpg",
+            "origName": "PXL_20260718_093052337.MP.jpg",
+            "takenAt": "2026-07-18T10:30:52",
+            "dateShort": "Jul 18",
+            "dateLabel": "Jul 18, 2026 · 10:30",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/hand-lock-classical-monogramming/02.jpg",
+            "origName": "PXL_20260719_104116286.jpg",
+            "takenAt": "2026-07-19T11:41:16",
+            "dateShort": "Jul 19",
+            "dateLabel": "Jul 19, 2026 · 11:41",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/hand-lock-classical-monogramming/03.jpg",
+            "origName": "PXL_20260719_143517548.jpg",
+            "takenAt": "2026-07-19T15:35:17",
+            "dateShort": "Jul 19",
+            "dateLabel": "Jul 19, 2026 · 15:35",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/hand-lock-classical-monogramming/04.jpg",
+            "origName": "PXL_20260719_151839974.jpg",
+            "takenAt": "2026-07-19T16:18:39",
+            "dateShort": "Jul 19",
+            "dateLabel": "Jul 19, 2026 · 16:18",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hand & Lock: Floral Painting (Embroidery)",
+      "slug": "hand-lock-floral-painting-embroidery",
+      "category": "Sewing & Embroidery",
+      "date": "2026-10-03",
+      "skills": "Thread painting & floral shading (2-day workshop)",
+      "sharedWith": "Personal / Friends",
+      "status": "Completed",
+      "link": "Hand & Lock, London",
+      "notes": "Oct 3–4 workshop (Google Calendar)",
+      "image": "/projects/hand-lock-floral-painting-embroidery/11.jpg",
+      "gallery": {
+        "slug": "hand-lock-floral-painting-embroidery",
+        "cover": "/projects/hand-lock-floral-painting-embroidery/11.jpg",
+        "coverJpg": "/projects/hand-lock-floral-painting-embroidery.jpg",
+        "photoCount": 11,
+        "startDate": "2026-10-03",
+        "endDate": "2026-10-04",
+        "dateRangeLabel": "Oct 3 – Oct 4",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/hand-lock-floral-painting-embroidery/01.jpg",
+            "origName": "PXL_20261003_092628013.jpg",
+            "takenAt": "2026-10-03T10:26:28",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 10:26",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/hand-lock-floral-painting-embroidery/02.jpg",
+            "origName": "PXL_20261003_100512340.jpg",
+            "takenAt": "2026-10-03T11:05:12",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 11:05",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/hand-lock-floral-painting-embroidery/03.jpg",
+            "origName": "PXL_20261003_103334604.jpg",
+            "takenAt": "2026-10-03T11:33:34",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 11:33",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/hand-lock-floral-painting-embroidery/04.jpg",
+            "origName": "PXL_20261003_103338800.jpg",
+            "takenAt": "2026-10-03T11:33:38",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 11:33",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/hand-lock-floral-painting-embroidery/05.jpg",
+            "origName": "PXL_20261003_132857551.jpg",
+            "takenAt": "2026-10-03T14:28:57",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 14:28",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/hand-lock-floral-painting-embroidery/06.jpg",
+            "origName": "PXL_20261003_152356395.jpg",
+            "takenAt": "2026-10-03T16:23:56",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 16:23",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/hand-lock-floral-painting-embroidery/07.jpg",
+            "origName": "PXL_20261003_152403550.jpg",
+            "takenAt": "2026-10-03T16:24:03",
+            "dateShort": "Oct 3",
+            "dateLabel": "Oct 3, 2026 · 16:24",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/hand-lock-floral-painting-embroidery/08.jpg",
+            "origName": "PXL_20261004_112008230.jpg",
+            "takenAt": "2026-10-04T12:20:08",
+            "dateShort": "Oct 4",
+            "dateLabel": "Oct 4, 2026 · 12:20",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/hand-lock-floral-painting-embroidery/09.jpg",
+            "origName": "PXL_20261004_152835780.jpg",
+            "takenAt": "2026-10-04T16:28:35",
+            "dateShort": "Oct 4",
+            "dateLabel": "Oct 4, 2026 · 16:28",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 10,
+            "src": "/projects/hand-lock-floral-painting-embroidery/10.jpg",
+            "origName": "PXL_20261004_152848610.jpg",
+            "takenAt": "2026-10-04T16:28:48",
+            "dateShort": "Oct 4",
+            "dateLabel": "Oct 4, 2026 · 16:28",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 11,
+            "src": "/projects/hand-lock-floral-painting-embroidery/11.jpg",
+            "origName": "PXL_20261004_152856955.jpg",
+            "takenAt": "2026-10-04T16:28:56",
+            "dateShort": "Oct 4",
+            "dateLabel": "Oct 4, 2026 · 16:28",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "PersonalMuseum",
+      "slug": "personalmuseum",
+      "category": "Digital / Web App",
+      "date": "2026-01-14",
+      "skills": "Personal collection curation & web prototyping",
+      "sharedWith": "Public",
+      "status": "Shipped",
+      "link": "https://github.com/elizabethrubel/PersonalMuseum",
+      "notes": "Curate your personal collection (GitHub)",
+      "image": "",
+      "gallery": null
+    },
+    {
+      "name": "ElizaFont",
+      "slug": "elizafont",
+      "category": "Typography / Design",
+      "date": "2026-02-01",
+      "skills": "Custom font creation from handwriting (.otf)",
+      "sharedWith": "Public",
+      "status": "Shipped",
+      "link": "https://github.com/elizabethrubel/ElizaFont",
+      "notes": "Typeface made with Elizabeth's handwriting (GitHub)",
+      "image": "/projects/elizafont.jpg",
+      "gallery": null
+    },
+    {
+      "name": "JestGuessing & JestGuessing-v2",
+      "slug": "jestguessing-jestguessing-v2",
+      "category": "Game / Web App",
+      "date": "2026-10-23",
+      "skills": "Interactive character guessing game (JS -> TS + Vercel)",
+      "sharedWith": "Friends / Public",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/best-in-jest",
+      "notes": "Live app: jest-guessing-v2.vercel.app · v1 Oct 23, v2 rebuilt Nov 9–19 (GitHub)",
+      "image": "/projects/jestguessing-jestguessing-v2.jpg",
+      "gallery": null
+    },
+    {
+      "name": "BuoyFM",
+      "slug": "buoyfm",
+      "category": "Data Viz / Audio",
+      "date": "2026-11-11",
+      "skills": "Isometric NOAA ocean telemetry viz + Web Audio synth",
+      "sharedWith": "Public",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/buoyfm",
+      "notes": "Live app: buoyfm.vercel.app · Global buoy data visualizer & shortwave audio (GitHub)",
+      "image": "/projects/buoyfm.jpg",
+      "gallery": null
+    },
+    {
+      "name": "GenshinGuru",
+      "slug": "genshinguru",
+      "category": "Data Viz / Game Tool",
+      "date": "2026-11-21",
+      "skills": "Team constellation visualizer + Google Sheets API sync",
+      "sharedWith": "Personal / Public",
+      "status": "Shipped",
+      "link": "https://github.com/elizabethrubel/GenshinGuru",
+      "notes": "Genshin Impact roster & Spiral Abyss planner (GitHub)",
+      "image": "/projects/genshinguru/06.jpg",
+      "gallery": {
+        "slug": "genshinguru",
+        "cover": "/projects/genshinguru/06.jpg",
+        "coverJpg": "/projects/genshinguru.jpg",
+        "photoCount": 6,
+        "startDate": "2026-11-29",
+        "endDate": "2026-11-29",
+        "dateRangeLabel": "Nov 29",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/genshinguru/01.jpg",
+            "origName": "Screenshot 2026-11-29 at 11.20.42.png",
+            "takenAt": "2026-11-29T11:20:42",
+            "dateShort": "Nov 29",
+            "dateLabel": "Nov 29, 2026 · 11:20",
+            "width": 2048,
+            "height": 1033,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/genshinguru/02.jpg",
+            "origName": "Screenshot 2026-11-29 at 11.20.53.png",
+            "takenAt": "2026-11-29T11:20:53",
+            "dateShort": "Nov 29",
+            "dateLabel": "Nov 29, 2026 · 11:20",
+            "width": 2048,
+            "height": 1036,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/genshinguru/03.jpg",
+            "origName": "Screenshot 2026-11-29 at 11.21.04.png",
+            "takenAt": "2026-11-29T11:21:04",
+            "dateShort": "Nov 29",
+            "dateLabel": "Nov 29, 2026 · 11:21",
+            "width": 2048,
+            "height": 1034,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/genshinguru/04.jpg",
+            "origName": "Screenshot 2026-11-29 at 11.21.15.png",
+            "takenAt": "2026-11-29T11:21:15",
+            "dateShort": "Nov 29",
+            "dateLabel": "Nov 29, 2026 · 11:21",
+            "width": 2048,
+            "height": 1030,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/genshinguru/05.jpg",
+            "origName": "Screenshot 2026-11-29 at 11.21.46.png",
+            "takenAt": "2026-11-29T11:21:46",
+            "dateShort": "Nov 29",
+            "dateLabel": "Nov 29, 2026 · 11:21",
+            "width": 2048,
+            "height": 1042,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/genshinguru/06.jpg",
+            "origName": "Screenshot 2026-11-29 at 11.22.41.png",
+            "takenAt": "2026-11-29T11:22:41",
+            "dateShort": "Nov 29",
+            "dateLabel": "Nov 29, 2026 · 11:22",
+            "width": 2048,
+            "height": 1034,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invisible Fires",
+      "slug": "invisible-fires",
+      "category": "Data Viz / Storytelling",
+      "date": "2026-11-24",
+      "skills": "Scrollytelling, zero-framework ES JS, live status feed",
+      "sharedWith": "Public",
+      "status": "Shipped",
+      "link": "https://github.com/elizabethrubel/Invisible-Fires",
+      "notes": "Plain-English interactive guide to SRE & cloud outages (GitHub)",
+      "image": "",
+      "gallery": null
+    },
+    {
+      "name": "Denim Handbag",
+      "slug": "denim-handbag",
+      "category": "Sewing & Upcycling",
+      "date": "2026-04 to 2026-07",
+      "skills": "Garment upcycling, bag construction, personalization",
+      "sharedWith": "Personal",
+      "status": "Completed",
+      "link": "",
+      "notes": "Transformed a pair of old skinny jeans into a personalized handbag",
+      "image": "/projects/denim-handbag/18.jpg",
+      "gallery": {
+        "slug": "denim-handbag",
+        "cover": "/projects/denim-handbag/18.jpg",
+        "coverJpg": "/projects/denim-handbag.jpg",
+        "photoCount": 18,
+        "startDate": "2026-04-19",
+        "endDate": "2026-07-11",
+        "dateRangeLabel": "Apr 19 – Jul 11",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/denim-handbag/01.jpg",
+            "origName": "PXL_20260419_110357743.jpg",
+            "takenAt": "2026-04-19T12:03:57",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 12:03",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/denim-handbag/02.jpg",
+            "origName": "PXL_20260419_111802608.MP.jpg",
+            "takenAt": "2026-04-19T12:18:02",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 12:18",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/denim-handbag/03.jpg",
+            "origName": "PXL_20260419_112603903.jpg",
+            "takenAt": "2026-04-19T12:26:03",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 12:26",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/denim-handbag/04.jpg",
+            "origName": "PXL_20260419_113622188.jpg",
+            "takenAt": "2026-04-19T12:36:22",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 12:36",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/denim-handbag/05.jpg",
+            "origName": "PXL_20260419_114329635.jpg",
+            "takenAt": "2026-04-19T12:43:29",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 12:43",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/denim-handbag/06.jpg",
+            "origName": "PXL_20260419_151000484.jpg",
+            "takenAt": "2026-04-19T16:10:00",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 16:10",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/denim-handbag/07.jpg",
+            "origName": "PXL_20260419_161421087.jpg",
+            "takenAt": "2026-04-19T17:14:21",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 17:14",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/denim-handbag/08.jpg",
+            "origName": "PXL_20260419_194821592.jpg",
+            "takenAt": "2026-04-19T20:48:21",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 20:48",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/denim-handbag/09.jpg",
+            "origName": "PXL_20260419_194832740.jpg",
+            "takenAt": "2026-04-19T20:48:32",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 20:48",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 10,
+            "src": "/projects/denim-handbag/10.jpg",
+            "origName": "PXL_20260419_194841115.jpg",
+            "takenAt": "2026-04-19T20:48:41",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 20:48",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 11,
+            "src": "/projects/denim-handbag/11.jpg",
+            "origName": "PXL_20260419_222137427.jpg",
+            "takenAt": "2026-04-19T23:21:37",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 23:21",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 12,
+            "src": "/projects/denim-handbag/12.jpg",
+            "origName": "PXL_20260419_222154035.jpg",
+            "takenAt": "2026-04-19T23:21:54",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 23:21",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 13,
+            "src": "/projects/denim-handbag/13.jpg",
+            "origName": "PXL_20260419_224926204.jpg",
+            "takenAt": "2026-04-19T23:49:26",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 23:49",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 14,
+            "src": "/projects/denim-handbag/14.jpg",
+            "origName": "PXL_20260419_224935833.jpg",
+            "takenAt": "2026-04-19T23:49:35",
+            "dateShort": "Apr 19",
+            "dateLabel": "Apr 19, 2026 · 23:49",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 15,
+            "src": "/projects/denim-handbag/15.jpg",
+            "origName": "PXL_20260419_230344840.jpg",
+            "takenAt": "2026-04-20T00:03:44",
+            "dateShort": "Apr 20",
+            "dateLabel": "Apr 20, 2026 · 00:03",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 16,
+            "src": "/projects/denim-handbag/16.jpg",
+            "origName": "PXL_20260419_230444924.PORTRAIT.jpg",
+            "takenAt": "2026-04-20T00:04:44",
+            "dateShort": "Apr 20",
+            "dateLabel": "Apr 20, 2026 · 00:04",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 17,
+            "src": "/projects/denim-handbag/17.jpg",
+            "origName": "PXL_20260711_183939496.jpg",
+            "takenAt": "2026-07-11T13:39:39",
+            "dateShort": "Jul 11",
+            "dateLabel": "Jul 11, 2026 · 13:39",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 18,
+            "src": "/projects/denim-handbag/18.jpg",
+            "origName": "PXL_20260711_184115433.jpg",
+            "takenAt": "2026-07-11T13:41:15",
+            "dateShort": "Jul 11",
+            "dateLabel": "Jul 11, 2026 · 13:41",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alexandra's Wedding Bag",
+      "slug": "alexandra-s-wedding-bag",
+      "category": "Sewing & Embroidery",
+      "date": "2026-07 to 2026-08",
+      "skills": "Goldwork embroidery, bespoke handbag sewing",
+      "sharedWith": "Friends / Wedding",
+      "status": "Completed",
+      "link": "",
+      "notes": "Goldwork embroidery and sewing to make a bespoke bag for Alexandra's wedding",
+      "image": "/projects/alexandra-s-wedding-bag/14.jpg",
+      "gallery": {
+        "slug": "alexandra-s-wedding-bag",
+        "cover": "/projects/alexandra-s-wedding-bag/14.jpg",
+        "coverJpg": "/projects/alexandra-s-wedding-bag.jpg",
+        "photoCount": 14,
+        "startDate": "2026-07-20",
+        "endDate": "2026-08-17",
+        "dateRangeLabel": "Jul 20 – Aug 17",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/alexandra-s-wedding-bag/01.jpg",
+            "origName": "PXL_20260720_131004578.jpg",
+            "takenAt": "2026-07-20T14:10:04",
+            "dateShort": "Jul 20",
+            "dateLabel": "Jul 20, 2026 · 14:10",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/alexandra-s-wedding-bag/02.jpg",
+            "origName": "PXL_20260720_161004748.jpg",
+            "takenAt": "2026-07-20T17:10:04",
+            "dateShort": "Jul 20",
+            "dateLabel": "Jul 20, 2026 · 17:10",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/alexandra-s-wedding-bag/03.jpg",
+            "origName": "PXL_20260720_161028554.jpg",
+            "takenAt": "2026-07-20T17:10:28",
+            "dateShort": "Jul 20",
+            "dateLabel": "Jul 20, 2026 · 17:10",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/alexandra-s-wedding-bag/04.jpg",
+            "origName": "PXL_20260720_183103450.jpg",
+            "takenAt": "2026-07-20T19:31:03",
+            "dateShort": "Jul 20",
+            "dateLabel": "Jul 20, 2026 · 19:31",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/alexandra-s-wedding-bag/05.jpg",
+            "origName": "PXL_20260720_183107983.jpg",
+            "takenAt": "2026-07-20T19:31:07",
+            "dateShort": "Jul 20",
+            "dateLabel": "Jul 20, 2026 · 19:31",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/alexandra-s-wedding-bag/06.jpg",
+            "origName": "PXL_20260723_161120236.jpg",
+            "takenAt": "2026-07-23T17:11:20",
+            "dateShort": "Jul 23",
+            "dateLabel": "Jul 23, 2026 · 17:11",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/alexandra-s-wedding-bag/07.jpg",
+            "origName": "PXL_20260723_163656972.jpg",
+            "takenAt": "2026-07-23T17:36:56",
+            "dateShort": "Jul 23",
+            "dateLabel": "Jul 23, 2026 · 17:36",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/alexandra-s-wedding-bag/08.jpg",
+            "origName": "PXL_20260727_210055027.jpg",
+            "takenAt": "2026-07-27T22:00:55",
+            "dateShort": "Jul 27",
+            "dateLabel": "Jul 27, 2026 · 22:00",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/alexandra-s-wedding-bag/09.jpg",
+            "origName": "PXL_20260727_210111827.jpg",
+            "takenAt": "2026-07-27T22:01:11",
+            "dateShort": "Jul 27",
+            "dateLabel": "Jul 27, 2026 · 22:01",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 10,
+            "src": "/projects/alexandra-s-wedding-bag/10.jpg",
+            "origName": "PXL_20260810_144837448.jpg",
+            "takenAt": "2026-08-10T15:48:37",
+            "dateShort": "Aug 10",
+            "dateLabel": "Aug 10, 2026 · 15:48",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 11,
+            "src": "/projects/alexandra-s-wedding-bag/11.jpg",
+            "origName": "PXL_20260810_151128053.jpg",
+            "takenAt": "2026-08-10T16:11:28",
+            "dateShort": "Aug 10",
+            "dateLabel": "Aug 10, 2026 · 16:11",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 12,
+            "src": "/projects/alexandra-s-wedding-bag/12.jpg",
+            "origName": "PXL_20260810_172059500.jpg",
+            "takenAt": "2026-08-10T18:20:59",
+            "dateShort": "Aug 10",
+            "dateLabel": "Aug 10, 2026 · 18:20",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 13,
+            "src": "/projects/alexandra-s-wedding-bag/13.jpg",
+            "origName": "PXL_20260810_173552543.jpg",
+            "takenAt": "2026-08-10T18:35:52",
+            "dateShort": "Aug 10",
+            "dateLabel": "Aug 10, 2026 · 18:35",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 14,
+            "src": "/projects/alexandra-s-wedding-bag/14.jpg",
+            "origName": "PXL_20260817_180339946.jpg",
+            "takenAt": "2026-08-17T19:03:39",
+            "dateShort": "Aug 17",
+            "dateLabel": "Aug 17, 2026 · 19:03",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Odin's Shakespeare Cape",
+      "slug": "odin-s-shakespeare-cape",
+      "category": "Sewing & Upcycling",
+      "date": "2026-10",
+      "skills": "Upcycling corduroy trousers, Tudor costume drafting",
+      "sharedWith": "Odin / Halloween",
+      "status": "Completed",
+      "link": "",
+      "notes": "Transformed old corduroy trousers into a Tudor-style William Shakespeare cape for Odin",
+      "image": "/projects/odin-s-shakespeare-cape/06.jpg",
+      "gallery": {
+        "slug": "odin-s-shakespeare-cape",
+        "cover": "/projects/odin-s-shakespeare-cape/06.jpg",
+        "coverJpg": "/projects/odin-s-shakespeare-cape.jpg",
+        "photoCount": 6,
+        "startDate": "2026-10-05",
+        "endDate": "2026-10-28",
+        "dateRangeLabel": "Oct 5 – Oct 28",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/odin-s-shakespeare-cape/01.jpg",
+            "origName": "PXL_20261005_174517066.jpg",
+            "takenAt": "2026-10-05T18:45:17",
+            "dateShort": "Oct 5",
+            "dateLabel": "Oct 5, 2026 · 18:45",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/odin-s-shakespeare-cape/02.jpg",
+            "origName": "IMG-20261006-WA0015.jpg",
+            "takenAt": "2026-10-06T12:00:00",
+            "dateShort": "Oct 6",
+            "dateLabel": "Oct 6, 2026 · 12:00",
+            "width": 1200,
+            "height": 1600,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/odin-s-shakespeare-cape/03.jpg",
+            "origName": "PXL_20261008_172307871.MP.jpg",
+            "takenAt": "2026-10-08T18:23:07",
+            "dateShort": "Oct 8",
+            "dateLabel": "Oct 8, 2026 · 18:23",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/odin-s-shakespeare-cape/04.jpg",
+            "origName": "PXL_20261028_105301266.jpg",
+            "takenAt": "2026-10-28T10:53:01",
+            "dateShort": "Oct 28",
+            "dateLabel": "Oct 28, 2026 · 10:53",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/odin-s-shakespeare-cape/05.jpg",
+            "origName": "PXL_20261028_105323336.jpg",
+            "takenAt": "2026-10-28T10:53:23",
+            "dateShort": "Oct 28",
+            "dateLabel": "Oct 28, 2026 · 10:53",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/odin-s-shakespeare-cape/06.jpg",
+            "origName": "PXL_20261028_105422438.MP.jpg",
+            "takenAt": "2026-10-28T10:54:22",
+            "dateShort": "Oct 28",
+            "dateLabel": "Oct 28, 2026 · 10:54",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Powerpuff Girls Dress",
+      "slug": "powerpuff-girls-dress",
+      "category": "Sewing & Costume",
+      "date": "2026-11",
+      "skills": "Custom dressmaking, group costume design",
+      "sharedWith": "Friends / Party",
+      "status": "Completed",
+      "link": "",
+      "notes": "Made custom Powerpuff Girls dresses with two friends for a Heroes & Villains party",
+      "image": "/projects/powerpuff-girls-dress/08.jpg",
+      "gallery": {
+        "slug": "powerpuff-girls-dress",
+        "cover": "/projects/powerpuff-girls-dress/08.jpg",
+        "coverJpg": "/projects/powerpuff-girls-dress.jpg",
+        "photoCount": 8,
+        "startDate": "2026-10-30",
+        "endDate": "2026-11-14",
+        "dateRangeLabel": "Oct 30 – Nov 14",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/powerpuff-girls-dress/01.jpg",
+            "origName": "PXL_20261030_104100667.jpg",
+            "takenAt": "2026-10-30T10:41:00",
+            "dateShort": "Oct 30",
+            "dateLabel": "Oct 30, 2026 · 10:41",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/powerpuff-girls-dress/02.jpg",
+            "origName": "PXL_20261030_104946466.MP.jpg",
+            "takenAt": "2026-10-30T10:49:46",
+            "dateShort": "Oct 30",
+            "dateLabel": "Oct 30, 2026 · 10:49",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/powerpuff-girls-dress/03.jpg",
+            "origName": "PXL_20261031_145428949.jpg",
+            "takenAt": "2026-10-31T14:54:28",
+            "dateShort": "Oct 31",
+            "dateLabel": "Oct 31, 2026 · 14:54",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/powerpuff-girls-dress/04.jpg",
+            "origName": "PXL_20261031_145546503.jpg",
+            "takenAt": "2026-10-31T14:55:46",
+            "dateShort": "Oct 31",
+            "dateLabel": "Oct 31, 2026 · 14:55",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/powerpuff-girls-dress/05.jpg",
+            "origName": "PXL_20261114_112238138.MP.jpg",
+            "takenAt": "2026-11-14T11:22:38",
+            "dateShort": "Nov 14",
+            "dateLabel": "Nov 14, 2026 · 11:22",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/powerpuff-girls-dress/06.jpg",
+            "origName": "PXL_20261114_190511651.MP.jpg",
+            "takenAt": "2026-11-14T19:05:11",
+            "dateShort": "Nov 14",
+            "dateLabel": "Nov 14, 2026 · 19:05",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/powerpuff-girls-dress/07.jpg",
+            "origName": "PXL_20261114_190921316.jpg",
+            "takenAt": "2026-11-14T19:09:21",
+            "dateShort": "Nov 14",
+            "dateLabel": "Nov 14, 2026 · 19:09",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/powerpuff-girls-dress/08.jpg",
+            "origName": "PXL_20261114_190953416.jpg",
+            "takenAt": "2026-11-14T19:09:53",
+            "dateShort": "Nov 14",
+            "dateLabel": "Nov 14, 2026 · 19:09",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Google UK Innovation Spotlight",
+      "slug": "google-uk-innovation-spotlight",
+      "category": "Digital / Brand & Tool",
+      "date": "2026-05-23",
+      "skills": "Vibe-coded custom font tool, modular brand kit, live production",
+      "sharedWith": "Google UK (~730 Googlers)",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/google-uk-innovation-spotlight",
+      "notes": "97% value rating showcase with custom vibe-coded font tool",
+      "image": "/projects/google-uk-innovation-spotlight.jpg",
+      "gallery": null
+    },
+    {
+      "name": "2026 Google UK Hack Week",
+      "slug": "2026-google-uk-hack-week",
+      "category": "Digital / Brand & Hub",
+      "date": "2026-11-28",
+      "skills": "Tactile brand design, self-serve coaching hub, live production",
+      "sharedWith": "Google UK (333 live viewers)",
+      "status": "Shipped",
+      "link": "https://www.elizabeth-rubel.com/personalprojects/2026-google-uk-hack-week",
+      "notes": "10th Hack Week: 40 applications, 80% finalist win rate from coaching hub",
+      "image": "/projects/2026-google-uk-hack-week.jpg",
+      "gallery": null
+    },
+    {
+      "name": "Patched MV Sweatshirt",
+      "slug": "patched-mv-sweatshirt",
+      "category": "Sewing & Embroidery",
+      "date": "2026-09",
+      "skills": "Custom embroidered & applique patches, coastal garment customization",
+      "sharedWith": "Personal (Martha's Vineyard)",
+      "status": "Completed",
+      "link": "",
+      "notes": "Created custom embroidered and applique patches with a Martha's Vineyard theme and stitched them onto a sweatshirt",
+      "image": "/projects/patched-mv-sweatshirt/16.jpg",
+      "gallery": {
+        "slug": "patched-mv-sweatshirt",
+        "cover": "/projects/patched-mv-sweatshirt/16.jpg",
+        "coverJpg": "/projects/patched-mv-sweatshirt.jpg",
+        "photoCount": 16,
+        "startDate": "2026-09-12",
+        "endDate": "2026-09-14",
+        "dateRangeLabel": "Sep 12 – Sep 14",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/patched-mv-sweatshirt/01.jpg",
+            "origName": "PXL_20260912_201152568.jpg",
+            "takenAt": "2026-09-12T21:11:52",
+            "dateShort": "Sep 12",
+            "dateLabel": "Sep 12, 2026 · 21:11",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/patched-mv-sweatshirt/02.jpg",
+            "origName": "PXL_20260912_203259022.jpg",
+            "takenAt": "2026-09-12T21:32:59",
+            "dateShort": "Sep 12",
+            "dateLabel": "Sep 12, 2026 · 21:32",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/patched-mv-sweatshirt/03.jpg",
+            "origName": "PXL_20260912_210236341.jpg",
+            "takenAt": "2026-09-12T22:02:36",
+            "dateShort": "Sep 12",
+            "dateLabel": "Sep 12, 2026 · 22:02",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/patched-mv-sweatshirt/04.jpg",
+            "origName": "PXL_20260912_220422356.jpg",
+            "takenAt": "2026-09-12T23:04:22",
+            "dateShort": "Sep 12",
+            "dateLabel": "Sep 12, 2026 · 23:04",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/patched-mv-sweatshirt/05.jpg",
+            "origName": "PXL_20260912_224319403.jpg",
+            "takenAt": "2026-09-12T23:43:19",
+            "dateShort": "Sep 12",
+            "dateLabel": "Sep 12, 2026 · 23:43",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/patched-mv-sweatshirt/06.jpg",
+            "origName": "PXL_20260912_224448110.jpg",
+            "takenAt": "2026-09-12T23:44:48",
+            "dateShort": "Sep 12",
+            "dateLabel": "Sep 12, 2026 · 23:44",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/patched-mv-sweatshirt/07.jpg",
+            "origName": "PXL_20260913_084821165.jpg",
+            "takenAt": "2026-09-13T09:48:21",
+            "dateShort": "Sep 13",
+            "dateLabel": "Sep 13, 2026 · 09:48",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/patched-mv-sweatshirt/08.jpg",
+            "origName": "PXL_20260913_090802518.jpg",
+            "takenAt": "2026-09-13T10:08:02",
+            "dateShort": "Sep 13",
+            "dateLabel": "Sep 13, 2026 · 10:08",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/patched-mv-sweatshirt/09.jpg",
+            "origName": "PXL_20260913_133142821.jpg",
+            "takenAt": "2026-09-13T14:31:42",
+            "dateShort": "Sep 13",
+            "dateLabel": "Sep 13, 2026 · 14:31",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 10,
+            "src": "/projects/patched-mv-sweatshirt/10.jpg",
+            "origName": "PXL_20260913_134053804.jpg",
+            "takenAt": "2026-09-13T14:40:53",
+            "dateShort": "Sep 13",
+            "dateLabel": "Sep 13, 2026 · 14:40",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 11,
+            "src": "/projects/patched-mv-sweatshirt/11.jpg",
+            "origName": "PXL_20260913_134816964.jpg",
+            "takenAt": "2026-09-13T14:48:16",
+            "dateShort": "Sep 13",
+            "dateLabel": "Sep 13, 2026 · 14:48",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 12,
+            "src": "/projects/patched-mv-sweatshirt/12.jpg",
+            "origName": "PXL_20260914_113452812.MP.jpg",
+            "takenAt": "2026-09-14T12:34:52",
+            "dateShort": "Sep 14",
+            "dateLabel": "Sep 14, 2026 · 12:34",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 13,
+            "src": "/projects/patched-mv-sweatshirt/13.jpg",
+            "origName": "PXL_20260914_171141391.jpg",
+            "takenAt": "2026-09-14T18:11:41",
+            "dateShort": "Sep 14",
+            "dateLabel": "Sep 14, 2026 · 18:11",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 14,
+            "src": "/projects/patched-mv-sweatshirt/14.jpg",
+            "origName": "PXL_20260914_171202770.jpg",
+            "takenAt": "2026-09-14T18:12:02",
+            "dateShort": "Sep 14",
+            "dateLabel": "Sep 14, 2026 · 18:12",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 15,
+            "src": "/projects/patched-mv-sweatshirt/15.jpg",
+            "origName": "Screenshot_20260914-225645.png",
+            "takenAt": "2026-09-14T22:56:45",
+            "dateShort": "Sep 14",
+            "dateLabel": "Sep 14, 2026 · 22:56",
+            "width": 864,
+            "height": 1255,
+            "isFinal": false
+          },
+          {
+            "step": 16,
+            "src": "/projects/patched-mv-sweatshirt/16.jpg",
+            "origName": "Screenshot_20260914-225700.png",
+            "takenAt": "2026-09-14T22:57:00",
+            "dateShort": "Sep 14",
+            "dateLabel": "Sep 14, 2026 · 22:57",
+            "width": 864,
+            "height": 1108,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Elizabethan Blackwork Sweatshirt",
+      "slug": "elizabethan-blackwork-sweatshirt",
+      "category": "Embroidery & Visible Mending",
+      "date": "2026-06",
+      "skills": "Elizabethan blackwork embroidery, visible mending",
+      "sharedWith": "Personal",
+      "status": "Completed",
+      "link": "",
+      "notes": "Added Elizabethan blackwork embroidery details to a sweatshirt to creatively hide a stain",
+      "image": "/projects/elizabethan-blackwork-sweatshirt/03.jpg",
+      "gallery": {
+        "slug": "elizabethan-blackwork-sweatshirt",
+        "cover": "/projects/elizabethan-blackwork-sweatshirt/03.jpg",
+        "coverJpg": "/projects/elizabethan-blackwork-sweatshirt.jpg",
+        "photoCount": 3,
+        "startDate": "2026-06-02",
+        "endDate": "2026-06-09",
+        "dateRangeLabel": "Jun 2 – Jun 9",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/elizabethan-blackwork-sweatshirt/01.jpg",
+            "origName": "PXL_20260602_214036596.jpg",
+            "takenAt": "2026-06-02T22:40:36",
+            "dateShort": "Jun 2",
+            "dateLabel": "Jun 2, 2026 · 22:40",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/elizabethan-blackwork-sweatshirt/02.jpg",
+            "origName": "PXL_20260609_173824385.jpg",
+            "takenAt": "2026-06-09T18:38:24",
+            "dateShort": "Jun 9",
+            "dateLabel": "Jun 9, 2026 · 18:38",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/elizabethan-blackwork-sweatshirt/03.jpg",
+            "origName": "PXL_20260609_182948010.jpg",
+            "takenAt": "2026-06-09T19:29:48",
+            "dateShort": "Jun 9",
+            "dateLabel": "Jun 9, 2026 · 19:29",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "D&D Dice Pouch",
+      "slug": "d-d-dice-pouch",
+      "category": "Goldwork & Sewing",
+      "date": "2026-04",
+      "skills": "Goldwork embroidery, drawstring pouch construction",
+      "sharedWith": "Personal / D&D Group",
+      "status": "Completed",
+      "link": "",
+      "notes": "Goldwork embroidery stitched onto a custom handmade pouch to hold all of my D&D dice",
+      "image": "/projects/d-d-dice-pouch/21.jpg",
+      "gallery": {
+        "slug": "d-d-dice-pouch",
+        "cover": "/projects/d-d-dice-pouch/21.jpg",
+        "coverJpg": "/projects/d-d-dice-pouch.jpg",
+        "photoCount": 21,
+        "startDate": "2026-04-03",
+        "endDate": "2026-04-06",
+        "dateRangeLabel": "Apr 3 – Apr 6",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/d-d-dice-pouch/01.jpg",
+            "origName": "DSC01475.JPG",
+            "takenAt": "2026-04-03T13:10:17",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 13:10",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/d-d-dice-pouch/02.jpg",
+            "origName": "DSC01476.JPG",
+            "takenAt": "2026-04-03T13:10:20",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 13:10",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/d-d-dice-pouch/03.jpg",
+            "origName": "DSC01477.JPG",
+            "takenAt": "2026-04-03T14:18:17",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 14:18",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/d-d-dice-pouch/04.jpg",
+            "origName": "DSC01478.JPG",
+            "takenAt": "2026-04-03T14:18:21",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 14:18",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/d-d-dice-pouch/05.jpg",
+            "origName": "DSC01479.JPG",
+            "takenAt": "2026-04-03T15:42:54",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 15:42",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/d-d-dice-pouch/06.jpg",
+            "origName": "DSC01480.JPG",
+            "takenAt": "2026-04-03T16:39:44",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 16:39",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 7,
+            "src": "/projects/d-d-dice-pouch/07.jpg",
+            "origName": "DSC01481.JPG",
+            "takenAt": "2026-04-03T18:23:02",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 18:23",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 8,
+            "src": "/projects/d-d-dice-pouch/08.jpg",
+            "origName": "DSC01482.JPG",
+            "takenAt": "2026-04-03T18:23:09",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 18:23",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 9,
+            "src": "/projects/d-d-dice-pouch/09.jpg",
+            "origName": "PXL_20260403_175439485.jpg",
+            "takenAt": "2026-04-03T18:54:39",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 18:54",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 10,
+            "src": "/projects/d-d-dice-pouch/10.jpg",
+            "origName": "PXL_20260403_175533584.jpg",
+            "takenAt": "2026-04-03T18:55:33",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 18:55",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 11,
+            "src": "/projects/d-d-dice-pouch/11.jpg",
+            "origName": "PXL_20260403_175545191.jpg",
+            "takenAt": "2026-04-03T18:55:45",
+            "dateShort": "Apr 3",
+            "dateLabel": "Apr 3, 2026 · 18:55",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 12,
+            "src": "/projects/d-d-dice-pouch/12.jpg",
+            "origName": "DSC01483.JPG",
+            "takenAt": "2026-04-05T16:33:30",
+            "dateShort": "Apr 5",
+            "dateLabel": "Apr 5, 2026 · 16:33",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 13,
+            "src": "/projects/d-d-dice-pouch/13.jpg",
+            "origName": "PXL_20260405_183244768.jpg",
+            "takenAt": "2026-04-05T19:32:44",
+            "dateShort": "Apr 5",
+            "dateLabel": "Apr 5, 2026 · 19:32",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 14,
+            "src": "/projects/d-d-dice-pouch/14.jpg",
+            "origName": "DSC01485.JPG",
+            "takenAt": "2026-04-06T14:41:39",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 14:41",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 15,
+            "src": "/projects/d-d-dice-pouch/15.jpg",
+            "origName": "DSC01486.JPG",
+            "takenAt": "2026-04-06T15:42:13",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 15:42",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 16,
+            "src": "/projects/d-d-dice-pouch/16.jpg",
+            "origName": "DSC01488.JPG",
+            "takenAt": "2026-04-06T15:42:33",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 15:42",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 17,
+            "src": "/projects/d-d-dice-pouch/17.jpg",
+            "origName": "DSC01489.JPG",
+            "takenAt": "2026-04-06T15:54:41",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 15:54",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 18,
+            "src": "/projects/d-d-dice-pouch/18.jpg",
+            "origName": "DSC01490.JPG",
+            "takenAt": "2026-04-06T17:38:12",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 17:38",
+            "width": 2048,
+            "height": 1365,
+            "isFinal": false
+          },
+          {
+            "step": 19,
+            "src": "/projects/d-d-dice-pouch/19.jpg",
+            "origName": "PXL_20260406_181226562.jpg",
+            "takenAt": "2026-04-06T19:12:26",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 19:12",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 20,
+            "src": "/projects/d-d-dice-pouch/20.jpg",
+            "origName": "PXL_20260406_193354061.jpg",
+            "takenAt": "2026-04-06T20:33:54",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 20:33",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 21,
+            "src": "/projects/d-d-dice-pouch/21.jpg",
+            "origName": "PXL_20260406_193423133.jpg",
+            "takenAt": "2026-04-06T20:34:23",
+            "dateShort": "Apr 6",
+            "dateLabel": "Apr 6, 2026 · 20:34",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dragon Goldwork",
+      "slug": "dragon-goldwork",
+      "category": "Goldwork Embroidery",
+      "date": "2026-05 (WIP)",
+      "skills": "Goldwork embroidery, metallic threadwork",
+      "sharedWith": "Personal",
+      "status": "WIP",
+      "link": "",
+      "notes": "Work-in-progress dragon goldwork embroidery project",
+      "image": "/projects/dragon-goldwork/06.jpg",
+      "gallery": {
+        "slug": "dragon-goldwork",
+        "cover": "/projects/dragon-goldwork/06.jpg",
+        "coverJpg": "/projects/dragon-goldwork.jpg",
+        "photoCount": 6,
+        "startDate": "2026-05-04",
+        "endDate": "2026-10-19",
+        "dateRangeLabel": "May 4 – Oct 19",
+        "photos": [
+          {
+            "step": 1,
+            "src": "/projects/dragon-goldwork/01.jpg",
+            "origName": "PXL_20260504_115528141.jpg",
+            "takenAt": "2026-05-04T12:55:28",
+            "dateShort": "May 4",
+            "dateLabel": "May 4, 2026 · 12:55",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": false
+          },
+          {
+            "step": 2,
+            "src": "/projects/dragon-goldwork/02.jpg",
+            "origName": "PXL_20260504_132756528.jpg",
+            "takenAt": "2026-05-04T14:27:56",
+            "dateShort": "May 4",
+            "dateLabel": "May 4, 2026 · 14:27",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 3,
+            "src": "/projects/dragon-goldwork/03.jpg",
+            "origName": "PXL_20260504_151940476.jpg",
+            "takenAt": "2026-05-04T16:19:40",
+            "dateShort": "May 4",
+            "dateLabel": "May 4, 2026 · 16:19",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 4,
+            "src": "/projects/dragon-goldwork/04.jpg",
+            "origName": "PXL_20260504_183208611.MP.jpg",
+            "takenAt": "2026-05-04T19:32:08",
+            "dateShort": "May 4",
+            "dateLabel": "May 4, 2026 · 19:32",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 5,
+            "src": "/projects/dragon-goldwork/05.jpg",
+            "origName": "PXL_20260504_183215480.jpg",
+            "takenAt": "2026-05-04T19:32:15",
+            "dateShort": "May 4",
+            "dateLabel": "May 4, 2026 · 19:32",
+            "width": 1536,
+            "height": 2048,
+            "isFinal": false
+          },
+          {
+            "step": 6,
+            "src": "/projects/dragon-goldwork/06.jpg",
+            "origName": "original_545ec61b-c847-4df1-8423-e49a6f085513_PXL_20261019_095012719.jpg",
+            "takenAt": "2026-10-19T10:50:12",
+            "dateShort": "Oct 19",
+            "dateLabel": "Oct 19, 2026 · 10:50",
+            "width": 2048,
+            "height": 1536,
+            "isFinal": true
+          }
+        ]
+      }
+    }
+  ],
+  "travel": {
+    "countriesCount": 5,
+    "countries": [
+      "Belgium",
+      "Czech Republic",
+      "Ireland",
+      "Spain",
+      "USA"
+    ],
+    "daysOutOfUk": 51,
+    "weddingsAttended": 3,
+    "baseline2025": {
+      "countriesCount": 6,
+      "daysOutOfUk": 43,
+      "weddingsAttended": 4
+    },
+    "trips": [
+      {
+        "country": "USA",
+        "cityOccasion": "New York (Personal — Family & friends)",
+        "dateLeft": "2026-01-23",
+        "dateBack": "2026-01-30",
+        "daysOut": 7
+      },
+      {
+        "country": "Ireland",
+        "cityOccasion": "Dublin (Business — 4 work days)",
+        "dateLeft": "2026-02-02",
+        "dateBack": "2026-02-06",
+        "daysOut": 4
+      },
+      {
+        "country": "Czech Republic",
+        "cityOccasion": "Prague (Personal)",
+        "dateLeft": "2026-03-05",
+        "dateBack": "2026-03-09",
+        "daysOut": 4
+      },
+      {
+        "country": "Spain",
+        "cityOccasion": "Lanzarote (Personal)",
+        "dateLeft": "2026-06-08",
+        "dateBack": "2026-06-12",
+        "daysOut": 4
+      },
+      {
+        "country": "Belgium",
+        "cityOccasion": "Ghent (Friends trip — Scavenger hunt & murder mystery!)",
+        "dateLeft": "2026-06-26",
+        "dateBack": "2026-06-29",
+        "daysOut": 3
+      },
+      {
+        "country": "USA",
+        "cityOccasion": "Houston, TX (Personal)",
+        "dateLeft": "2026-07-07",
+        "dateBack": "2026-07-17",
+        "daysOut": 10
+      },
+      {
+        "country": "Ireland",
+        "cityOccasion": "Dublin (Business — 2 work days)",
+        "dateLeft": "2026-08-04",
+        "dateBack": "2026-08-06",
+        "daysOut": 2
+      },
+      {
+        "country": "USA",
+        "cityOccasion": "Martha's Vineyard & Connecticut (Personal + Alexandra's wedding)",
+        "dateLeft": "2026-08-26",
+        "dateBack": "2026-09-09",
+        "daysOut": 14
+      },
+      {
+        "country": "Ireland",
+        "cityOccasion": "Dublin (Business — 3 work days)",
+        "dateLeft": "2026-11-16",
+        "dateBack": "2026-11-19",
+        "daysOut": 3
+      }
+    ]
+  },
+  "events": [
+    {
+      "date": "Jan 2026",
+      "name": "Celebration",
+      "category": "Celebration",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-02-14",
+      "name": "Friends & Family",
+      "category": "Friends & Family",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "Mar 1, 2026",
+      "name": "Friends & Hosting",
+      "category": "Friends & Hosting",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-03-12",
+      "name": "Live Music",
+      "category": "Live Music",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-03-14",
+      "name": "Friends & Hosting",
+      "category": "Friends & Hosting",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-03-19",
+      "name": "Theatre & Live Music",
+      "category": "Theatre & Live Music",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-03-20",
+      "name": "Craft Workshop",
+      "category": "Craft Workshop",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-03-20",
+      "name": "Celebration",
+      "category": "Celebration",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-03-27",
+      "name": "Celebration",
+      "category": "Celebration",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-04-09",
+      "name": "Live Music",
+      "category": "Live Music",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-04-16",
+      "name": "Theatre & Art",
+      "category": "Theatre & Art",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-04-18",
+      "name": "Celebration",
+      "category": "Celebration",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-04-25",
+      "name": "Friends & Family",
+      "category": "Friends & Family",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-05-19",
+      "name": "Conference / Community",
+      "category": "Conference / Community",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-05-25",
+      "name": "Friends & Hosting",
+      "category": "Friends & Hosting",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-05-29",
+      "name": "Theatre & Art",
+      "category": "Theatre & Art",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-06-01",
+      "name": "Conference / Community",
+      "category": "Conference / Community",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-06-14",
+      "name": "Celebration",
+      "category": "Celebration",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-06-17",
+      "name": "Live Music",
+      "category": "Live Music",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-06-20",
+      "name": "Friends & Hosting",
+      "category": "Friends & Hosting",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-06-26",
+      "name": "Friends & Hosting",
+      "category": "Friends & Hosting",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-07-18",
+      "name": "Craft Workshop",
+      "category": "Craft Workshop",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-07-31",
+      "name": "Live Music",
+      "category": "Live Music",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-08-08",
+      "name": "Live Music",
+      "category": "Live Music",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-09-06",
+      "name": "Celebration",
+      "category": "Celebration",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Theatre & Art",
+      "category": "Theatre & Art",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-10-03",
+      "name": "Craft Workshop",
+      "category": "Craft Workshop",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-10-10",
+      "name": "Theatre & Art",
+      "category": "Theatre & Art",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-10-16",
+      "name": "Life Milestone",
+      "category": "Life Milestone",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Friends & Hosting",
+      "category": "Friends & Hosting",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Conference / Community",
+      "category": "Conference / Community",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Life Milestone",
+      "category": "Life Milestone",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    },
+    {
+      "date": "2026-12-08",
+      "name": "Conference / Community",
+      "category": "Conference / Community",
+      "location": "",
+      "highlight": "",
+      "source": ""
+    }
+  ],
+  "museums": {
+    "total": 15,
+    "specialExhibitsCount": 6,
+    "cities": [
+      {
+        "city": "London",
+        "country": "UK",
+        "count": 8
+      },
+      {
+        "city": "Prague",
+        "country": "Czech Republic",
+        "count": 6
+      },
+      {
+        "city": "Ghent",
+        "country": "Belgium",
+        "count": 1
+      }
+    ],
+    "monthly": [
+      0,
+      1,
+      8,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0
+    ],
+    "items": [
+      {
+        "museum": "National Portrait Gallery",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "28-Feb",
+        "dateIso": "2026-02-28",
+        "monthIndex": 2,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.npg.org.uk/",
+        "image": "/museums/national-portrait-gallery.jpg"
+      },
+      {
+        "museum": "Prague Castle",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "06-Mar",
+        "dateIso": "2026-03-06",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.hrad.cz/",
+        "image": "/museums/prague-castle.jpg"
+      },
+      {
+        "museum": "Golden Lane",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "06-Mar",
+        "dateIso": "2026-03-06",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/golden-lane-10334",
+        "image": "/museums/golden-lane.jpg"
+      },
+      {
+        "museum": "Klementinum",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "06-Mar",
+        "dateIso": "2026-03-06",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/",
+        "image": "/museums/klementinum.jpg"
+      },
+      {
+        "museum": "Antonin Dvorak Museum",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "07-Mar",
+        "dateIso": "2026-03-07",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.nm.cz/en/visit-us/buildings/antonin-dvorak-museum",
+        "image": "/museums/antonin-dvorak-museum.jpg"
+      },
+      {
+        "museum": "Museum of Communism",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "07-Mar",
+        "dateIso": "2026-03-07",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://prague.eu/en/objevujte/museum-of-communism-muzeum-komunismu/",
+        "image": "/museums/museum-of-communism.jpg"
+      },
+      {
+        "museum": "Spanish Synagogue",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "08-Mar",
+        "dateIso": "2026-03-08",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.jewishmuseum.cz/pamatky-a-expozice/pamatky/spanelska-synagoga/",
+        "image": "/museums/spanish-synagogue.jpg"
+      },
+      {
+        "museum": "Tate Modern",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "14-Mar",
+        "dateIso": "2026-03-14",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.tate.org.uk/visit/tate-modern",
+        "image": "/museums/tate-modern.jpg"
+      },
+      {
+        "museum": "British Museum",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "28-Mar",
+        "dateIso": "2026-03-28",
+        "monthIndex": 3,
+        "exhibit": "Samurai",
+        "hasExhibit": true,
+        "link": "https://www.britishmuseum.org/exhibitions/samurai",
+        "image": "/museums/british-museum.jpg"
+      },
+      {
+        "museum": "Gravensteen Castle",
+        "location": "Ghent, Belgium",
+        "city": "Ghent",
+        "country": "Belgium",
+        "dateRaw": "27-Jun",
+        "dateIso": "2026-06-27",
+        "monthIndex": 6,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://historischehuizen.stad.gent/nl/gravensteen",
+        "image": "/museums/gravensteen-castle.jpg"
+      },
+      {
+        "museum": "Royal Academy of Arts",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "24-Jul",
+        "dateIso": "2026-07-24",
+        "monthIndex": 7,
+        "exhibit": "Summer Exhibition 2026",
+        "hasExhibit": true,
+        "link": "https://www.royalacademy.org.uk/exhibition/summer-exhibition-2026",
+        "image": "/museums/royal-academy-of-arts.jpg"
+      },
+      {
+        "museum": "Courtauld Gallery",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "10-Oct",
+        "dateIso": "2026-10-10",
+        "monthIndex": 10,
+        "exhibit": "Salman Toor: Someone Like You",
+        "hasExhibit": true,
+        "link": "https://courtauld.ac.uk/whats-on/exh-salman-toor-someone-like-you/",
+        "image": "/museums/courtauld-gallery.jpg"
+      },
+      {
+        "museum": "Design Museum",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "25-Oct",
+        "dateIso": "2026-10-25",
+        "monthIndex": 10,
+        "exhibit": "Es Devlin: Other Worlds",
+        "hasExhibit": true,
+        "link": "https://designmuseum.org/exhibitions/es-devlin-other-worlds",
+        "image": "/museums/design-museum.jpg"
+      },
+      {
+        "museum": "Building Centre",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "03-Nov",
+        "dateIso": "2026-11-03",
+        "monthIndex": 11,
+        "exhibit": "Hand & Lock Prize Exhibition",
+        "hasExhibit": true,
+        "link": "https://www.buildingcentre.co.uk/whats_on/exhibitions/hand-lock-prize-for-embroidery-2026",
+        "image": "/museums/building-centre.jpg"
+      },
+      {
+        "museum": "Wallace Collection",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "13-Nov",
+        "dateIso": "2026-11-13",
+        "monthIndex": 11,
+        "exhibit": "Winston Churchill: The Painter",
+        "hasExhibit": true,
+        "link": "https://www.wallacecollection.org/whats-on/exhibitions-displays/winston-churchill-the-painter/",
+        "image": "/museums/wallace-collection.jpg"
+      }
+    ]
+  },
+  "photos": {
+    "ready": true,
+    "year": 2026,
+    "generatedAt": "2026-11-28T19:57:08.753408+00:00",
+    "summary": {
+      "totalMedia": 4346,
+      "photos": 4169,
+      "videos": 177,
+      "phonePhotos": 2320,
+      "sonyPhotos": 1968,
+      "digicamPhotos": 49,
+      "otherPhotos": 9,
+      "digicamSharePct": 1.1,
+      "dedicatedSharePct": 46.4,
+      "busiestMonth": "Jun 2026",
+      "busiestMonthCount": 949,
+      "uniqueGpsClusters": 18,
+      "dogPhotos": 0,
+      "dogSharePct": null
+    },
+    "monthly": [
+      {
+        "month": "Jan 2026",
+        "monthIndex": 1,
+        "total": 305,
+        "phone": 180,
+        "sony": 90,
+        "digicam": 34,
+        "other": 1
+      },
+      {
+        "month": "Feb 2026",
+        "monthIndex": 2,
+        "total": 127,
+        "phone": 79,
+        "sony": 31,
+        "digicam": 14,
+        "other": 3
+      },
+      {
+        "month": "Mar 2026",
+        "monthIndex": 3,
+        "total": 786,
+        "phone": 233,
+        "sony": 553,
+        "digicam": 0,
+        "other": 0
+      },
+      {
+        "month": "Apr 2026",
+        "monthIndex": 4,
+        "total": 348,
+        "phone": 224,
+        "sony": 124,
+        "digicam": 0,
+        "other": 0
+      },
+      {
+        "month": "May 2026",
+        "monthIndex": 5,
+        "total": 195,
+        "phone": 127,
+        "sony": 68,
+        "digicam": 0,
+        "other": 0
+      },
+      {
+        "month": "Jun 2026",
+        "monthIndex": 6,
+        "total": 949,
+        "phone": 396,
+        "sony": 552,
+        "digicam": 1,
+        "other": 0
+      },
+      {
+        "month": "Jul 2026",
+        "monthIndex": 7,
+        "total": 253,
+        "phone": 247,
+        "sony": 6,
+        "digicam": 0,
+        "other": 0
+      },
+      {
+        "month": "Aug 2026",
+        "monthIndex": 8,
+        "total": 614,
+        "phone": 187,
+        "sony": 427,
+        "digicam": 0,
+        "other": 0
+      },
+      {
+        "month": "Sep 2026",
+        "monthIndex": 9,
+        "total": 247,
+        "phone": 204,
+        "sony": 42,
+        "digicam": 0,
+        "other": 1
+      },
+      {
+        "month": "Oct 2026",
+        "monthIndex": 10,
+        "total": 235,
+        "phone": 235,
+        "sony": 0,
+        "digicam": 0,
+        "other": 0
+      },
+      {
+        "month": "Nov 2026",
+        "monthIndex": 11,
+        "total": 287,
+        "phone": 208,
+        "sony": 75,
+        "digicam": 0,
+        "other": 4
+      },
+      {
+        "month": "Dec 2026",
+        "monthIndex": 12,
+        "total": 0,
+        "phone": 0,
+        "sony": 0,
+        "digicam": 0,
+        "other": 0
+      }
+    ],
+    "topCameras": [
+      {
+        "camera": "Google Pixel 10 Pro Fold",
+        "count": 2067
+      },
+      {
+        "camera": "SONY DSC-RX100M7A",
+        "count": 1950
+      },
+      {
+        "camera": "Mobile (ANDROID_PHONE)",
+        "count": 211
+      },
+      {
+        "camera": "FUJIFILM FinePix Z10fd",
+        "count": 48
+      },
+      {
+        "camera": "Mobile (ANDROID_TABLET)",
+        "count": 37
+      },
+      {
+        "camera": "SONY ILCE-6700",
+        "count": 15
+      },
+      {
+        "camera": "Web Upload",
+        "count": 8
+      },
+      {
+        "camera": "(Unknown)",
+        "count": 3
+      },
+      {
+        "camera": "Mobile (IOS_TABLET)",
+        "count": 3
+      },
+      {
+        "camera": "Google Pixel 9 Pro",
+        "count": 2
+      },
+      {
+        "camera": "Apple iPhone 15 Pro Max",
+        "count": 1
+      },
+      {
+        "camera": "FUJIFILM X100V",
+        "count": 1
+      }
+    ],
+    "topAlbums": [],
+    "gpsClusters": []
+  },
+  "health": {
+    "ready": true,
+    "year": 2026,
+    "generatedAt": "2026-11-28T19:16:34.311587+00:00",
+    "summary": {
+      "totalSteps": 2270440,
+      "avgDailySteps": 6879,
+      "daysTracked": 330,
+      "totalDistanceKm": 1810.7,
+      "totalDistanceMiles": 1125.1,
+      "days10kPlus": 68,
+      "peakStepDay": "2026-06-28",
+      "peakSteps": 25877,
+      "avgSleepHrs": 8.11,
+      "sleepNightsTracked": 330,
+      "avgSleepScore": 86.5,
+      "avgRestingHr": 66.5,
+      "totalWorkouts": 366,
+      "totalWorkoutHours": 158.4
+    },
+    "baseline2025": {
+      "totalSteps": 2424090,
+      "avgDailySteps": 6677,
+      "totalDistanceKm": 1920.0,
+      "avgSleepHrs": 8.5,
+      "avgRestingHr": 65.6
+    },
+    "odinEffect": {
+      "cutoffDate": "2026-09-18",
+      "beforeAvgSteps": 6635,
+      "beforeDays": 259,
+      "afterAvgSteps": 7767,
+      "afterDays": 71,
+      "deltaSteps": 1132,
+      "deltaPct": 17.1
+    },
+    "topDays": [
+      {
+        "date": "2026-06-28",
+        "steps": 25877,
+        "distanceKm": 17.3
+      },
+      {
+        "date": "2026-03-07",
+        "steps": 22953,
+        "distanceKm": 18.6
+      },
+      {
+        "date": "2026-04-10",
+        "steps": 22010,
+        "distanceKm": 17.1
+      },
+      {
+        "date": "2026-11-20",
+        "steps": 20130,
+        "distanceKm": 17.5
+      },
+      {
+        "date": "2026-04-11",
+        "steps": 18058,
+        "distanceKm": 14.4
+      }
+    ],
+    "weekly": [
+      {
+        "weekStart": "2025-12-29",
+        "days": 4,
+        "avgSteps": 2607,
+        "totalSteps": 10428,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-01-05",
+        "days": 7,
+        "avgSteps": 4621,
+        "totalSteps": 32350,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-01-12",
+        "days": 7,
+        "avgSteps": 5552,
+        "totalSteps": 38866,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-01-19",
+        "days": 7,
+        "avgSteps": 4949,
+        "totalSteps": 34645,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-01-26",
+        "days": 7,
+        "avgSteps": 5619,
+        "totalSteps": 39332,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-02-02",
+        "days": 7,
+        "avgSteps": 6105,
+        "totalSteps": 42732,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-02-09",
+        "days": 7,
+        "avgSteps": 7244,
+        "totalSteps": 50709,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-02-16",
+        "days": 7,
+        "avgSteps": 4461,
+        "totalSteps": 31225,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-02-23",
+        "days": 7,
+        "avgSteps": 5269,
+        "totalSteps": 36880,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-03-02",
+        "days": 7,
+        "avgSteps": 10913,
+        "totalSteps": 76388,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-03-09",
+        "days": 7,
+        "avgSteps": 8389,
+        "totalSteps": 58725,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-03-16",
+        "days": 7,
+        "avgSteps": 8135,
+        "totalSteps": 56948,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-03-23",
+        "days": 7,
+        "avgSteps": 8089,
+        "totalSteps": 56623,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-03-30",
+        "days": 7,
+        "avgSteps": 6154,
+        "totalSteps": 43077,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-04-06",
+        "days": 7,
+        "avgSteps": 10233,
+        "totalSteps": 71630,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-04-13",
+        "days": 7,
+        "avgSteps": 7856,
+        "totalSteps": 54990,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-04-20",
+        "days": 7,
+        "avgSteps": 3581,
+        "totalSteps": 25066,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-04-27",
+        "days": 7,
+        "avgSteps": 6427,
+        "totalSteps": 44990,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-05-04",
+        "days": 7,
+        "avgSteps": 4753,
+        "totalSteps": 33268,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-05-11",
+        "days": 6,
+        "avgSteps": 8188,
+        "totalSteps": 49128,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-05-18",
+        "days": 7,
+        "avgSteps": 7116,
+        "totalSteps": 49811,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-05-25",
+        "days": 7,
+        "avgSteps": 6524,
+        "totalSteps": 45667,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-06-01",
+        "days": 7,
+        "avgSteps": 7630,
+        "totalSteps": 53410,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-06-08",
+        "days": 7,
+        "avgSteps": 7874,
+        "totalSteps": 55115,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-06-15",
+        "days": 7,
+        "avgSteps": 7560,
+        "totalSteps": 52919,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-06-22",
+        "days": 7,
+        "avgSteps": 10821,
+        "totalSteps": 75749,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-06-29",
+        "days": 7,
+        "avgSteps": 8397,
+        "totalSteps": 58778,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-07-06",
+        "days": 7,
+        "avgSteps": 5054,
+        "totalSteps": 35377,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-07-13",
+        "days": 7,
+        "avgSteps": 5167,
+        "totalSteps": 36168,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-07-20",
+        "days": 7,
+        "avgSteps": 7385,
+        "totalSteps": 51695,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-07-27",
+        "days": 7,
+        "avgSteps": 6347,
+        "totalSteps": 44429,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-08-03",
+        "days": 7,
+        "avgSteps": 4996,
+        "totalSteps": 34974,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-08-10",
+        "days": 7,
+        "avgSteps": 8003,
+        "totalSteps": 56022,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-08-17",
+        "days": 7,
+        "avgSteps": 7482,
+        "totalSteps": 52371,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-08-24",
+        "days": 7,
+        "avgSteps": 5704,
+        "totalSteps": 39929,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-08-31",
+        "days": 7,
+        "avgSteps": 4613,
+        "totalSteps": 32290,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-09-07",
+        "days": 7,
+        "avgSteps": 5909,
+        "totalSteps": 41363,
+        "isPostOdin": false
+      },
+      {
+        "weekStart": "2026-09-14",
+        "days": 7,
+        "avgSteps": 5260,
+        "totalSteps": 36818,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-09-21",
+        "days": 7,
+        "avgSteps": 9249,
+        "totalSteps": 64741,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-09-28",
+        "days": 7,
+        "avgSteps": 8439,
+        "totalSteps": 59073,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-10-05",
+        "days": 6,
+        "avgSteps": 8465,
+        "totalSteps": 50788,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-10-12",
+        "days": 7,
+        "avgSteps": 7238,
+        "totalSteps": 50668,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-10-19",
+        "days": 7,
+        "avgSteps": 6513,
+        "totalSteps": 45594,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-10-26",
+        "days": 7,
+        "avgSteps": 8753,
+        "totalSteps": 61274,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-11-02",
+        "days": 7,
+        "avgSteps": 7012,
+        "totalSteps": 49084,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-11-09",
+        "days": 7,
+        "avgSteps": 7662,
+        "totalSteps": 53632,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-11-16",
+        "days": 7,
+        "avgSteps": 9859,
+        "totalSteps": 69015,
+        "isPostOdin": true
+      },
+      {
+        "weekStart": "2026-11-23",
+        "days": 6,
+        "avgSteps": 4203,
+        "totalSteps": 25220,
+        "isPostOdin": true
+      }
+    ],
+    "monthly": [
+      {
+        "month": "Jan 2026",
+        "monthIndex": 1,
+        "daysTracked": 31,
+        "totalSteps": 154515,
+        "avgSteps": 4984,
+        "distanceKm": 126.5,
+        "days10k": 4,
+        "avgSleepHrs": 8.07,
+        "avgSleepScore": 85.6,
+        "avgRhr": 64.1
+      },
+      {
+        "month": "Feb 2026",
+        "monthIndex": 2,
+        "daysTracked": 28,
+        "totalSteps": 154609,
+        "avgSteps": 5522,
+        "distanceKm": 126.8,
+        "days10k": 4,
+        "avgSleepHrs": 8.41,
+        "avgSleepScore": 87.6,
+        "avgRhr": 65.4
+      },
+      {
+        "month": "Mar 2026",
+        "monthIndex": 3,
+        "daysTracked": 31,
+        "totalSteps": 273040,
+        "avgSteps": 8808,
+        "distanceKm": 223.6,
+        "days10k": 12,
+        "avgSleepHrs": 8.06,
+        "avgSleepScore": 86.6,
+        "avgRhr": 65.6
+      },
+      {
+        "month": "Apr 2026",
+        "monthIndex": 4,
+        "daysTracked": 30,
+        "totalSteps": 206714,
+        "avgSteps": 6890,
+        "distanceKm": 158.2,
+        "days10k": 7,
+        "avgSleepHrs": 7.99,
+        "avgSleepScore": 84.8,
+        "avgRhr": 62.3
+      },
+      {
+        "month": "May 2026",
+        "monthIndex": 5,
+        "daysTracked": 30,
+        "totalSteps": 195027,
+        "avgSteps": 6487,
+        "distanceKm": 136.2,
+        "days10k": 5,
+        "avgSleepHrs": 7.68,
+        "avgSleepScore": 85.2,
+        "avgRhr": 67.2
+      },
+      {
+        "month": "Jun 2026",
+        "monthIndex": 6,
+        "daysTracked": 30,
+        "totalSteps": 258330,
+        "avgSteps": 8611,
+        "distanceKm": 178.2,
+        "days10k": 8,
+        "avgSleepHrs": 7.91,
+        "avgSleepScore": 84.2,
+        "avgRhr": 62.6
+      },
+      {
+        "month": "Jul 2026",
+        "monthIndex": 7,
+        "daysTracked": 31,
+        "totalSteps": 187475,
+        "avgSteps": 6048,
+        "distanceKm": 149.5,
+        "days10k": 4,
+        "avgSleepHrs": 7.72,
+        "avgSleepScore": 85.6,
+        "avgRhr": 69.6
+      },
+      {
+        "month": "Aug 2026",
+        "monthIndex": 8,
+        "daysTracked": 31,
+        "totalSteps": 204721,
+        "avgSteps": 6604,
+        "distanceKm": 172.8,
+        "days10k": 7,
+        "avgSleepHrs": 8.41,
+        "avgSleepScore": 89.0,
+        "avgRhr": 66.7
+      },
+      {
+        "month": "Sep 2026",
+        "monthIndex": 9,
+        "daysTracked": 30,
+        "totalSteps": 194306,
+        "avgSteps": 6477,
+        "distanceKm": 163.2,
+        "days10k": 3,
+        "avgSleepHrs": 8.06,
+        "avgSleepScore": 88.3,
+        "avgRhr": 67.3
+      },
+      {
+        "month": "Oct 2026",
+        "monthIndex": 10,
+        "daysTracked": 30,
+        "totalSteps": 238888,
+        "avgSteps": 7962,
+        "distanceKm": 202.6,
+        "days10k": 6,
+        "avgSleepHrs": 8.49,
+        "avgSleepScore": 88.1,
+        "avgRhr": 69.4
+      },
+      {
+        "month": "Nov 2026",
+        "monthIndex": 11,
+        "daysTracked": 28,
+        "totalSteps": 202815,
+        "avgSteps": 7243,
+        "distanceKm": 173.1,
+        "days10k": 8,
+        "avgSleepHrs": 8.52,
+        "avgSleepScore": 86.9,
+        "avgRhr": 70.1
+      },
+      {
+        "month": "Dec 2026",
+        "monthIndex": 12,
+        "daysTracked": 0,
+        "totalSteps": 0,
+        "avgSteps": 0,
+        "distanceKm": 0.0,
+        "days10k": 0,
+        "avgSleepHrs": null,
+        "avgSleepScore": null,
+        "avgRhr": null
+      }
+    ],
+    "topWorkouts": [
+      {
+        "activity": "Outdoor Walk",
+        "count": 273,
+        "totalMins": 6811
+      },
+      {
+        "activity": "Activity",
+        "count": 54,
+        "totalMins": 1447
+      },
+      {
+        "activity": "Swim - Pool",
+        "count": 10,
+        "totalMins": 271
+      },
+      {
+        "activity": "Swim - Open",
+        "count": 9,
+        "totalMins": 211
+      },
+      {
+        "activity": "Dancing",
+        "count": 8,
+        "totalMins": 399
+      },
+      {
+        "activity": "Bike",
+        "count": 6,
+        "totalMins": 205
+      },
+      {
+        "activity": "Yoga",
+        "count": 1,
+        "totalMins": 84
+      },
+      {
+        "activity": "Power Walking",
+        "count": 1,
+        "totalMins": 27
+      },
+      {
+        "activity": "Racket sports",
+        "count": 1,
+        "totalMins": 18
+      },
+      {
+        "activity": "Structured Workout",
+        "count": 1,
+        "totalMins": 7
+      }
+    ]
+  },
+  "media": {
+    "spotify": {
+      "ready": false,
+      "rows": [
+        {
+          "category": "Total # of minutes listened",
+          "value2026": "",
+          "baseline2025": "12,969 in 2025",
+          "link": ""
+        },
+        {
+          "category": "Total # of genres",
+          "value2026": "",
+          "baseline2025": "38 in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Genre #1",
+          "value2026": "",
+          "baseline2025": "Punk in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Genre #2",
+          "value2026": "",
+          "baseline2025": "Indie rock in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Genre #3",
+          "value2026": "",
+          "baseline2025": "Tech house in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Genre #4",
+          "value2026": "",
+          "baseline2025": "Classical in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Genre #5",
+          "value2026": "",
+          "baseline2025": "Classic rock in 2025",
+          "link": ""
+        },
+        {
+          "category": "Listening age",
+          "value2026": "",
+          "baseline2025": "72 in 2025",
+          "link": ""
+        },
+        {
+          "category": "Total # of songs",
+          "value2026": "",
+          "baseline2025": "2,498 in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Song #1",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Song #2",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Song #3",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Song #4",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Song #5",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Total # of albums",
+          "value2026": "",
+          "baseline2025": "15 in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Album #1",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Album #2",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Album #3",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Total # of artists",
+          "value2026": "",
+          "baseline2025": "1,758 in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Artist #1",
+          "value2026": "",
+          "baseline2025": "Turnstile (201 min) in 2025",
+          "link": ""
+        },
+        {
+          "category": "Top Artist #2",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Artist #3",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Artist #4",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Top Artist #5",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        }
+      ],
+      "baseline2025": {
+        "minutes": 12969,
+        "genres": 38,
+        "listeningAge": 72,
+        "songs": 2498,
+        "albums": 15,
+        "artists": 1758,
+        "topArtist": "Turnstile (201 min)",
+        "topGenres": [
+          "Punk",
+          "Indie rock",
+          "Tech house",
+          "Classical",
+          "Classic rock"
+        ]
+      }
+    },
+    "youtube": {
+      "ready": false,
+      "rows": [
+        {
+          "category": "Top interest #1",
+          "value2026": "",
+          "baseline2025": "2025: Exploring tech gadgets",
+          "link": ""
+        },
+        {
+          "category": "Top interest #2",
+          "value2026": "",
+          "baseline2025": "2025: Trying new recipes",
+          "link": ""
+        },
+        {
+          "category": "Top interest #3",
+          "value2026": "",
+          "baseline2025": "2025: Watching travel vlogs",
+          "link": ""
+        },
+        {
+          "category": "Top interest #4",
+          "value2026": "",
+          "baseline2025": "2025: Following design trends",
+          "link": ""
+        },
+        {
+          "category": "Top interest #5",
+          "value2026": "",
+          "baseline2025": "2025: Discovering music",
+          "link": ""
+        },
+        {
+          "category": "Unique channels watched",
+          "value2026": "",
+          "baseline2025": "2025: 2,487 (7x average viewer)",
+          "link": ""
+        },
+        {
+          "category": "Top channel #1",
+          "value2026": "",
+          "baseline2025": "2025: Uri Tuchman (Top 0.4%)",
+          "link": ""
+        },
+        {
+          "category": "Top channel #2",
+          "value2026": "",
+          "baseline2025": "2025: Mrwhosetheboss",
+          "link": ""
+        },
+        {
+          "category": "Top channel #3",
+          "value2026": "",
+          "baseline2025": "2025: Rachel Maksy",
+          "link": ""
+        },
+        {
+          "category": "Top channel #4",
+          "value2026": "",
+          "baseline2025": "2025: Morgan Eckroth",
+          "link": ""
+        },
+        {
+          "category": "Top channel #5",
+          "value2026": "",
+          "baseline2025": "2025: Evan and Katelyn",
+          "link": ""
+        },
+        {
+          "category": "Moment — Early 2026",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Moment — Mid 2026",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        },
+        {
+          "category": "Moment — Late 2026",
+          "value2026": "",
+          "baseline2025": "",
+          "link": ""
+        }
+      ],
+      "takeout": {
+        "year": 2026,
+        "generatedAt": "2026-11-28T20:01:43.781780+00:00",
+        "summary": {
+          "totalVideosWatched": 34896,
+          "rapidShortsCount": 31106,
+          "intentionalCount": 3790,
+          "rapidSharePct": 89.1,
+          "uniqueChannels": 15194,
+          "intentionalChannels": 1963,
+          "subscriptionsCount": 405,
+          "searches2026": 292,
+          "activeDays": 320,
+          "longestStreakDays": 78,
+          "yoyTotalDeltaPct": 51.4,
+          "yoyIntentionalDeltaPct": 44.0,
+          "peakDayAll": "2026-05-20",
+          "peakDayAllCount": 444,
+          "peakDayIntentional": "2026-02-18",
+          "peakDayIntentionalCount": 62,
+          "baseline2025UniqueChannels": 2487
+        },
+        "yearlyArc": [
+          {
+            "year": 2022,
+            "total": 694,
+            "rapid": 76,
+            "intentional": 618,
+            "rapidPct": 11.0,
+            "uniqueChannels": 307,
+            "intentionalChannels": 267,
+            "inProgress": false
+          },
+          {
+            "year": 2023,
+            "total": 5100,
+            "rapid": 3912,
+            "intentional": 1188,
+            "rapidPct": 76.7,
+            "uniqueChannels": 2325,
+            "intentionalChannels": 665,
+            "inProgress": false
+          },
+          {
+            "year": 2024,
+            "total": 15277,
+            "rapid": 13471,
+            "intentional": 1806,
+            "rapidPct": 88.2,
+            "uniqueChannels": 6660,
+            "intentionalChannels": 1056,
+            "inProgress": false
+          },
+          {
+            "year": 2025,
+            "total": 23053,
+            "rapid": 20421,
+            "intentional": 2632,
+            "rapidPct": 88.6,
+            "uniqueChannels": 9860,
+            "intentionalChannels": 1439,
+            "inProgress": false
+          },
+          {
+            "year": 2026,
+            "total": 34896,
+            "rapid": 31106,
+            "intentional": 3790,
+            "rapidPct": 89.1,
+            "uniqueChannels": 15194,
+            "intentionalChannels": 1963,
+            "inProgress": true
+          }
+        ],
+        "monthly": [
+          {
+            "month": "Jan 2026",
+            "monthIndex": 1,
+            "count": 2757,
+            "rapid": 2417,
+            "intentional": 340,
+            "prev2025": 1079
+          },
+          {
+            "month": "Feb 2026",
+            "monthIndex": 2,
+            "count": 3141,
+            "rapid": 2699,
+            "intentional": 442,
+            "prev2025": 1361
+          },
+          {
+            "month": "Mar 2026",
+            "monthIndex": 3,
+            "count": 2949,
+            "rapid": 2641,
+            "intentional": 308,
+            "prev2025": 1311
+          },
+          {
+            "month": "Apr 2026",
+            "monthIndex": 4,
+            "count": 2460,
+            "rapid": 2183,
+            "intentional": 277,
+            "prev2025": 1260
+          },
+          {
+            "month": "May 2026",
+            "monthIndex": 5,
+            "count": 3797,
+            "rapid": 3341,
+            "intentional": 456,
+            "prev2025": 366
+          },
+          {
+            "month": "Jun 2026",
+            "monthIndex": 6,
+            "count": 2304,
+            "rapid": 2055,
+            "intentional": 249,
+            "prev2025": 2763
+          },
+          {
+            "month": "Jul 2026",
+            "monthIndex": 7,
+            "count": 2634,
+            "rapid": 2336,
+            "intentional": 298,
+            "prev2025": 1474
+          },
+          {
+            "month": "Aug 2026",
+            "monthIndex": 8,
+            "count": 4611,
+            "rapid": 4271,
+            "intentional": 340,
+            "prev2025": 2335
+          },
+          {
+            "month": "Sep 2026",
+            "monthIndex": 9,
+            "count": 4101,
+            "rapid": 3730,
+            "intentional": 371,
+            "prev2025": 1422
+          },
+          {
+            "month": "Oct 2026",
+            "monthIndex": 10,
+            "count": 3363,
+            "rapid": 2968,
+            "intentional": 395,
+            "prev2025": 2961
+          },
+          {
+            "month": "Nov 2026",
+            "monthIndex": 11,
+            "count": 2779,
+            "rapid": 2465,
+            "intentional": 314,
+            "prev2025": 3187
+          },
+          {
+            "month": "Dec 2026",
+            "monthIndex": 12,
+            "count": 0,
+            "rapid": 0,
+            "intentional": 0,
+            "prev2025": 3534
+          }
+        ],
+        "hourly": [
+          {
+            "hour": 0,
+            "count": 131,
+            "intentional": 7
+          },
+          {
+            "hour": 1,
+            "count": 61,
+            "intentional": 7
+          },
+          {
+            "hour": 2,
+            "count": 109,
+            "intentional": 8
+          },
+          {
+            "hour": 3,
+            "count": 31,
+            "intentional": 5
+          },
+          {
+            "hour": 4,
+            "count": 93,
+            "intentional": 5
+          },
+          {
+            "hour": 5,
+            "count": 9,
+            "intentional": 1
+          },
+          {
+            "hour": 6,
+            "count": 747,
+            "intentional": 49
+          },
+          {
+            "hour": 7,
+            "count": 6350,
+            "intentional": 261
+          },
+          {
+            "hour": 8,
+            "count": 5147,
+            "intentional": 338
+          },
+          {
+            "hour": 9,
+            "count": 2480,
+            "intentional": 234
+          },
+          {
+            "hour": 10,
+            "count": 1718,
+            "intentional": 207
+          },
+          {
+            "hour": 11,
+            "count": 1211,
+            "intentional": 203
+          },
+          {
+            "hour": 12,
+            "count": 1315,
+            "intentional": 183
+          },
+          {
+            "hour": 13,
+            "count": 1797,
+            "intentional": 194
+          },
+          {
+            "hour": 14,
+            "count": 1286,
+            "intentional": 154
+          },
+          {
+            "hour": 15,
+            "count": 1145,
+            "intentional": 155
+          },
+          {
+            "hour": 16,
+            "count": 1445,
+            "intentional": 188
+          },
+          {
+            "hour": 17,
+            "count": 1788,
+            "intentional": 169
+          },
+          {
+            "hour": 18,
+            "count": 2302,
+            "intentional": 234
+          },
+          {
+            "hour": 19,
+            "count": 2108,
+            "intentional": 318
+          },
+          {
+            "hour": 20,
+            "count": 1313,
+            "intentional": 452
+          },
+          {
+            "hour": 21,
+            "count": 1358,
+            "intentional": 310
+          },
+          {
+            "hour": 22,
+            "count": 729,
+            "intentional": 92
+          },
+          {
+            "hour": 23,
+            "count": 223,
+            "intentional": 16
+          }
+        ],
+        "heatmap": {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "all": [
+            [
+              65,
+              22,
+              0,
+              10,
+              0,
+              0,
+              50,
+              1338,
+              1283,
+              504,
+              185,
+              201,
+              328,
+              491,
+              308,
+              160,
+              290,
+              270,
+              412,
+              323,
+              272,
+              165,
+              124,
+              93
+            ],
+            [
+              13,
+              5,
+              13,
+              0,
+              3,
+              0,
+              43,
+              1423,
+              451,
+              97,
+              60,
+              82,
+              51,
+              80,
+              98,
+              307,
+              253,
+              319,
+              456,
+              490,
+              163,
+              412,
+              106,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              61,
+              1068,
+              1137,
+              469,
+              385,
+              266,
+              77,
+              304,
+              281,
+              89,
+              448,
+              440,
+              279,
+              209,
+              245,
+              161,
+              64,
+              0
+            ],
+            [
+              0,
+              12,
+              50,
+              10,
+              0,
+              0,
+              301,
+              1002,
+              832,
+              378,
+              98,
+              226,
+              259,
+              106,
+              137,
+              77,
+              132,
+              83,
+              237,
+              170,
+              186,
+              171,
+              133,
+              14
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              82,
+              9,
+              229,
+              1062,
+              850,
+              256,
+              308,
+              156,
+              257,
+              329,
+              243,
+              241,
+              169,
+              237,
+              261,
+              488,
+              175,
+              113,
+              225,
+              95
+            ],
+            [
+              28,
+              0,
+              46,
+              0,
+              0,
+              0,
+              29,
+              217,
+              334,
+              372,
+              357,
+              132,
+              156,
+              137,
+              132,
+              101,
+              81,
+              99,
+              283,
+              128,
+              109,
+              178,
+              45,
+              2
+            ],
+            [
+              25,
+              22,
+              0,
+              0,
+              8,
+              0,
+              34,
+              240,
+              260,
+              404,
+              325,
+              148,
+              187,
+              350,
+              87,
+              170,
+              72,
+              340,
+              374,
+              300,
+              163,
+              158,
+              32,
+              19
+            ]
+          ],
+          "intentional": [
+            [
+              1,
+              1,
+              0,
+              2,
+              0,
+              0,
+              1,
+              47,
+              54,
+              73,
+              20,
+              41,
+              44,
+              31,
+              51,
+              19,
+              48,
+              43,
+              54,
+              54,
+              94,
+              44,
+              19,
+              1
+            ],
+            [
+              2,
+              1,
+              1,
+              0,
+              1,
+              0,
+              9,
+              49,
+              36,
+              7,
+              15,
+              24,
+              17,
+              31,
+              7,
+              12,
+              34,
+              27,
+              51,
+              72,
+              65,
+              46,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              4,
+              40,
+              71,
+              41,
+              72,
+              53,
+              22,
+              19,
+              19,
+              21,
+              37,
+              25,
+              31,
+              35,
+              68,
+              46,
+              14,
+              0
+            ],
+            [
+              0,
+              2,
+              4,
+              2,
+              0,
+              0,
+              14,
+              55,
+              46,
+              19,
+              23,
+              20,
+              17,
+              13,
+              22,
+              36,
+              16,
+              10,
+              15,
+              32,
+              55,
+              37,
+              12,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              10,
+              35,
+              48,
+              15,
+              24,
+              34,
+              36,
+              54,
+              26,
+              27,
+              20,
+              21,
+              31,
+              52,
+              49,
+              55,
+              20,
+              5
+            ],
+            [
+              1,
+              0,
+              3,
+              0,
+              0,
+              0,
+              4,
+              15,
+              45,
+              42,
+              29,
+              15,
+              17,
+              21,
+              14,
+              22,
+              20,
+              14,
+              18,
+              25,
+              46,
+              41,
+              15,
+              1
+            ],
+            [
+              3,
+              3,
+              0,
+              0,
+              2,
+              0,
+              7,
+              20,
+              38,
+              37,
+              24,
+              16,
+              30,
+              25,
+              15,
+              18,
+              13,
+              29,
+              34,
+              48,
+              75,
+              41,
+              7,
+              5
+            ]
+          ]
+        },
+        "topics": [
+          {
+            "id": "art_diy",
+            "label": "Art, Nails & DIY",
+            "short": "Art & DIY",
+            "milestone": "Aug peak (330)",
+            "totalAll": 2159,
+            "totalIntentional": 248,
+            "peakMonth": "Aug",
+            "peakMonthCount": 332,
+            "monthlyAll": [
+              144,
+              205,
+              189,
+              126,
+              228,
+              144,
+              163,
+              332,
+              268,
+              188,
+              172,
+              0
+            ],
+            "monthlyIntentional": [
+              20,
+              29,
+              16,
+              24,
+              30,
+              15,
+              18,
+              23,
+              25,
+              30,
+              18,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Nails by aran",
+                "count": 148
+              },
+              {
+                "channel": "artlust",
+                "count": 115
+              },
+              {
+                "channel": "Old Forge Creations",
+                "count": 29
+              },
+              {
+                "channel": "Ballpit Nails",
+                "count": 20
+              },
+              {
+                "channel": "Asia !",
+                "count": 17
+              }
+            ]
+          },
+          {
+            "id": "sewing_fashion",
+            "label": "Embroidery, Sewing & Vintage Fashion",
+            "short": "Sewing & Vintage",
+            "milestone": "May Hand & Lock peak (224)",
+            "totalAll": 1369,
+            "totalIntentional": 261,
+            "peakMonth": "May",
+            "peakMonthCount": 295,
+            "monthlyAll": [
+              45,
+              70,
+              86,
+              128,
+              295,
+              81,
+              159,
+              128,
+              150,
+              126,
+              101,
+              0
+            ],
+            "monthlyIntentional": [
+              4,
+              9,
+              5,
+              41,
+              80,
+              13,
+              27,
+              19,
+              23,
+              21,
+              19,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Madeleine White Shorts",
+                "count": 104
+              },
+              {
+                "channel": "LooksByHala",
+                "count": 61
+              },
+              {
+                "channel": "withwendy",
+                "count": 60
+              },
+              {
+                "channel": "Mystery Fashionist",
+                "count": 58
+              },
+              {
+                "channel": "WHOLEHEARTED Sewing Tutorials & Tools",
+                "count": 33
+              }
+            ]
+          },
+          {
+            "id": "tech_ux",
+            "label": "Tech, UX Design & Creative Code",
+            "short": "Tech & UX",
+            "milestone": "Nov 6-repo sprint peak (125)",
+            "totalAll": 922,
+            "totalIntentional": 137,
+            "peakMonth": "Nov",
+            "peakMonthCount": 125,
+            "monthlyAll": [
+              69,
+              109,
+              63,
+              71,
+              86,
+              68,
+              54,
+              117,
+              61,
+              99,
+              125,
+              0
+            ],
+            "monthlyIntentional": [
+              23,
+              14,
+              18,
+              12,
+              9,
+              5,
+              10,
+              11,
+              6,
+              11,
+              18,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Alberta Tech",
+                "count": 79
+              },
+              {
+                "channel": "Mrwhosetheboss",
+                "count": 36
+              },
+              {
+                "channel": "CarterPCs",
+                "count": 23
+              },
+              {
+                "channel": "The Space Race",
+                "count": 19
+              },
+              {
+                "channel": "UFD Tech",
+                "count": 14
+              }
+            ]
+          },
+          {
+            "id": "food_drink",
+            "label": "Food, Espresso & Wine",
+            "short": "Food, Coffee & Wine",
+            "milestone": "Sandwiches + Tom Gilbey",
+            "totalAll": 709,
+            "totalIntentional": 172,
+            "peakMonth": "Nov",
+            "peakMonthCount": 87,
+            "monthlyAll": [
+              62,
+              50,
+              48,
+              50,
+              83,
+              53,
+              35,
+              71,
+              86,
+              84,
+              87,
+              0
+            ],
+            "monthlyIntentional": [
+              14,
+              11,
+              8,
+              23,
+              23,
+              18,
+              9,
+              15,
+              16,
+              17,
+              18,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Sandwiches of History",
+                "count": 67
+              },
+              {
+                "channel": "Tom Gilbey",
+                "count": 34
+              },
+              {
+                "channel": "FutureCanoe",
+                "count": 27
+              },
+              {
+                "channel": "Morgan Eckroth",
+                "count": 25
+              },
+              {
+                "channel": "Pooja Tripathi",
+                "count": 19
+              }
+            ]
+          },
+          {
+            "id": "music",
+            "label": "Music & Live Sessions",
+            "short": "Music",
+            "milestone": "477 intentional listens",
+            "totalAll": 697,
+            "totalIntentional": 569,
+            "peakMonth": "Feb",
+            "peakMonthCount": 181,
+            "monthlyAll": [
+              48,
+              181,
+              105,
+              15,
+              95,
+              26,
+              67,
+              56,
+              47,
+              35,
+              22,
+              0
+            ],
+            "monthlyIntentional": [
+              40,
+              168,
+              90,
+              8,
+              84,
+              18,
+              56,
+              34,
+              35,
+              22,
+              14,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Enter Shikari - Topic",
+                "count": 44
+              },
+              {
+                "channel": "Arctic Monkeys - Topic",
+                "count": 24
+              },
+              {
+                "channel": "Dev Lemons - Topic",
+                "count": 24
+              },
+              {
+                "channel": "Jon Makes Beats",
+                "count": 21
+              },
+              {
+                "channel": "Ca7riel - Topic",
+                "count": 12
+              }
+            ]
+          },
+          {
+            "id": "history_museums",
+            "label": "History, Museums & Castles",
+            "short": "History & Museums",
+            "milestone": "V&A + Royal Palaces",
+            "totalAll": 664,
+            "totalIntentional": 222,
+            "peakMonth": "May",
+            "peakMonthCount": 117,
+            "monthlyAll": [
+              49,
+              41,
+              37,
+              33,
+              117,
+              65,
+              59,
+              66,
+              71,
+              92,
+              34,
+              0
+            ],
+            "monthlyIntentional": [
+              11,
+              6,
+              8,
+              18,
+              47,
+              27,
+              17,
+              12,
+              31,
+              32,
+              13,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "History by Mae",
+                "count": 88
+              },
+              {
+                "channel": "Sandwiches of History",
+                "count": 67
+              },
+              {
+                "channel": "Victoria and Albert Museum",
+                "count": 31
+              },
+              {
+                "channel": "Historic Royal Palaces",
+                "count": 31
+              },
+              {
+                "channel": "V. Birchwood",
+                "count": 15
+              }
+            ]
+          },
+          {
+            "id": "finance",
+            "label": "Personal Finance & Audits",
+            "short": "Finance",
+            "milestone": "Jan reset peak (162)",
+            "totalAll": 664,
+            "totalIntentional": 73,
+            "peakMonth": "Jan",
+            "peakMonthCount": 162,
+            "monthlyAll": [
+              162,
+              47,
+              14,
+              23,
+              96,
+              16,
+              39,
+              88,
+              102,
+              66,
+              11,
+              0
+            ],
+            "monthlyIntentional": [
+              19,
+              2,
+              4,
+              1,
+              6,
+              4,
+              7,
+              7,
+              9,
+              13,
+              1,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Caleb Hammer",
+                "count": 450
+              },
+              {
+                "channel": "The Caleb Hammer Show",
+                "count": 16
+              },
+              {
+                "channel": "bettereverydayclips",
+                "count": 9
+              },
+              {
+                "channel": "Caleb Hammer - Clips",
+                "count": 6
+              },
+              {
+                "channel": "Financial Clipper",
+                "count": 6
+              }
+            ]
+          },
+          {
+            "id": "dogs_odin",
+            "label": "Dogs, Puppies & Odin Prep",
+            "short": "Dogs & Odin",
+            "milestone": "Sep Odin arrival peak (130!)",
+            "totalAll": 579,
+            "totalIntentional": 92,
+            "peakMonth": "Sep",
+            "peakMonthCount": 130,
+            "monthlyAll": [
+              34,
+              26,
+              19,
+              10,
+              34,
+              22,
+              63,
+              80,
+              130,
+              71,
+              90,
+              0
+            ],
+            "monthlyIntentional": [
+              8,
+              10,
+              4,
+              2,
+              8,
+              5,
+              10,
+              6,
+              17,
+              10,
+              12,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Ethan McMahon Dog Training",
+                "count": 35
+              },
+              {
+                "channel": "Girl With The Dogs",
+                "count": 25
+              },
+              {
+                "channel": "Cactus",
+                "count": 13
+              },
+              {
+                "channel": "Best Boy Benson",
+                "count": 11
+              },
+              {
+                "channel": "Agirlandadoodle",
+                "count": 8
+              }
+            ]
+          },
+          {
+            "id": "gaming",
+            "label": "Gaming & Genshin Impact",
+            "short": "Gaming & Genshin",
+            "milestone": "Nov GenshinGuru peak (105!)",
+            "totalAll": 464,
+            "totalIntentional": 77,
+            "peakMonth": "Nov",
+            "peakMonthCount": 105,
+            "monthlyAll": [
+              39,
+              38,
+              101,
+              20,
+              42,
+              22,
+              17,
+              37,
+              24,
+              19,
+              105,
+              0
+            ],
+            "monthlyIntentional": [
+              12,
+              17,
+              11,
+              10,
+              6,
+              6,
+              5,
+              3,
+              2,
+              1,
+              4,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "ambiguousamphibian",
+                "count": 26
+              },
+              {
+                "channel": "jett",
+                "count": 11
+              },
+              {
+                "channel": "Doro44",
+                "count": 9
+              },
+              {
+                "channel": "Juniper Dev",
+                "count": 8
+              },
+              {
+                "channel": "Yoshino",
+                "count": 6
+              }
+            ]
+          },
+          {
+            "id": "home_flat",
+            "label": "Home, Flat & Interior Design",
+            "short": "Home & Flat",
+            "milestone": "Aug–Nov flat move surge",
+            "totalAll": 429,
+            "totalIntentional": 45,
+            "peakMonth": "Nov",
+            "peakMonthCount": 57,
+            "monthlyAll": [
+              28,
+              29,
+              26,
+              31,
+              40,
+              39,
+              32,
+              49,
+              53,
+              45,
+              57,
+              0
+            ],
+            "monthlyIntentional": [
+              6,
+              1,
+              4,
+              5,
+              5,
+              3,
+              3,
+              4,
+              5,
+              5,
+              4,
+              0
+            ],
+            "topChannels": [
+              {
+                "channel": "Dear Modern",
+                "count": 62
+              },
+              {
+                "channel": "Uyen Ninh",
+                "count": 13
+              },
+              {
+                "channel": "The Shoestring Decor",
+                "count": 5
+              },
+              {
+                "channel": "Tay BeepBoop",
+                "count": 5
+              },
+              {
+                "channel": "Emmeworks",
+                "count": 4
+              }
+            ]
+          }
+        ],
+        "creatorQuadrant": [
+          {
+            "channel": "Sandwiches of History",
+            "total": 67,
+            "intentional": 60,
+            "rapid": 7,
+            "shortsSharePct": 10.4,
+            "topic": "food_drink"
+          },
+          {
+            "channel": "Caleb Hammer",
+            "total": 450,
+            "intentional": 49,
+            "rapid": 401,
+            "shortsSharePct": 89.1,
+            "topic": "finance"
+          },
+          {
+            "channel": "Sophie Silva",
+            "total": 287,
+            "intentional": 42,
+            "rapid": 245,
+            "shortsSharePct": 85.4,
+            "topic": "art_diy"
+          },
+          {
+            "channel": "Nails by aran",
+            "total": 148,
+            "intentional": 40,
+            "rapid": 108,
+            "shortsSharePct": 73.0,
+            "topic": "art_diy"
+          },
+          {
+            "channel": "Historic Royal Palaces",
+            "total": 31,
+            "intentional": 29,
+            "rapid": 2,
+            "shortsSharePct": 6.5,
+            "topic": "history_museums"
+          },
+          {
+            "channel": "The Best In Jest",
+            "total": 34,
+            "intentional": 28,
+            "rapid": 6,
+            "shortsSharePct": 17.6,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "ambiguousamphibian",
+            "total": 26,
+            "intentional": 26,
+            "rapid": 0,
+            "shortsSharePct": 0.0,
+            "topic": "gaming"
+          },
+          {
+            "channel": "withwendy",
+            "total": 60,
+            "intentional": 26,
+            "rapid": 34,
+            "shortsSharePct": 56.7,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "Tom Gilbey",
+            "total": 34,
+            "intentional": 24,
+            "rapid": 10,
+            "shortsSharePct": 29.4,
+            "topic": "food_drink"
+          },
+          {
+            "channel": "Victoria and Albert Museum",
+            "total": 31,
+            "intentional": 24,
+            "rapid": 7,
+            "shortsSharePct": 22.6,
+            "topic": "history_museums"
+          },
+          {
+            "channel": "Bernadette Banner",
+            "total": 30,
+            "intentional": 24,
+            "rapid": 6,
+            "shortsSharePct": 20.0,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "V. Birchwood",
+            "total": 27,
+            "intentional": 24,
+            "rapid": 3,
+            "shortsSharePct": 11.1,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "Mystery Fashionist",
+            "total": 58,
+            "intentional": 22,
+            "rapid": 36,
+            "shortsSharePct": 62.1,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "Rachel Maksy",
+            "total": 29,
+            "intentional": 21,
+            "rapid": 8,
+            "shortsSharePct": 27.6,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "Johnny Kyunghwo",
+            "total": 28,
+            "intentional": 20,
+            "rapid": 8,
+            "shortsSharePct": 28.6,
+            "topic": "food_drink"
+          },
+          {
+            "channel": "LooksByHala",
+            "total": 61,
+            "intentional": 20,
+            "rapid": 41,
+            "shortsSharePct": 67.2,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "mrcodydahler",
+            "total": 41,
+            "intentional": 19,
+            "rapid": 22,
+            "shortsSharePct": 53.7,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "Jon Makes Beats",
+            "total": 21,
+            "intentional": 18,
+            "rapid": 3,
+            "shortsSharePct": 14.3,
+            "topic": "music"
+          },
+          {
+            "channel": "The Space Race",
+            "total": 19,
+            "intentional": 17,
+            "rapid": 2,
+            "shortsSharePct": 10.5,
+            "topic": "tech_ux"
+          },
+          {
+            "channel": "Mrwhosetheboss",
+            "total": 36,
+            "intentional": 16,
+            "rapid": 20,
+            "shortsSharePct": 55.6,
+            "topic": "tech_ux"
+          },
+          {
+            "channel": "FutureCanoe",
+            "total": 27,
+            "intentional": 16,
+            "rapid": 11,
+            "shortsSharePct": 40.7,
+            "topic": "food_drink"
+          },
+          {
+            "channel": "Morgan Eckroth",
+            "total": 25,
+            "intentional": 16,
+            "rapid": 9,
+            "shortsSharePct": 36.0,
+            "topic": "food_drink"
+          },
+          {
+            "channel": "Dylan Huynh",
+            "total": 17,
+            "intentional": 16,
+            "rapid": 1,
+            "shortsSharePct": 5.9,
+            "topic": "food_drink"
+          },
+          {
+            "channel": "Y Street Studio",
+            "total": 112,
+            "intentional": 15,
+            "rapid": 97,
+            "shortsSharePct": 86.6,
+            "topic": "art_diy"
+          },
+          {
+            "channel": "The New York Times",
+            "total": 42,
+            "intentional": 14,
+            "rapid": 28,
+            "shortsSharePct": 66.7,
+            "topic": "history_museums"
+          },
+          {
+            "channel": "Girl With The Dogs",
+            "total": 25,
+            "intentional": 13,
+            "rapid": 12,
+            "shortsSharePct": 48.0,
+            "topic": "dogs_odin"
+          },
+          {
+            "channel": "Evan and Katelyn",
+            "total": 14,
+            "intentional": 13,
+            "rapid": 1,
+            "shortsSharePct": 7.1,
+            "topic": "art_diy"
+          },
+          {
+            "channel": "Punkey Doodles",
+            "total": 120,
+            "intentional": 10,
+            "rapid": 110,
+            "shortsSharePct": 91.7,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "artlust",
+            "total": 115,
+            "intentional": 8,
+            "rapid": 107,
+            "shortsSharePct": 93.0,
+            "topic": "art_diy"
+          },
+          {
+            "channel": "Kalitaku",
+            "total": 90,
+            "intentional": 8,
+            "rapid": 82,
+            "shortsSharePct": 91.1,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "Madeleine White Shorts",
+            "total": 104,
+            "intentional": 7,
+            "rapid": 97,
+            "shortsSharePct": 93.3,
+            "topic": "sewing_fashion"
+          },
+          {
+            "channel": "Alberta Tech",
+            "total": 79,
+            "intentional": 7,
+            "rapid": 72,
+            "shortsSharePct": 91.1,
+            "topic": "tech_ux"
+          },
+          {
+            "channel": "Dare To Improve",
+            "total": 126,
+            "intentional": 5,
+            "rapid": 121,
+            "shortsSharePct": 96.0,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "Uyen Ninh",
+            "total": 151,
+            "intentional": 4,
+            "rapid": 147,
+            "shortsSharePct": 97.4,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "Ari Kytsya",
+            "total": 125,
+            "intentional": 2,
+            "rapid": 123,
+            "shortsSharePct": 98.4,
+            "topic": "comedy_culture"
+          },
+          {
+            "channel": "History by Mae",
+            "total": 88,
+            "intentional": 2,
+            "rapid": 86,
+            "shortsSharePct": 97.7,
+            "topic": "history_museums"
+          }
+        ],
+        "loyaltySpectrum": [
+          {
+            "tier": "1-video discovery",
+            "channels": 10707,
+            "plays": 10707
+          },
+          {
+            "tier": "2–5 plays",
+            "channels": 3645,
+            "plays": 9777
+          },
+          {
+            "tier": "6–20 plays",
+            "channels": 720,
+            "plays": 6937
+          },
+          {
+            "tier": "21–99 regulars",
+            "channels": 112,
+            "plays": 3960
+          },
+          {
+            "tier": "100+ obsession",
+            "channels": 10,
+            "plays": 1738
+          }
+        ],
+        "topChannels": [
+          {
+            "channel": "Caleb Hammer",
+            "videos": 450
+          },
+          {
+            "channel": "Sophie Silva",
+            "videos": 287
+          },
+          {
+            "channel": "Uyen Ninh",
+            "videos": 151
+          },
+          {
+            "channel": "Nails by aran",
+            "videos": 148
+          },
+          {
+            "channel": "Dare To Improve",
+            "videos": 126
+          },
+          {
+            "channel": "Ari Kytsya",
+            "videos": 125
+          },
+          {
+            "channel": "Punkey Doodles",
+            "videos": 120
+          },
+          {
+            "channel": "artlust",
+            "videos": 115
+          },
+          {
+            "channel": "Y Street Studio",
+            "videos": 112
+          },
+          {
+            "channel": "Madeleine White Shorts",
+            "videos": 104
+          },
+          {
+            "channel": "Kalitaku",
+            "videos": 90
+          },
+          {
+            "channel": "History by Mae",
+            "videos": 88
+          },
+          {
+            "channel": "Alberta Tech",
+            "videos": 79
+          },
+          {
+            "channel": "Evie E",
+            "videos": 74
+          },
+          {
+            "channel": "Sandwiches of History",
+            "videos": 67
+          }
+        ],
+        "topIntentionalChannels": [
+          {
+            "channel": "Sandwiches of History",
+            "intentional": 60,
+            "rapid": 7
+          },
+          {
+            "channel": "Caleb Hammer",
+            "intentional": 49,
+            "rapid": 401
+          },
+          {
+            "channel": "Sophie Silva",
+            "intentional": 42,
+            "rapid": 245
+          },
+          {
+            "channel": "Nails by aran",
+            "intentional": 40,
+            "rapid": 108
+          },
+          {
+            "channel": "Historic Royal Palaces",
+            "intentional": 29,
+            "rapid": 2
+          },
+          {
+            "channel": "The Best In Jest",
+            "intentional": 28,
+            "rapid": 6
+          },
+          {
+            "channel": "ambiguousamphibian",
+            "intentional": 26,
+            "rapid": 0
+          },
+          {
+            "channel": "withwendy",
+            "intentional": 26,
+            "rapid": 34
+          },
+          {
+            "channel": "Tom Gilbey",
+            "intentional": 24,
+            "rapid": 10
+          },
+          {
+            "channel": "Victoria and Albert Museum",
+            "intentional": 24,
+            "rapid": 7
+          },
+          {
+            "channel": "Bernadette Banner",
+            "intentional": 24,
+            "rapid": 6
+          },
+          {
+            "channel": "V. Birchwood",
+            "intentional": 24,
+            "rapid": 3
+          }
+        ],
+        "mostRewatched": {
+          "videos": [
+            {
+              "title": "Jenny Wen: The design process is dead. Why Designers can no longer trust it.",
+              "channel": "Hatch Conference",
+              "count": 5
+            },
+            {
+              "title": "Audio by @ZacSpeaksGiant",
+              "channel": "Punkey Doodles",
+              "count": 5
+            },
+            {
+              "title": "Introducing my Newest Design: Sailor Chaps",
+              "channel": "Alli Marye",
+              "count": 2
+            },
+            {
+              "title": "The MAX-POP SimCity...",
+              "channel": "ambiguousamphibian",
+              "count": 2
+            },
+            {
+              "title": "Making my Workshop Look 400 Years Older",
+              "channel": "Rachel Maksy",
+              "count": 2
+            },
+            {
+              "title": "HOW TO NEATLY SEW A QUILTED ZIP POUCH! | MsRosieBea",
+              "channel": "Rosie Caldwell",
+              "count": 2
+            }
+          ],
+          "music": [
+            {
+              "title": "[It Goes Like] Nanana",
+              "artist": "Peggy Gou",
+              "count": 6
+            },
+            {
+              "title": "Silenced (Argy Remix)",
+              "artist": "CamelPhat",
+              "count": 4
+            },
+            {
+              "title": "NICE TRY",
+              "artist": "Dev Lemons",
+              "count": 4
+            },
+            {
+              "title": "MEDIA TRAIN",
+              "artist": "Dev Lemons",
+              "count": 4
+            },
+            {
+              "title": "FACE",
+              "artist": "Dev Lemons",
+              "count": 3
+            },
+            {
+              "title": "Night Train",
+              "artist": "Efdemin",
+              "count": 3
+            }
+          ]
+        },
+        "searchThemes": [
+          {
+            "id": "sewing_fashion",
+            "label": "Sewing & Vintage",
+            "count": 23,
+            "examples": [
+              "rachel maksy",
+              "v birchwood",
+              "bernadette banner",
+              "history of goldwork embroidery",
+              "wtffor sewing",
+              "how to sew handles on a bag"
+            ]
+          },
+          {
+            "id": "gaming",
+            "label": "Gaming & Genshin",
+            "count": 15,
+            "examples": [
+              "yumemizuki mizuki genshin impact",
+              "aino genshin",
+              "zibai genshin",
+              "genshin impact",
+              "genshin best healer",
+              "genshin sucrose gameplay"
+            ]
+          },
+          {
+            "id": "history_museums",
+            "label": "History & Museums",
+            "count": 11,
+            "examples": [
+              "history of goldwork embroidery",
+              "sandwiches of history",
+              "medieval mindset",
+              "medieval smocking",
+              "17th century petticoat",
+              "17th century fashion"
+            ]
+          },
+          {
+            "id": "food_drink",
+            "label": "Food, Coffee & Wine",
+            "count": 7,
+            "examples": [
+              "sage bambino plus cleaning cycle",
+              "morgan eckroth",
+              "lao gan ma peanuts in chilli oil",
+              "sandwiches of history",
+              "futurecanoe",
+              "tom wine"
+            ]
+          },
+          {
+            "id": "tech_ux",
+            "label": "Tech & UX",
+            "count": 6,
+            "examples": [
+              "scott yu-jan",
+              "touchdesigner",
+              "mit professor figma",
+              "space race",
+              "2026 ux trends",
+              "2026 design trends"
+            ]
+          },
+          {
+            "id": "music",
+            "label": "Music",
+            "count": 5,
+            "examples": [
+              "enter shikari",
+              "cleopatrick",
+              "turnstile",
+              "dev lemons",
+              "jon makes beats"
+            ]
+          },
+          {
+            "id": "art_diy",
+            "label": "Art & DIY",
+            "count": 4,
+            "examples": [
+              "punished props",
+              "restoration video",
+              "evan and katelyn",
+              "baumgartner fine art restoration"
+            ]
+          },
+          {
+            "id": "dogs_odin",
+            "label": "Dogs & Odin",
+            "count": 1,
+            "examples": [
+              "girl with the dogs German Shepherd"
+            ]
+          }
+        ]
+      },
+      "baseline2025": {
+        "uniqueChannels": 2487,
+        "topChannels": [
+          "Uri Tuchman (Top 0.4%)",
+          "Mrwhosetheboss",
+          "Rachel Maksy",
+          "Morgan Eckroth",
+          "Evan and Katelyn"
+        ],
+        "topInterests": [
+          "Exploring tech gadgets",
+          "Trying new recipes",
+          "Watching travel vlogs",
+          "Following design trends",
+          "Discovering music"
+        ]
+      }
+    },
+    "games": {
+      "totalHours": 0,
+      "gamesCount": 0,
+      "baseline2025": {
+        "totalHours": 480.1,
+        "gamesCount": 18,
+        "xboxHours": 400.2,
+        "switchHours": 79.9
+      },
+      "games": []
+    }
+  },
+  "quizSheetPrompts": [
+    {
+      "question": "Which 2026 goal did I completely fail?",
+      "audience": "Friends & Family",
+      "dataTab": "Goals & Milestones",
+      "answer": "Pass the UK driver's test",
+      "revealNote": "Carrying straight into 2027!"
+    },
+    {
+      "question": "Which book was the LAST one I finished in 2025 before quitting social media in Jan?",
+      "audience": "Everyone",
+      "dataTab": "Books",
+      "answer": "Careless People (Meta exposé) — Dec 31, 2025",
+      "revealNote": "Couldn't script a better transition into 2026"
+    },
+    {
+      "question": "Did I hit my 50-book goal?",
+      "audience": "Everyone",
+      "dataTab": "Books",
+      "answer": "TBD (at 46 on Nov 19!)",
+      "revealNote": "Compare against 51 (2024) and 49 (2025)"
+    },
+    {
+      "question": "Did my video game hours go UP or DOWN after leaving social media?",
+      "audience": "Friends",
+      "dataTab": "Video Games",
+      "answer": "TBD (2025 baseline: 480 hrs)",
+      "revealNote": "New dog + new job + embroidery vs. no scrolling!"
+    },
+    {
+      "question": "How many countries did my UX mentees dial in from?",
+      "audience": "UX Mentees",
+      "dataTab": "Mentorship",
+      "answer": "TBD (2025 baseline: 15 countries)",
+      "revealNote": "Show world map / breakdown"
+    },
+    {
+      "question": "How many days did I spend outside the UK this year?",
+      "audience": "Friends & Family",
+      "dataTab": "Travel",
+      "answer": "TBD (2025 baseline: 43 days)",
+      "revealNote": "Bonus: had to count every single one for UK citizenship!"
+    },
+    {
+      "question": "Was this photo taken on my phone or my 2007 Orange Point & Shoot?",
+      "audience": "Everyone",
+      "dataTab": "Google Photos",
+      "answer": "Mini photo-guessing round!",
+      "revealNote": "Great visual hook tied to the thrifted camera"
+    },
+    {
+      "question": "What percentage of my 2026 camera roll is my new dog?",
+      "audience": "Friends & Family",
+      "dataTab": "Google Photos",
+      "answer": "TBD",
+      "revealNote": "Instant crowd-pleaser"
+    }
+  ]
+}

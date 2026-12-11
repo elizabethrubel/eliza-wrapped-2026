@@ -1,0 +1,1881 @@
+{
+  "year": 2026,
+  "generatedAt": "2026-11-28T20:01:43.781780+00:00",
+  "summary": {
+    "totalVideosWatched": 34896,
+    "rapidShortsCount": 31106,
+    "intentionalCount": 3790,
+    "rapidSharePct": 89.1,
+    "uniqueChannels": 15194,
+    "intentionalChannels": 1963,
+    "subscriptionsCount": 405,
+    "searches2026": 292,
+    "activeDays": 320,
+    "longestStreakDays": 78,
+    "yoyTotalDeltaPct": 51.4,
+    "yoyIntentionalDeltaPct": 44.0,
+    "peakDayAll": "2026-05-20",
+    "peakDayAllCount": 444,
+    "peakDayIntentional": "2026-02-18",
+    "peakDayIntentionalCount": 62,
+    "baseline2025UniqueChannels": 2487
+  },
+  "yearlyArc": [
+    {
+      "year": 2022,
+      "total": 694,
+      "rapid": 76,
+      "intentional": 618,
+      "rapidPct": 11.0,
+      "uniqueChannels": 307,
+      "intentionalChannels": 267,
+      "inProgress": false
+    },
+    {
+      "year": 2023,
+      "total": 5100,
+      "rapid": 3912,
+      "intentional": 1188,
+      "rapidPct": 76.7,
+      "uniqueChannels": 2325,
+      "intentionalChannels": 665,
+      "inProgress": false
+    },
+    {
+      "year": 2024,
+      "total": 15277,
+      "rapid": 13471,
+      "intentional": 1806,
+      "rapidPct": 88.2,
+      "uniqueChannels": 6660,
+      "intentionalChannels": 1056,
+      "inProgress": false
+    },
+    {
+      "year": 2025,
+      "total": 23053,
+      "rapid": 20421,
+      "intentional": 2632,
+      "rapidPct": 88.6,
+      "uniqueChannels": 9860,
+      "intentionalChannels": 1439,
+      "inProgress": false
+    },
+    {
+      "year": 2026,
+      "total": 34896,
+      "rapid": 31106,
+      "intentional": 3790,
+      "rapidPct": 89.1,
+      "uniqueChannels": 15194,
+      "intentionalChannels": 1963,
+      "inProgress": true
+    }
+  ],
+  "monthly": [
+    {
+      "month": "Jan 2026",
+      "monthIndex": 1,
+      "count": 2757,
+      "rapid": 2417,
+      "intentional": 340,
+      "prev2025": 1079
+    },
+    {
+      "month": "Feb 2026",
+      "monthIndex": 2,
+      "count": 3141,
+      "rapid": 2699,
+      "intentional": 442,
+      "prev2025": 1361
+    },
+    {
+      "month": "Mar 2026",
+      "monthIndex": 3,
+      "count": 2949,
+      "rapid": 2641,
+      "intentional": 308,
+      "prev2025": 1311
+    },
+    {
+      "month": "Apr 2026",
+      "monthIndex": 4,
+      "count": 2460,
+      "rapid": 2183,
+      "intentional": 277,
+      "prev2025": 1260
+    },
+    {
+      "month": "May 2026",
+      "monthIndex": 5,
+      "count": 3797,
+      "rapid": 3341,
+      "intentional": 456,
+      "prev2025": 366
+    },
+    {
+      "month": "Jun 2026",
+      "monthIndex": 6,
+      "count": 2304,
+      "rapid": 2055,
+      "intentional": 249,
+      "prev2025": 2763
+    },
+    {
+      "month": "Jul 2026",
+      "monthIndex": 7,
+      "count": 2634,
+      "rapid": 2336,
+      "intentional": 298,
+      "prev2025": 1474
+    },
+    {
+      "month": "Aug 2026",
+      "monthIndex": 8,
+      "count": 4611,
+      "rapid": 4271,
+      "intentional": 340,
+      "prev2025": 2335
+    },
+    {
+      "month": "Sep 2026",
+      "monthIndex": 9,
+      "count": 4101,
+      "rapid": 3730,
+      "intentional": 371,
+      "prev2025": 1422
+    },
+    {
+      "month": "Oct 2026",
+      "monthIndex": 10,
+      "count": 3363,
+      "rapid": 2968,
+      "intentional": 395,
+      "prev2025": 2961
+    },
+    {
+      "month": "Nov 2026",
+      "monthIndex": 11,
+      "count": 2779,
+      "rapid": 2465,
+      "intentional": 314,
+      "prev2025": 3187
+    },
+    {
+      "month": "Dec 2026",
+      "monthIndex": 12,
+      "count": 0,
+      "rapid": 0,
+      "intentional": 0,
+      "prev2025": 3534
+    }
+  ],
+  "hourly": [
+    {
+      "hour": 0,
+      "count": 131,
+      "intentional": 7
+    },
+    {
+      "hour": 1,
+      "count": 61,
+      "intentional": 7
+    },
+    {
+      "hour": 2,
+      "count": 109,
+      "intentional": 8
+    },
+    {
+      "hour": 3,
+      "count": 31,
+      "intentional": 5
+    },
+    {
+      "hour": 4,
+      "count": 93,
+      "intentional": 5
+    },
+    {
+      "hour": 5,
+      "count": 9,
+      "intentional": 1
+    },
+    {
+      "hour": 6,
+      "count": 747,
+      "intentional": 49
+    },
+    {
+      "hour": 7,
+      "count": 6350,
+      "intentional": 261
+    },
+    {
+      "hour": 8,
+      "count": 5147,
+      "intentional": 338
+    },
+    {
+      "hour": 9,
+      "count": 2480,
+      "intentional": 234
+    },
+    {
+      "hour": 10,
+      "count": 1718,
+      "intentional": 207
+    },
+    {
+      "hour": 11,
+      "count": 1211,
+      "intentional": 203
+    },
+    {
+      "hour": 12,
+      "count": 1315,
+      "intentional": 183
+    },
+    {
+      "hour": 13,
+      "count": 1797,
+      "intentional": 194
+    },
+    {
+      "hour": 14,
+      "count": 1286,
+      "intentional": 154
+    },
+    {
+      "hour": 15,
+      "count": 1145,
+      "intentional": 155
+    },
+    {
+      "hour": 16,
+      "count": 1445,
+      "intentional": 188
+    },
+    {
+      "hour": 17,
+      "count": 1788,
+      "intentional": 169
+    },
+    {
+      "hour": 18,
+      "count": 2302,
+      "intentional": 234
+    },
+    {
+      "hour": 19,
+      "count": 2108,
+      "intentional": 318
+    },
+    {
+      "hour": 20,
+      "count": 1313,
+      "intentional": 452
+    },
+    {
+      "hour": 21,
+      "count": 1358,
+      "intentional": 310
+    },
+    {
+      "hour": 22,
+      "count": 729,
+      "intentional": 92
+    },
+    {
+      "hour": 23,
+      "count": 223,
+      "intentional": 16
+    }
+  ],
+  "heatmap": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "all": [
+      [
+        65,
+        22,
+        0,
+        10,
+        0,
+        0,
+        50,
+        1338,
+        1283,
+        504,
+        185,
+        201,
+        328,
+        491,
+        308,
+        160,
+        290,
+        270,
+        412,
+        323,
+        272,
+        165,
+        124,
+        93
+      ],
+      [
+        13,
+        5,
+        13,
+        0,
+        3,
+        0,
+        43,
+        1423,
+        451,
+        97,
+        60,
+        82,
+        51,
+        80,
+        98,
+        307,
+        253,
+        319,
+        456,
+        490,
+        163,
+        412,
+        106,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        61,
+        1068,
+        1137,
+        469,
+        385,
+        266,
+        77,
+        304,
+        281,
+        89,
+        448,
+        440,
+        279,
+        209,
+        245,
+        161,
+        64,
+        0
+      ],
+      [
+        0,
+        12,
+        50,
+        10,
+        0,
+        0,
+        301,
+        1002,
+        832,
+        378,
+        98,
+        226,
+        259,
+        106,
+        137,
+        77,
+        132,
+        83,
+        237,
+        170,
+        186,
+        171,
+        133,
+        14
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        82,
+        9,
+        229,
+        1062,
+        850,
+        256,
+        308,
+        156,
+        257,
+        329,
+        243,
+        241,
+        169,
+        237,
+        261,
+        488,
+        175,
+        113,
+        225,
+        95
+      ],
+      [
+        28,
+        0,
+        46,
+        0,
+        0,
+        0,
+        29,
+        217,
+        334,
+        372,
+        357,
+        132,
+        156,
+        137,
+        132,
+        101,
+        81,
+        99,
+        283,
+        128,
+        109,
+        178,
+        45,
+        2
+      ],
+      [
+        25,
+        22,
+        0,
+        0,
+        8,
+        0,
+        34,
+        240,
+        260,
+        404,
+        325,
+        148,
+        187,
+        350,
+        87,
+        170,
+        72,
+        340,
+        374,
+        300,
+        163,
+        158,
+        32,
+        19
+      ]
+    ],
+    "intentional": [
+      [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        47,
+        54,
+        73,
+        20,
+        41,
+        44,
+        31,
+        51,
+        19,
+        48,
+        43,
+        54,
+        54,
+        94,
+        44,
+        19,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        9,
+        49,
+        36,
+        7,
+        15,
+        24,
+        17,
+        31,
+        7,
+        12,
+        34,
+        27,
+        51,
+        72,
+        65,
+        46,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4,
+        40,
+        71,
+        41,
+        72,
+        53,
+        22,
+        19,
+        19,
+        21,
+        37,
+        25,
+        31,
+        35,
+        68,
+        46,
+        14,
+        0
+      ],
+      [
+        0,
+        2,
+        4,
+        2,
+        0,
+        0,
+        14,
+        55,
+        46,
+        19,
+        23,
+        20,
+        17,
+        13,
+        22,
+        36,
+        16,
+        10,
+        15,
+        32,
+        55,
+        37,
+        12,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        10,
+        35,
+        48,
+        15,
+        24,
+        34,
+        36,
+        54,
+        26,
+        27,
+        20,
+        21,
+        31,
+        52,
+        49,
+        55,
+        20,
+        5
+      ],
+      [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        4,
+        15,
+        45,
+        42,
+        29,
+        15,
+        17,
+        21,
+        14,
+        22,
+        20,
+        14,
+        18,
+        25,
+        46,
+        41,
+        15,
+        1
+      ],
+      [
+        3,
+        3,
+        0,
+        0,
+        2,
+        0,
+        7,
+        20,
+        38,
+        37,
+        24,
+        16,
+        30,
+        25,
+        15,
+        18,
+        13,
+        29,
+        34,
+        48,
+        75,
+        41,
+        7,
+        5
+      ]
+    ]
+  },
+  "topics": [
+    {
+      "id": "art_diy",
+      "label": "Art, Nails & DIY",
+      "short": "Art & DIY",
+      "milestone": "Aug peak (330)",
+      "totalAll": 2159,
+      "totalIntentional": 248,
+      "peakMonth": "Aug",
+      "peakMonthCount": 332,
+      "monthlyAll": [
+        144,
+        205,
+        189,
+        126,
+        228,
+        144,
+        163,
+        332,
+        268,
+        188,
+        172,
+        0
+      ],
+      "monthlyIntentional": [
+        20,
+        29,
+        16,
+        24,
+        30,
+        15,
+        18,
+        23,
+        25,
+        30,
+        18,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Nails by aran",
+          "count": 148
+        },
+        {
+          "channel": "artlust",
+          "count": 115
+        },
+        {
+          "channel": "Old Forge Creations",
+          "count": 29
+        },
+        {
+          "channel": "Ballpit Nails",
+          "count": 20
+        },
+        {
+          "channel": "Asia !",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "id": "sewing_fashion",
+      "label": "Embroidery, Sewing & Vintage Fashion",
+      "short": "Sewing & Vintage",
+      "milestone": "May Hand & Lock peak (224)",
+      "totalAll": 1369,
+      "totalIntentional": 261,
+      "peakMonth": "May",
+      "peakMonthCount": 295,
+      "monthlyAll": [
+        45,
+        70,
+        86,
+        128,
+        295,
+        81,
+        159,
+        128,
+        150,
+        126,
+        101,
+        0
+      ],
+      "monthlyIntentional": [
+        4,
+        9,
+        5,
+        41,
+        80,
+        13,
+        27,
+        19,
+        23,
+        21,
+        19,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Madeleine White Shorts",
+          "count": 104
+        },
+        {
+          "channel": "LooksByHala",
+          "count": 61
+        },
+        {
+          "channel": "withwendy",
+          "count": 60
+        },
+        {
+          "channel": "Mystery Fashionist",
+          "count": 58
+        },
+        {
+          "channel": "WHOLEHEARTED Sewing Tutorials & Tools",
+          "count": 33
+        }
+      ]
+    },
+    {
+      "id": "tech_ux",
+      "label": "Tech, UX Design & Creative Code",
+      "short": "Tech & UX",
+      "milestone": "Nov 6-repo sprint peak (125)",
+      "totalAll": 922,
+      "totalIntentional": 137,
+      "peakMonth": "Nov",
+      "peakMonthCount": 125,
+      "monthlyAll": [
+        69,
+        109,
+        63,
+        71,
+        86,
+        68,
+        54,
+        117,
+        61,
+        99,
+        125,
+        0
+      ],
+      "monthlyIntentional": [
+        23,
+        14,
+        18,
+        12,
+        9,
+        5,
+        10,
+        11,
+        6,
+        11,
+        18,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Alberta Tech",
+          "count": 79
+        },
+        {
+          "channel": "Mrwhosetheboss",
+          "count": 36
+        },
+        {
+          "channel": "CarterPCs",
+          "count": 23
+        },
+        {
+          "channel": "The Space Race",
+          "count": 19
+        },
+        {
+          "channel": "UFD Tech",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "id": "food_drink",
+      "label": "Food, Espresso & Wine",
+      "short": "Food, Coffee & Wine",
+      "milestone": "Sandwiches + Tom Gilbey",
+      "totalAll": 709,
+      "totalIntentional": 172,
+      "peakMonth": "Nov",
+      "peakMonthCount": 87,
+      "monthlyAll": [
+        62,
+        50,
+        48,
+        50,
+        83,
+        53,
+        35,
+        71,
+        86,
+        84,
+        87,
+        0
+      ],
+      "monthlyIntentional": [
+        14,
+        11,
+        8,
+        23,
+        23,
+        18,
+        9,
+        15,
+        16,
+        17,
+        18,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Sandwiches of History",
+          "count": 67
+        },
+        {
+          "channel": "Tom Gilbey",
+          "count": 34
+        },
+        {
+          "channel": "FutureCanoe",
+          "count": 27
+        },
+        {
+          "channel": "Morgan Eckroth",
+          "count": 25
+        },
+        {
+          "channel": "Pooja Tripathi",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "label": "Music & Live Sessions",
+      "short": "Music",
+      "milestone": "477 intentional listens",
+      "totalAll": 697,
+      "totalIntentional": 569,
+      "peakMonth": "Feb",
+      "peakMonthCount": 181,
+      "monthlyAll": [
+        48,
+        181,
+        105,
+        15,
+        95,
+        26,
+        67,
+        56,
+        47,
+        35,
+        22,
+        0
+      ],
+      "monthlyIntentional": [
+        40,
+        168,
+        90,
+        8,
+        84,
+        18,
+        56,
+        34,
+        35,
+        22,
+        14,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Enter Shikari - Topic",
+          "count": 44
+        },
+        {
+          "channel": "Arctic Monkeys - Topic",
+          "count": 24
+        },
+        {
+          "channel": "Dev Lemons - Topic",
+          "count": 24
+        },
+        {
+          "channel": "Jon Makes Beats",
+          "count": 21
+        },
+        {
+          "channel": "Ca7riel - Topic",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "history_museums",
+      "label": "History, Museums & Castles",
+      "short": "History & Museums",
+      "milestone": "V&A + Royal Palaces",
+      "totalAll": 664,
+      "totalIntentional": 222,
+      "peakMonth": "May",
+      "peakMonthCount": 117,
+      "monthlyAll": [
+        49,
+        41,
+        37,
+        33,
+        117,
+        65,
+        59,
+        66,
+        71,
+        92,
+        34,
+        0
+      ],
+      "monthlyIntentional": [
+        11,
+        6,
+        8,
+        18,
+        47,
+        27,
+        17,
+        12,
+        31,
+        32,
+        13,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "History by Mae",
+          "count": 88
+        },
+        {
+          "channel": "Sandwiches of History",
+          "count": 67
+        },
+        {
+          "channel": "Victoria and Albert Museum",
+          "count": 31
+        },
+        {
+          "channel": "Historic Royal Palaces",
+          "count": 31
+        },
+        {
+          "channel": "V. Birchwood",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "Personal Finance & Audits",
+      "short": "Finance",
+      "milestone": "Jan reset peak (162)",
+      "totalAll": 664,
+      "totalIntentional": 73,
+      "peakMonth": "Jan",
+      "peakMonthCount": 162,
+      "monthlyAll": [
+        162,
+        47,
+        14,
+        23,
+        96,
+        16,
+        39,
+        88,
+        102,
+        66,
+        11,
+        0
+      ],
+      "monthlyIntentional": [
+        19,
+        2,
+        4,
+        1,
+        6,
+        4,
+        7,
+        7,
+        9,
+        13,
+        1,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Caleb Hammer",
+          "count": 450
+        },
+        {
+          "channel": "The Caleb Hammer Show",
+          "count": 16
+        },
+        {
+          "channel": "bettereverydayclips",
+          "count": 9
+        },
+        {
+          "channel": "Caleb Hammer - Clips",
+          "count": 6
+        },
+        {
+          "channel": "Financial Clipper",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "dogs_odin",
+      "label": "Dogs, Puppies & Odin Prep",
+      "short": "Dogs & Odin",
+      "milestone": "Sep Odin arrival peak (130!)",
+      "totalAll": 579,
+      "totalIntentional": 92,
+      "peakMonth": "Sep",
+      "peakMonthCount": 130,
+      "monthlyAll": [
+        34,
+        26,
+        19,
+        10,
+        34,
+        22,
+        63,
+        80,
+        130,
+        71,
+        90,
+        0
+      ],
+      "monthlyIntentional": [
+        8,
+        10,
+        4,
+        2,
+        8,
+        5,
+        10,
+        6,
+        17,
+        10,
+        12,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Ethan McMahon Dog Training",
+          "count": 35
+        },
+        {
+          "channel": "Girl With The Dogs",
+          "count": 25
+        },
+        {
+          "channel": "Cactus",
+          "count": 13
+        },
+        {
+          "channel": "Best Boy Benson",
+          "count": 11
+        },
+        {
+          "channel": "Agirlandadoodle",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming & Genshin Impact",
+      "short": "Gaming & Genshin",
+      "milestone": "Nov GenshinGuru peak (105!)",
+      "totalAll": 464,
+      "totalIntentional": 77,
+      "peakMonth": "Nov",
+      "peakMonthCount": 105,
+      "monthlyAll": [
+        39,
+        38,
+        101,
+        20,
+        42,
+        22,
+        17,
+        37,
+        24,
+        19,
+        105,
+        0
+      ],
+      "monthlyIntentional": [
+        12,
+        17,
+        11,
+        10,
+        6,
+        6,
+        5,
+        3,
+        2,
+        1,
+        4,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "ambiguousamphibian",
+          "count": 26
+        },
+        {
+          "channel": "jett",
+          "count": 11
+        },
+        {
+          "channel": "Doro44",
+          "count": 9
+        },
+        {
+          "channel": "Juniper Dev",
+          "count": 8
+        },
+        {
+          "channel": "Yoshino",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "home_flat",
+      "label": "Home, Flat & Interior Design",
+      "short": "Home & Flat",
+      "milestone": "Aug–Nov flat move surge",
+      "totalAll": 429,
+      "totalIntentional": 45,
+      "peakMonth": "Nov",
+      "peakMonthCount": 57,
+      "monthlyAll": [
+        28,
+        29,
+        26,
+        31,
+        40,
+        39,
+        32,
+        49,
+        53,
+        45,
+        57,
+        0
+      ],
+      "monthlyIntentional": [
+        6,
+        1,
+        4,
+        5,
+        5,
+        3,
+        3,
+        4,
+        5,
+        5,
+        4,
+        0
+      ],
+      "topChannels": [
+        {
+          "channel": "Dear Modern",
+          "count": 62
+        },
+        {
+          "channel": "Uyen Ninh",
+          "count": 13
+        },
+        {
+          "channel": "The Shoestring Decor",
+          "count": 5
+        },
+        {
+          "channel": "Tay BeepBoop",
+          "count": 5
+        },
+        {
+          "channel": "Emmeworks",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "creatorQuadrant": [
+    {
+      "channel": "Sandwiches of History",
+      "total": 67,
+      "intentional": 60,
+      "rapid": 7,
+      "shortsSharePct": 10.4,
+      "topic": "food_drink"
+    },
+    {
+      "channel": "Caleb Hammer",
+      "total": 450,
+      "intentional": 49,
+      "rapid": 401,
+      "shortsSharePct": 89.1,
+      "topic": "finance"
+    },
+    {
+      "channel": "Sophie Silva",
+      "total": 287,
+      "intentional": 42,
+      "rapid": 245,
+      "shortsSharePct": 85.4,
+      "topic": "art_diy"
+    },
+    {
+      "channel": "Nails by aran",
+      "total": 148,
+      "intentional": 40,
+      "rapid": 108,
+      "shortsSharePct": 73.0,
+      "topic": "art_diy"
+    },
+    {
+      "channel": "Historic Royal Palaces",
+      "total": 31,
+      "intentional": 29,
+      "rapid": 2,
+      "shortsSharePct": 6.5,
+      "topic": "history_museums"
+    },
+    {
+      "channel": "The Best In Jest",
+      "total": 34,
+      "intentional": 28,
+      "rapid": 6,
+      "shortsSharePct": 17.6,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "ambiguousamphibian",
+      "total": 26,
+      "intentional": 26,
+      "rapid": 0,
+      "shortsSharePct": 0.0,
+      "topic": "gaming"
+    },
+    {
+      "channel": "withwendy",
+      "total": 60,
+      "intentional": 26,
+      "rapid": 34,
+      "shortsSharePct": 56.7,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "Tom Gilbey",
+      "total": 34,
+      "intentional": 24,
+      "rapid": 10,
+      "shortsSharePct": 29.4,
+      "topic": "food_drink"
+    },
+    {
+      "channel": "Victoria and Albert Museum",
+      "total": 31,
+      "intentional": 24,
+      "rapid": 7,
+      "shortsSharePct": 22.6,
+      "topic": "history_museums"
+    },
+    {
+      "channel": "Bernadette Banner",
+      "total": 30,
+      "intentional": 24,
+      "rapid": 6,
+      "shortsSharePct": 20.0,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "V. Birchwood",
+      "total": 27,
+      "intentional": 24,
+      "rapid": 3,
+      "shortsSharePct": 11.1,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "Mystery Fashionist",
+      "total": 58,
+      "intentional": 22,
+      "rapid": 36,
+      "shortsSharePct": 62.1,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "Rachel Maksy",
+      "total": 29,
+      "intentional": 21,
+      "rapid": 8,
+      "shortsSharePct": 27.6,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "Johnny Kyunghwo",
+      "total": 28,
+      "intentional": 20,
+      "rapid": 8,
+      "shortsSharePct": 28.6,
+      "topic": "food_drink"
+    },
+    {
+      "channel": "LooksByHala",
+      "total": 61,
+      "intentional": 20,
+      "rapid": 41,
+      "shortsSharePct": 67.2,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "mrcodydahler",
+      "total": 41,
+      "intentional": 19,
+      "rapid": 22,
+      "shortsSharePct": 53.7,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "Jon Makes Beats",
+      "total": 21,
+      "intentional": 18,
+      "rapid": 3,
+      "shortsSharePct": 14.3,
+      "topic": "music"
+    },
+    {
+      "channel": "The Space Race",
+      "total": 19,
+      "intentional": 17,
+      "rapid": 2,
+      "shortsSharePct": 10.5,
+      "topic": "tech_ux"
+    },
+    {
+      "channel": "Mrwhosetheboss",
+      "total": 36,
+      "intentional": 16,
+      "rapid": 20,
+      "shortsSharePct": 55.6,
+      "topic": "tech_ux"
+    },
+    {
+      "channel": "FutureCanoe",
+      "total": 27,
+      "intentional": 16,
+      "rapid": 11,
+      "shortsSharePct": 40.7,
+      "topic": "food_drink"
+    },
+    {
+      "channel": "Morgan Eckroth",
+      "total": 25,
+      "intentional": 16,
+      "rapid": 9,
+      "shortsSharePct": 36.0,
+      "topic": "food_drink"
+    },
+    {
+      "channel": "Dylan Huynh",
+      "total": 17,
+      "intentional": 16,
+      "rapid": 1,
+      "shortsSharePct": 5.9,
+      "topic": "food_drink"
+    },
+    {
+      "channel": "Y Street Studio",
+      "total": 112,
+      "intentional": 15,
+      "rapid": 97,
+      "shortsSharePct": 86.6,
+      "topic": "art_diy"
+    },
+    {
+      "channel": "The New York Times",
+      "total": 42,
+      "intentional": 14,
+      "rapid": 28,
+      "shortsSharePct": 66.7,
+      "topic": "history_museums"
+    },
+    {
+      "channel": "Girl With The Dogs",
+      "total": 25,
+      "intentional": 13,
+      "rapid": 12,
+      "shortsSharePct": 48.0,
+      "topic": "dogs_odin"
+    },
+    {
+      "channel": "Evan and Katelyn",
+      "total": 14,
+      "intentional": 13,
+      "rapid": 1,
+      "shortsSharePct": 7.1,
+      "topic": "art_diy"
+    },
+    {
+      "channel": "Punkey Doodles",
+      "total": 120,
+      "intentional": 10,
+      "rapid": 110,
+      "shortsSharePct": 91.7,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "artlust",
+      "total": 115,
+      "intentional": 8,
+      "rapid": 107,
+      "shortsSharePct": 93.0,
+      "topic": "art_diy"
+    },
+    {
+      "channel": "Kalitaku",
+      "total": 90,
+      "intentional": 8,
+      "rapid": 82,
+      "shortsSharePct": 91.1,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "Madeleine White Shorts",
+      "total": 104,
+      "intentional": 7,
+      "rapid": 97,
+      "shortsSharePct": 93.3,
+      "topic": "sewing_fashion"
+    },
+    {
+      "channel": "Alberta Tech",
+      "total": 79,
+      "intentional": 7,
+      "rapid": 72,
+      "shortsSharePct": 91.1,
+      "topic": "tech_ux"
+    },
+    {
+      "channel": "Dare To Improve",
+      "total": 126,
+      "intentional": 5,
+      "rapid": 121,
+      "shortsSharePct": 96.0,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "Uyen Ninh",
+      "total": 151,
+      "intentional": 4,
+      "rapid": 147,
+      "shortsSharePct": 97.4,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "Ari Kytsya",
+      "total": 125,
+      "intentional": 2,
+      "rapid": 123,
+      "shortsSharePct": 98.4,
+      "topic": "comedy_culture"
+    },
+    {
+      "channel": "History by Mae",
+      "total": 88,
+      "intentional": 2,
+      "rapid": 86,
+      "shortsSharePct": 97.7,
+      "topic": "history_museums"
+    }
+  ],
+  "loyaltySpectrum": [
+    {
+      "tier": "1-video discovery",
+      "channels": 10707,
+      "plays": 10707
+    },
+    {
+      "tier": "2–5 plays",
+      "channels": 3645,
+      "plays": 9777
+    },
+    {
+      "tier": "6–20 plays",
+      "channels": 720,
+      "plays": 6937
+    },
+    {
+      "tier": "21–99 regulars",
+      "channels": 112,
+      "plays": 3960
+    },
+    {
+      "tier": "100+ obsession",
+      "channels": 10,
+      "plays": 1738
+    }
+  ],
+  "topChannels": [
+    {
+      "channel": "Caleb Hammer",
+      "videos": 450
+    },
+    {
+      "channel": "Sophie Silva",
+      "videos": 287
+    },
+    {
+      "channel": "Uyen Ninh",
+      "videos": 151
+    },
+    {
+      "channel": "Nails by aran",
+      "videos": 148
+    },
+    {
+      "channel": "Dare To Improve",
+      "videos": 126
+    },
+    {
+      "channel": "Ari Kytsya",
+      "videos": 125
+    },
+    {
+      "channel": "Punkey Doodles",
+      "videos": 120
+    },
+    {
+      "channel": "artlust",
+      "videos": 115
+    },
+    {
+      "channel": "Y Street Studio",
+      "videos": 112
+    },
+    {
+      "channel": "Madeleine White Shorts",
+      "videos": 104
+    },
+    {
+      "channel": "Kalitaku",
+      "videos": 90
+    },
+    {
+      "channel": "History by Mae",
+      "videos": 88
+    },
+    {
+      "channel": "Alberta Tech",
+      "videos": 79
+    },
+    {
+      "channel": "Evie E",
+      "videos": 74
+    },
+    {
+      "channel": "Sandwiches of History",
+      "videos": 67
+    }
+  ],
+  "topIntentionalChannels": [
+    {
+      "channel": "Sandwiches of History",
+      "intentional": 60,
+      "rapid": 7
+    },
+    {
+      "channel": "Caleb Hammer",
+      "intentional": 49,
+      "rapid": 401
+    },
+    {
+      "channel": "Sophie Silva",
+      "intentional": 42,
+      "rapid": 245
+    },
+    {
+      "channel": "Nails by aran",
+      "intentional": 40,
+      "rapid": 108
+    },
+    {
+      "channel": "Historic Royal Palaces",
+      "intentional": 29,
+      "rapid": 2
+    },
+    {
+      "channel": "The Best In Jest",
+      "intentional": 28,
+      "rapid": 6
+    },
+    {
+      "channel": "ambiguousamphibian",
+      "intentional": 26,
+      "rapid": 0
+    },
+    {
+      "channel": "withwendy",
+      "intentional": 26,
+      "rapid": 34
+    },
+    {
+      "channel": "Tom Gilbey",
+      "intentional": 24,
+      "rapid": 10
+    },
+    {
+      "channel": "Victoria and Albert Museum",
+      "intentional": 24,
+      "rapid": 7
+    },
+    {
+      "channel": "Bernadette Banner",
+      "intentional": 24,
+      "rapid": 6
+    },
+    {
+      "channel": "V. Birchwood",
+      "intentional": 24,
+      "rapid": 3
+    }
+  ],
+  "mostRewatched": {
+    "videos": [
+      {
+        "title": "Jenny Wen: The design process is dead. Why Designers can no longer trust it.",
+        "channel": "Hatch Conference",
+        "count": 5
+      },
+      {
+        "title": "Audio by @ZacSpeaksGiant",
+        "channel": "Punkey Doodles",
+        "count": 5
+      },
+      {
+        "title": "Introducing my Newest Design: Sailor Chaps",
+        "channel": "Alli Marye",
+        "count": 2
+      },
+      {
+        "title": "The MAX-POP SimCity...",
+        "channel": "ambiguousamphibian",
+        "count": 2
+      },
+      {
+        "title": "Making my Workshop Look 400 Years Older",
+        "channel": "Rachel Maksy",
+        "count": 2
+      },
+      {
+        "title": "HOW TO NEATLY SEW A QUILTED ZIP POUCH! | MsRosieBea",
+        "channel": "Rosie Caldwell",
+        "count": 2
+      }
+    ],
+    "music": [
+      {
+        "title": "[It Goes Like] Nanana",
+        "artist": "Peggy Gou",
+        "count": 6
+      },
+      {
+        "title": "Silenced (Argy Remix)",
+        "artist": "CamelPhat",
+        "count": 4
+      },
+      {
+        "title": "NICE TRY",
+        "artist": "Dev Lemons",
+        "count": 4
+      },
+      {
+        "title": "MEDIA TRAIN",
+        "artist": "Dev Lemons",
+        "count": 4
+      },
+      {
+        "title": "FACE",
+        "artist": "Dev Lemons",
+        "count": 3
+      },
+      {
+        "title": "Night Train",
+        "artist": "Efdemin",
+        "count": 3
+      }
+    ]
+  },
+  "searchThemes": [
+    {
+      "id": "sewing_fashion",
+      "label": "Sewing & Vintage",
+      "count": 23,
+      "examples": [
+        "rachel maksy",
+        "v birchwood",
+        "bernadette banner",
+        "history of goldwork embroidery",
+        "wtffor sewing",
+        "how to sew handles on a bag"
+      ]
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming & Genshin",
+      "count": 15,
+      "examples": [
+        "yumemizuki mizuki genshin impact",
+        "aino genshin",
+        "zibai genshin",
+        "genshin impact",
+        "genshin best healer",
+        "genshin sucrose gameplay"
+      ]
+    },
+    {
+      "id": "history_museums",
+      "label": "History & Museums",
+      "count": 11,
+      "examples": [
+        "history of goldwork embroidery",
+        "sandwiches of history",
+        "medieval mindset",
+        "medieval smocking",
+        "17th century petticoat",
+        "17th century fashion"
+      ]
+    },
+    {
+      "id": "food_drink",
+      "label": "Food, Coffee & Wine",
+      "count": 7,
+      "examples": [
+        "sage bambino plus cleaning cycle",
+        "morgan eckroth",
+        "lao gan ma peanuts in chilli oil",
+        "sandwiches of history",
+        "futurecanoe",
+        "tom wine"
+      ]
+    },
+    {
+      "id": "tech_ux",
+      "label": "Tech & UX",
+      "count": 6,
+      "examples": [
+        "scott yu-jan",
+        "touchdesigner",
+        "mit professor figma",
+        "space race",
+        "2026 ux trends",
+        "2026 design trends"
+      ]
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "count": 5,
+      "examples": [
+        "enter shikari",
+        "cleopatrick",
+        "turnstile",
+        "dev lemons",
+        "jon makes beats"
+      ]
+    },
+    {
+      "id": "art_diy",
+      "label": "Art & DIY",
+      "count": 4,
+      "examples": [
+        "punished props",
+        "restoration video",
+        "evan and katelyn",
+        "baumgartner fine art restoration"
+      ]
+    },
+    {
+      "id": "dogs_odin",
+      "label": "Dogs & Odin",
+      "count": 1,
+      "examples": [
+        "girl with the dogs German Shepherd"
+      ]
+    }
+  ]
+}

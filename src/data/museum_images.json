@@ -1,0 +1,122 @@
+{
+  "prague-castle": {
+    "slug": "prague-castle",
+    "museum": "Prague Castle",
+    "src": "/museums/prague-castle.jpg",
+    "sourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Prague_Castle_from_Vltava_bank.jpg",
+    "width": 1200,
+    "height": 720
+  },
+  "golden-lane": {
+    "slug": "golden-lane",
+    "museum": "Golden Lane",
+    "src": "/museums/golden-lane.jpg",
+    "sourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Prague_-_Zlata_ulicka.jpg",
+    "width": 1200,
+    "height": 900
+  },
+  "klementinum": {
+    "slug": "klementinum",
+    "museum": "Klementinum",
+    "src": "/museums/klementinum.jpg",
+    "sourceImageUrl": "https://cdn.praguecitytourism.city/2024/03/13061825/klementinum-cerven2023-martin-faltejsek-05-1.jpg",
+    "width": 1200,
+    "height": 800
+  },
+  "antonin-dvorak-museum": {
+    "slug": "antonin-dvorak-museum",
+    "museum": "Antonin Dvorak Museum",
+    "src": "/museums/antonin-dvorak-museum.jpg",
+    "sourceImageUrl": "https://www.nm.cz/en/file/5a0872033373b68876b2521a9a483f14/27260/_MAD_nov%C3%BD.jpg",
+    "width": 1200,
+    "height": 826
+  },
+  "museum-of-communism": {
+    "slug": "museum-of-communism",
+    "museum": "Museum of Communism",
+    "src": "/museums/museum-of-communism.jpg",
+    "sourceImageUrl": "https://cdn.praguecitytourism.city/2024/04/11145933/4-scaled.jpg",
+    "width": 1200,
+    "height": 800
+  },
+  "spanish-synagogue": {
+    "slug": "spanish-synagogue",
+    "museum": "Spanish Synagogue",
+    "src": "/museums/spanish-synagogue.jpg",
+    "sourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Praha_Spanish_Synagogue_Interior_01.jpg",
+    "width": 773,
+    "height": 1200
+  },
+  "tate-modern": {
+    "slug": "tate-modern",
+    "museum": "Tate Modern",
+    "src": "/museums/tate-modern.jpg",
+    "sourceImageUrl": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/tate_modern_1jpg.width-600.jpg",
+    "width": 600,
+    "height": 400
+  },
+  "gravensteen-castle": {
+    "slug": "gravensteen-castle",
+    "museum": "Gravensteen Castle",
+    "src": "/museums/gravensteen-castle.jpg",
+    "sourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Gent_Gravensteen_R01.jpg",
+    "width": 1200,
+    "height": 864
+  },
+  "royal-academy-of-arts": {
+    "slug": "royal-academy-of-arts",
+    "museum": "Royal Academy of Arts",
+    "src": "/museums/royal-academy-of-arts.jpg",
+    "sourceImageUrl": "https://cdn.royalacademy.org.uk/images/mq0u28se1hh6uouoyc.jpg?width=800&ratio=4:3&format=auto",
+    "width": 800,
+    "height": 600
+  },
+  "courtauld-gallery": {
+    "slug": "courtauld-gallery",
+    "museum": "Courtauld Gallery",
+    "src": "/museums/courtauld-gallery.jpg",
+    "sourceImageUrl": "https://courtauld.ac.uk/wp-content/uploads/2025/09/toor-social.jpg",
+    "width": 1200,
+    "height": 800
+  },
+  "design-museum": {
+    "slug": "design-museum",
+    "museum": "Design Museum",
+    "src": "/museums/design-museum.jpg",
+    "sourceImageUrl": "https://designmuseum.org/image/9f022611-7f0e-46be-a6fe-18e919d760e8?width=1200",
+    "width": 1200,
+    "height": 639
+  },
+  "building-centre": {
+    "slug": "building-centre",
+    "museum": "Building Centre",
+    "src": "/museums/building-centre.jpg",
+    "sourceImageUrl": "https://s3.eu-west-3.wasabisys.com/building-centre/media-live/w1440/featured/untitled-design.png",
+    "width": 1200,
+    "height": 960
+  },
+  "wallace-collection": {
+    "slug": "wallace-collection",
+    "museum": "Wallace Collection",
+    "src": "/museums/wallace-collection.jpg",
+    "sourceImageUrl": "https://www.wallacecollection.org/media/images/Sir_Winston_Churchill_Cap_dAil_Alp.2e16d0ba.fill-720x720.jpg",
+    "width": 720,
+    "height": 720
+  },
+  "national-portrait-gallery": {
+    "slug": "national-portrait-gallery",
+    "museum": "National Portrait Gallery",
+    "src": "/museums/national-portrait-gallery.jpg",
+    "sourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/National_Portrait_Gallery%2C_London%2C_main_entrance.JPG",
+    "width": 900,
+    "height": 1200
+  },
+  "british-museum": {
+    "slug": "british-museum",
+    "museum": "British Museum",
+    "src": "/museums/british-museum.jpg",
+    "sourceImageUrl": "https://www.japansociety.org.uk/usercontent/e75552fc1d156ee971042203e7d46347/BM-Samurai-main.jpeg",
+    "width": 1200,
+    "height": 422
+  }
+}

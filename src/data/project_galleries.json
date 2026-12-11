@@ -1,0 +1,1586 @@
+{
+  "alexandra-s-wedding-bag": {
+    "slug": "alexandra-s-wedding-bag",
+    "cover": "/projects/alexandra-s-wedding-bag/14.jpg",
+    "coverJpg": "/projects/alexandra-s-wedding-bag.jpg",
+    "photoCount": 14,
+    "startDate": "2026-07-20",
+    "endDate": "2026-08-17",
+    "dateRangeLabel": "Jul 20 \u2013 Aug 17",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/alexandra-s-wedding-bag/01.jpg",
+        "origName": "PXL_20260720_131004578.jpg",
+        "takenAt": "2026-07-20T14:10:04",
+        "dateShort": "Jul 20",
+        "dateLabel": "Jul 20, 2026 \u00b7 14:10",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/alexandra-s-wedding-bag/02.jpg",
+        "origName": "PXL_20260720_161004748.jpg",
+        "takenAt": "2026-07-20T17:10:04",
+        "dateShort": "Jul 20",
+        "dateLabel": "Jul 20, 2026 \u00b7 17:10",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/alexandra-s-wedding-bag/03.jpg",
+        "origName": "PXL_20260720_161028554.jpg",
+        "takenAt": "2026-07-20T17:10:28",
+        "dateShort": "Jul 20",
+        "dateLabel": "Jul 20, 2026 \u00b7 17:10",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/alexandra-s-wedding-bag/04.jpg",
+        "origName": "PXL_20260720_183103450.jpg",
+        "takenAt": "2026-07-20T19:31:03",
+        "dateShort": "Jul 20",
+        "dateLabel": "Jul 20, 2026 \u00b7 19:31",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/alexandra-s-wedding-bag/05.jpg",
+        "origName": "PXL_20260720_183107983.jpg",
+        "takenAt": "2026-07-20T19:31:07",
+        "dateShort": "Jul 20",
+        "dateLabel": "Jul 20, 2026 \u00b7 19:31",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/alexandra-s-wedding-bag/06.jpg",
+        "origName": "PXL_20260723_161120236.jpg",
+        "takenAt": "2026-07-23T17:11:20",
+        "dateShort": "Jul 23",
+        "dateLabel": "Jul 23, 2026 \u00b7 17:11",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/alexandra-s-wedding-bag/07.jpg",
+        "origName": "PXL_20260723_163656972.jpg",
+        "takenAt": "2026-07-23T17:36:56",
+        "dateShort": "Jul 23",
+        "dateLabel": "Jul 23, 2026 \u00b7 17:36",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/alexandra-s-wedding-bag/08.jpg",
+        "origName": "PXL_20260727_210055027.jpg",
+        "takenAt": "2026-07-27T22:00:55",
+        "dateShort": "Jul 27",
+        "dateLabel": "Jul 27, 2026 \u00b7 22:00",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/alexandra-s-wedding-bag/09.jpg",
+        "origName": "PXL_20260727_210111827.jpg",
+        "takenAt": "2026-07-27T22:01:11",
+        "dateShort": "Jul 27",
+        "dateLabel": "Jul 27, 2026 \u00b7 22:01",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 10,
+        "src": "/projects/alexandra-s-wedding-bag/10.jpg",
+        "origName": "PXL_20260810_144837448.jpg",
+        "takenAt": "2026-08-10T15:48:37",
+        "dateShort": "Aug 10",
+        "dateLabel": "Aug 10, 2026 \u00b7 15:48",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 11,
+        "src": "/projects/alexandra-s-wedding-bag/11.jpg",
+        "origName": "PXL_20260810_151128053.jpg",
+        "takenAt": "2026-08-10T16:11:28",
+        "dateShort": "Aug 10",
+        "dateLabel": "Aug 10, 2026 \u00b7 16:11",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 12,
+        "src": "/projects/alexandra-s-wedding-bag/12.jpg",
+        "origName": "PXL_20260810_172059500.jpg",
+        "takenAt": "2026-08-10T18:20:59",
+        "dateShort": "Aug 10",
+        "dateLabel": "Aug 10, 2026 \u00b7 18:20",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 13,
+        "src": "/projects/alexandra-s-wedding-bag/13.jpg",
+        "origName": "PXL_20260810_173552543.jpg",
+        "takenAt": "2026-08-10T18:35:52",
+        "dateShort": "Aug 10",
+        "dateLabel": "Aug 10, 2026 \u00b7 18:35",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 14,
+        "src": "/projects/alexandra-s-wedding-bag/14.jpg",
+        "origName": "PXL_20260817_180339946.jpg",
+        "takenAt": "2026-08-17T19:03:39",
+        "dateShort": "Aug 17",
+        "dateLabel": "Aug 17, 2026 \u00b7 19:03",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "belgium-scavenger-hunt-murder-mystery": {
+    "slug": "belgium-scavenger-hunt-murder-mystery",
+    "cover": "/projects/belgium-scavenger-hunt-murder-mystery/09.jpg",
+    "coverJpg": "/projects/belgium-scavenger-hunt-murder-mystery.jpg",
+    "photoCount": 9,
+    "startDate": "2026-06-22",
+    "endDate": "2026-06-29",
+    "dateRangeLabel": "Jun 22 \u2013 Jun 29",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/01.jpg",
+        "origName": "PXL_20260622_105342397.jpg",
+        "takenAt": "2026-06-22T11:53:42",
+        "dateShort": "Jun 22",
+        "dateLabel": "Jun 22, 2026 \u00b7 11:53",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/02.jpg",
+        "origName": "PXL_20260622_131138136.jpg",
+        "takenAt": "2026-06-22T14:11:38",
+        "dateShort": "Jun 22",
+        "dateLabel": "Jun 22, 2026 \u00b7 14:11",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/03.jpg",
+        "origName": "DSC00974.JPG",
+        "takenAt": "2026-06-22T17:27:40",
+        "dateShort": "Jun 22",
+        "dateLabel": "Jun 22, 2026 \u00b7 17:27",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/04.jpg",
+        "origName": "PXL_20260622_172343814.jpg",
+        "takenAt": "2026-06-22T18:23:43",
+        "dateShort": "Jun 22",
+        "dateLabel": "Jun 22, 2026 \u00b7 18:23",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/05.jpg",
+        "origName": "PXL_20260625_203755391.jpg",
+        "takenAt": "2026-06-25T21:37:55",
+        "dateShort": "Jun 25",
+        "dateLabel": "Jun 25, 2026 \u00b7 21:37",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/06.jpg",
+        "origName": "DSC00977.JPG",
+        "takenAt": "2026-06-26T07:12:15",
+        "dateShort": "Jun 26",
+        "dateLabel": "Jun 26, 2026 \u00b7 07:12",
+        "width": 1365,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/07.jpg",
+        "origName": "PXL_20260628_092807803.jpg",
+        "takenAt": "2026-06-28T11:28:07",
+        "dateShort": "Jun 28",
+        "dateLabel": "Jun 28, 2026 \u00b7 11:28",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/08.jpg",
+        "origName": "PXL_20260628_205143211.jpg",
+        "takenAt": "2026-06-28T22:51:43",
+        "dateShort": "Jun 28",
+        "dateLabel": "Jun 28, 2026 \u00b7 22:51",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/belgium-scavenger-hunt-murder-mystery/09.jpg",
+        "origName": "PXL_20260629_075731852.MP.jpg",
+        "takenAt": "2026-06-29T09:57:31",
+        "dateShort": "Jun 29",
+        "dateLabel": "Jun 29, 2026 \u00b7 09:57",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "d-d-dice-pouch": {
+    "slug": "d-d-dice-pouch",
+    "cover": "/projects/d-d-dice-pouch/21.jpg",
+    "coverJpg": "/projects/d-d-dice-pouch.jpg",
+    "photoCount": 21,
+    "startDate": "2026-04-03",
+    "endDate": "2026-04-06",
+    "dateRangeLabel": "Apr 3 \u2013 Apr 6",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/d-d-dice-pouch/01.jpg",
+        "origName": "DSC01475.JPG",
+        "takenAt": "2026-04-03T13:10:17",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 13:10",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/d-d-dice-pouch/02.jpg",
+        "origName": "DSC01476.JPG",
+        "takenAt": "2026-04-03T13:10:20",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 13:10",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/d-d-dice-pouch/03.jpg",
+        "origName": "DSC01477.JPG",
+        "takenAt": "2026-04-03T14:18:17",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 14:18",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/d-d-dice-pouch/04.jpg",
+        "origName": "DSC01478.JPG",
+        "takenAt": "2026-04-03T14:18:21",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 14:18",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/d-d-dice-pouch/05.jpg",
+        "origName": "DSC01479.JPG",
+        "takenAt": "2026-04-03T15:42:54",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 15:42",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/d-d-dice-pouch/06.jpg",
+        "origName": "DSC01480.JPG",
+        "takenAt": "2026-04-03T16:39:44",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 16:39",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/d-d-dice-pouch/07.jpg",
+        "origName": "DSC01481.JPG",
+        "takenAt": "2026-04-03T18:23:02",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 18:23",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/d-d-dice-pouch/08.jpg",
+        "origName": "DSC01482.JPG",
+        "takenAt": "2026-04-03T18:23:09",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 18:23",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/d-d-dice-pouch/09.jpg",
+        "origName": "PXL_20260403_175439485.jpg",
+        "takenAt": "2026-04-03T18:54:39",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 18:54",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 10,
+        "src": "/projects/d-d-dice-pouch/10.jpg",
+        "origName": "PXL_20260403_175533584.jpg",
+        "takenAt": "2026-04-03T18:55:33",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 18:55",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 11,
+        "src": "/projects/d-d-dice-pouch/11.jpg",
+        "origName": "PXL_20260403_175545191.jpg",
+        "takenAt": "2026-04-03T18:55:45",
+        "dateShort": "Apr 3",
+        "dateLabel": "Apr 3, 2026 \u00b7 18:55",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 12,
+        "src": "/projects/d-d-dice-pouch/12.jpg",
+        "origName": "DSC01483.JPG",
+        "takenAt": "2026-04-05T16:33:30",
+        "dateShort": "Apr 5",
+        "dateLabel": "Apr 5, 2026 \u00b7 16:33",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 13,
+        "src": "/projects/d-d-dice-pouch/13.jpg",
+        "origName": "PXL_20260405_183244768.jpg",
+        "takenAt": "2026-04-05T19:32:44",
+        "dateShort": "Apr 5",
+        "dateLabel": "Apr 5, 2026 \u00b7 19:32",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 14,
+        "src": "/projects/d-d-dice-pouch/14.jpg",
+        "origName": "DSC01485.JPG",
+        "takenAt": "2026-04-06T14:41:39",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 14:41",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 15,
+        "src": "/projects/d-d-dice-pouch/15.jpg",
+        "origName": "DSC01486.JPG",
+        "takenAt": "2026-04-06T15:42:13",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 15:42",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 16,
+        "src": "/projects/d-d-dice-pouch/16.jpg",
+        "origName": "DSC01488.JPG",
+        "takenAt": "2026-04-06T15:42:33",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 15:42",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 17,
+        "src": "/projects/d-d-dice-pouch/17.jpg",
+        "origName": "DSC01489.JPG",
+        "takenAt": "2026-04-06T15:54:41",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 15:54",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 18,
+        "src": "/projects/d-d-dice-pouch/18.jpg",
+        "origName": "DSC01490.JPG",
+        "takenAt": "2026-04-06T17:38:12",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 17:38",
+        "width": 2048,
+        "height": 1365,
+        "isFinal": false
+      },
+      {
+        "step": 19,
+        "src": "/projects/d-d-dice-pouch/19.jpg",
+        "origName": "PXL_20260406_181226562.jpg",
+        "takenAt": "2026-04-06T19:12:26",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 19:12",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 20,
+        "src": "/projects/d-d-dice-pouch/20.jpg",
+        "origName": "PXL_20260406_193354061.jpg",
+        "takenAt": "2026-04-06T20:33:54",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 20:33",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 21,
+        "src": "/projects/d-d-dice-pouch/21.jpg",
+        "origName": "PXL_20260406_193423133.jpg",
+        "takenAt": "2026-04-06T20:34:23",
+        "dateShort": "Apr 6",
+        "dateLabel": "Apr 6, 2026 \u00b7 20:34",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "denim-handbag": {
+    "slug": "denim-handbag",
+    "cover": "/projects/denim-handbag/18.jpg",
+    "coverJpg": "/projects/denim-handbag.jpg",
+    "photoCount": 18,
+    "startDate": "2026-04-19",
+    "endDate": "2026-07-11",
+    "dateRangeLabel": "Apr 19 \u2013 Jul 11",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/denim-handbag/01.jpg",
+        "origName": "PXL_20260419_110357743.jpg",
+        "takenAt": "2026-04-19T12:03:57",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 12:03",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/denim-handbag/02.jpg",
+        "origName": "PXL_20260419_111802608.MP.jpg",
+        "takenAt": "2026-04-19T12:18:02",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 12:18",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/denim-handbag/03.jpg",
+        "origName": "PXL_20260419_112603903.jpg",
+        "takenAt": "2026-04-19T12:26:03",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 12:26",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/denim-handbag/04.jpg",
+        "origName": "PXL_20260419_113622188.jpg",
+        "takenAt": "2026-04-19T12:36:22",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 12:36",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/denim-handbag/05.jpg",
+        "origName": "PXL_20260419_114329635.jpg",
+        "takenAt": "2026-04-19T12:43:29",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 12:43",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/denim-handbag/06.jpg",
+        "origName": "PXL_20260419_151000484.jpg",
+        "takenAt": "2026-04-19T16:10:00",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 16:10",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/denim-handbag/07.jpg",
+        "origName": "PXL_20260419_161421087.jpg",
+        "takenAt": "2026-04-19T17:14:21",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 17:14",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/denim-handbag/08.jpg",
+        "origName": "PXL_20260419_194821592.jpg",
+        "takenAt": "2026-04-19T20:48:21",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 20:48",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/denim-handbag/09.jpg",
+        "origName": "PXL_20260419_194832740.jpg",
+        "takenAt": "2026-04-19T20:48:32",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 20:48",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 10,
+        "src": "/projects/denim-handbag/10.jpg",
+        "origName": "PXL_20260419_194841115.jpg",
+        "takenAt": "2026-04-19T20:48:41",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 20:48",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 11,
+        "src": "/projects/denim-handbag/11.jpg",
+        "origName": "PXL_20260419_222137427.jpg",
+        "takenAt": "2026-04-19T23:21:37",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 23:21",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 12,
+        "src": "/projects/denim-handbag/12.jpg",
+        "origName": "PXL_20260419_222154035.jpg",
+        "takenAt": "2026-04-19T23:21:54",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 23:21",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 13,
+        "src": "/projects/denim-handbag/13.jpg",
+        "origName": "PXL_20260419_224926204.jpg",
+        "takenAt": "2026-04-19T23:49:26",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 23:49",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 14,
+        "src": "/projects/denim-handbag/14.jpg",
+        "origName": "PXL_20260419_224935833.jpg",
+        "takenAt": "2026-04-19T23:49:35",
+        "dateShort": "Apr 19",
+        "dateLabel": "Apr 19, 2026 \u00b7 23:49",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 15,
+        "src": "/projects/denim-handbag/15.jpg",
+        "origName": "PXL_20260419_230344840.jpg",
+        "takenAt": "2026-04-20T00:03:44",
+        "dateShort": "Apr 20",
+        "dateLabel": "Apr 20, 2026 \u00b7 00:03",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 16,
+        "src": "/projects/denim-handbag/16.jpg",
+        "origName": "PXL_20260419_230444924.PORTRAIT.jpg",
+        "takenAt": "2026-04-20T00:04:44",
+        "dateShort": "Apr 20",
+        "dateLabel": "Apr 20, 2026 \u00b7 00:04",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 17,
+        "src": "/projects/denim-handbag/17.jpg",
+        "origName": "PXL_20260711_183939496.jpg",
+        "takenAt": "2026-07-11T13:39:39",
+        "dateShort": "Jul 11",
+        "dateLabel": "Jul 11, 2026 \u00b7 13:39",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 18,
+        "src": "/projects/denim-handbag/18.jpg",
+        "origName": "PXL_20260711_184115433.jpg",
+        "takenAt": "2026-07-11T13:41:15",
+        "dateShort": "Jul 11",
+        "dateLabel": "Jul 11, 2026 \u00b7 13:41",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "dragon-goldwork": {
+    "slug": "dragon-goldwork",
+    "cover": "/projects/dragon-goldwork/06.jpg",
+    "coverJpg": "/projects/dragon-goldwork.jpg",
+    "photoCount": 6,
+    "startDate": "2026-05-04",
+    "endDate": "2026-10-19",
+    "dateRangeLabel": "May 4 \u2013 Oct 19",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/dragon-goldwork/01.jpg",
+        "origName": "PXL_20260504_115528141.jpg",
+        "takenAt": "2026-05-04T12:55:28",
+        "dateShort": "May 4",
+        "dateLabel": "May 4, 2026 \u00b7 12:55",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/dragon-goldwork/02.jpg",
+        "origName": "PXL_20260504_132756528.jpg",
+        "takenAt": "2026-05-04T14:27:56",
+        "dateShort": "May 4",
+        "dateLabel": "May 4, 2026 \u00b7 14:27",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/dragon-goldwork/03.jpg",
+        "origName": "PXL_20260504_151940476.jpg",
+        "takenAt": "2026-05-04T16:19:40",
+        "dateShort": "May 4",
+        "dateLabel": "May 4, 2026 \u00b7 16:19",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/dragon-goldwork/04.jpg",
+        "origName": "PXL_20260504_183208611.MP.jpg",
+        "takenAt": "2026-05-04T19:32:08",
+        "dateShort": "May 4",
+        "dateLabel": "May 4, 2026 \u00b7 19:32",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/dragon-goldwork/05.jpg",
+        "origName": "PXL_20260504_183215480.jpg",
+        "takenAt": "2026-05-04T19:32:15",
+        "dateShort": "May 4",
+        "dateLabel": "May 4, 2026 \u00b7 19:32",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/dragon-goldwork/06.jpg",
+        "origName": "original_545ec61b-c847-4df1-8423-e49a6f085513_PXL_20261019_095012719.jpg",
+        "takenAt": "2026-10-19T10:50:12",
+        "dateShort": "Oct 19",
+        "dateLabel": "Oct 19, 2026 \u00b7 10:50",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": true
+      }
+    ]
+  },
+  "elizabethan-blackwork-sweatshirt": {
+    "slug": "elizabethan-blackwork-sweatshirt",
+    "cover": "/projects/elizabethan-blackwork-sweatshirt/03.jpg",
+    "coverJpg": "/projects/elizabethan-blackwork-sweatshirt.jpg",
+    "photoCount": 3,
+    "startDate": "2026-06-02",
+    "endDate": "2026-06-09",
+    "dateRangeLabel": "Jun 2 \u2013 Jun 9",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/elizabethan-blackwork-sweatshirt/01.jpg",
+        "origName": "PXL_20260602_214036596.jpg",
+        "takenAt": "2026-06-02T22:40:36",
+        "dateShort": "Jun 2",
+        "dateLabel": "Jun 2, 2026 \u00b7 22:40",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/elizabethan-blackwork-sweatshirt/02.jpg",
+        "origName": "PXL_20260609_173824385.jpg",
+        "takenAt": "2026-06-09T18:38:24",
+        "dateShort": "Jun 9",
+        "dateLabel": "Jun 9, 2026 \u00b7 18:38",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/elizabethan-blackwork-sweatshirt/03.jpg",
+        "origName": "PXL_20260609_182948010.jpg",
+        "takenAt": "2026-06-09T19:29:48",
+        "dateShort": "Jun 9",
+        "dateLabel": "Jun 9, 2026 \u00b7 19:29",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": true
+      }
+    ]
+  },
+  "genshinguru": {
+    "slug": "genshinguru",
+    "cover": "/projects/genshinguru/06.jpg",
+    "coverJpg": "/projects/genshinguru.jpg",
+    "photoCount": 6,
+    "startDate": "2026-11-29",
+    "endDate": "2026-11-29",
+    "dateRangeLabel": "Nov 29",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/genshinguru/01.jpg",
+        "origName": "Screenshot 2026-11-29 at 11.20.42.png",
+        "takenAt": "2026-11-29T11:20:42",
+        "dateShort": "Nov 29",
+        "dateLabel": "Nov 29, 2026 \u00b7 11:20",
+        "width": 2048,
+        "height": 1033,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/genshinguru/02.jpg",
+        "origName": "Screenshot 2026-11-29 at 11.20.53.png",
+        "takenAt": "2026-11-29T11:20:53",
+        "dateShort": "Nov 29",
+        "dateLabel": "Nov 29, 2026 \u00b7 11:20",
+        "width": 2048,
+        "height": 1036,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/genshinguru/03.jpg",
+        "origName": "Screenshot 2026-11-29 at 11.21.04.png",
+        "takenAt": "2026-11-29T11:21:04",
+        "dateShort": "Nov 29",
+        "dateLabel": "Nov 29, 2026 \u00b7 11:21",
+        "width": 2048,
+        "height": 1034,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/genshinguru/04.jpg",
+        "origName": "Screenshot 2026-11-29 at 11.21.15.png",
+        "takenAt": "2026-11-29T11:21:15",
+        "dateShort": "Nov 29",
+        "dateLabel": "Nov 29, 2026 \u00b7 11:21",
+        "width": 2048,
+        "height": 1030,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/genshinguru/05.jpg",
+        "origName": "Screenshot 2026-11-29 at 11.21.46.png",
+        "takenAt": "2026-11-29T11:21:46",
+        "dateShort": "Nov 29",
+        "dateLabel": "Nov 29, 2026 \u00b7 11:21",
+        "width": 2048,
+        "height": 1042,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/genshinguru/06.jpg",
+        "origName": "Screenshot 2026-11-29 at 11.22.41.png",
+        "takenAt": "2026-11-29T11:22:41",
+        "dateShort": "Nov 29",
+        "dateLabel": "Nov 29, 2026 \u00b7 11:22",
+        "width": 2048,
+        "height": 1034,
+        "isFinal": true
+      }
+    ]
+  },
+  "hand-lock-classical-monogramming": {
+    "slug": "hand-lock-classical-monogramming",
+    "cover": "/projects/hand-lock-classical-monogramming/04.jpg",
+    "coverJpg": "/projects/hand-lock-classical-monogramming.jpg",
+    "photoCount": 4,
+    "startDate": "2026-07-18",
+    "endDate": "2026-07-19",
+    "dateRangeLabel": "Jul 18 \u2013 Jul 19",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/hand-lock-classical-monogramming/01.jpg",
+        "origName": "PXL_20260718_093052337.MP.jpg",
+        "takenAt": "2026-07-18T10:30:52",
+        "dateShort": "Jul 18",
+        "dateLabel": "Jul 18, 2026 \u00b7 10:30",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/hand-lock-classical-monogramming/02.jpg",
+        "origName": "PXL_20260719_104116286.jpg",
+        "takenAt": "2026-07-19T11:41:16",
+        "dateShort": "Jul 19",
+        "dateLabel": "Jul 19, 2026 \u00b7 11:41",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/hand-lock-classical-monogramming/03.jpg",
+        "origName": "PXL_20260719_143517548.jpg",
+        "takenAt": "2026-07-19T15:35:17",
+        "dateShort": "Jul 19",
+        "dateLabel": "Jul 19, 2026 \u00b7 15:35",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/hand-lock-classical-monogramming/04.jpg",
+        "origName": "PXL_20260719_151839974.jpg",
+        "takenAt": "2026-07-19T16:18:39",
+        "dateShort": "Jul 19",
+        "dateLabel": "Jul 19, 2026 \u00b7 16:18",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "hand-lock-embroidery-class": {
+    "slug": "hand-lock-embroidery-class",
+    "cover": "/projects/hand-lock-embroidery-class/09.jpg",
+    "coverJpg": "/projects/hand-lock-embroidery-class.jpg",
+    "photoCount": 9,
+    "startDate": "2026-03-20",
+    "endDate": "2026-03-21",
+    "dateRangeLabel": "Mar 20 \u2013 Mar 21",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/hand-lock-embroidery-class/01.jpg",
+        "origName": "PXL_20260320_100349103.jpg",
+        "takenAt": "2026-03-20T10:03:49",
+        "dateShort": "Mar 20",
+        "dateLabel": "Mar 20, 2026 \u00b7 10:03",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/hand-lock-embroidery-class/02.jpg",
+        "origName": "PXL_20260320_102953569.jpg",
+        "takenAt": "2026-03-20T10:29:53",
+        "dateShort": "Mar 20",
+        "dateLabel": "Mar 20, 2026 \u00b7 10:29",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/hand-lock-embroidery-class/03.jpg",
+        "origName": "PXL_20260320_120150372.jpg",
+        "takenAt": "2026-03-20T12:01:50",
+        "dateShort": "Mar 20",
+        "dateLabel": "Mar 20, 2026 \u00b7 12:01",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/hand-lock-embroidery-class/04.jpg",
+        "origName": "PXL_20260320_152334248.jpg",
+        "takenAt": "2026-03-20T15:23:34",
+        "dateShort": "Mar 20",
+        "dateLabel": "Mar 20, 2026 \u00b7 15:23",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/hand-lock-embroidery-class/05.jpg",
+        "origName": "PXL_20260320_160607189.jpg",
+        "takenAt": "2026-03-20T16:06:07",
+        "dateShort": "Mar 20",
+        "dateLabel": "Mar 20, 2026 \u00b7 16:06",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/hand-lock-embroidery-class/06.jpg",
+        "origName": "PXL_20260321_103058345.jpg",
+        "takenAt": "2026-03-21T10:30:58",
+        "dateShort": "Mar 21",
+        "dateLabel": "Mar 21, 2026 \u00b7 10:30",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/hand-lock-embroidery-class/07.jpg",
+        "origName": "PXL_20260321_170702510.jpg",
+        "takenAt": "2026-03-21T17:07:02",
+        "dateShort": "Mar 21",
+        "dateLabel": "Mar 21, 2026 \u00b7 17:07",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/hand-lock-embroidery-class/08.jpg",
+        "origName": "PXL_20260321_174641297.jpg",
+        "takenAt": "2026-03-21T17:46:41",
+        "dateShort": "Mar 21",
+        "dateLabel": "Mar 21, 2026 \u00b7 17:46",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/hand-lock-embroidery-class/09.jpg",
+        "origName": "PXL_20260321_174645987.jpg",
+        "takenAt": "2026-03-21T17:46:45",
+        "dateShort": "Mar 21",
+        "dateLabel": "Mar 21, 2026 \u00b7 17:46",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "hand-lock-floral-painting-embroidery": {
+    "slug": "hand-lock-floral-painting-embroidery",
+    "cover": "/projects/hand-lock-floral-painting-embroidery/11.jpg",
+    "coverJpg": "/projects/hand-lock-floral-painting-embroidery.jpg",
+    "photoCount": 11,
+    "startDate": "2026-10-03",
+    "endDate": "2026-10-04",
+    "dateRangeLabel": "Oct 3 \u2013 Oct 4",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/hand-lock-floral-painting-embroidery/01.jpg",
+        "origName": "PXL_20261003_092628013.jpg",
+        "takenAt": "2026-10-03T10:26:28",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 10:26",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/hand-lock-floral-painting-embroidery/02.jpg",
+        "origName": "PXL_20261003_100512340.jpg",
+        "takenAt": "2026-10-03T11:05:12",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 11:05",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/hand-lock-floral-painting-embroidery/03.jpg",
+        "origName": "PXL_20261003_103334604.jpg",
+        "takenAt": "2026-10-03T11:33:34",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 11:33",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/hand-lock-floral-painting-embroidery/04.jpg",
+        "origName": "PXL_20261003_103338800.jpg",
+        "takenAt": "2026-10-03T11:33:38",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 11:33",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/hand-lock-floral-painting-embroidery/05.jpg",
+        "origName": "PXL_20261003_132857551.jpg",
+        "takenAt": "2026-10-03T14:28:57",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 14:28",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/hand-lock-floral-painting-embroidery/06.jpg",
+        "origName": "PXL_20261003_152356395.jpg",
+        "takenAt": "2026-10-03T16:23:56",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 16:23",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/hand-lock-floral-painting-embroidery/07.jpg",
+        "origName": "PXL_20261003_152403550.jpg",
+        "takenAt": "2026-10-03T16:24:03",
+        "dateShort": "Oct 3",
+        "dateLabel": "Oct 3, 2026 \u00b7 16:24",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/hand-lock-floral-painting-embroidery/08.jpg",
+        "origName": "PXL_20261004_112008230.jpg",
+        "takenAt": "2026-10-04T12:20:08",
+        "dateShort": "Oct 4",
+        "dateLabel": "Oct 4, 2026 \u00b7 12:20",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/hand-lock-floral-painting-embroidery/09.jpg",
+        "origName": "PXL_20261004_152835780.jpg",
+        "takenAt": "2026-10-04T16:28:35",
+        "dateShort": "Oct 4",
+        "dateLabel": "Oct 4, 2026 \u00b7 16:28",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 10,
+        "src": "/projects/hand-lock-floral-painting-embroidery/10.jpg",
+        "origName": "PXL_20261004_152848610.jpg",
+        "takenAt": "2026-10-04T16:28:48",
+        "dateShort": "Oct 4",
+        "dateLabel": "Oct 4, 2026 \u00b7 16:28",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 11,
+        "src": "/projects/hand-lock-floral-painting-embroidery/11.jpg",
+        "origName": "PXL_20261004_152856955.jpg",
+        "takenAt": "2026-10-04T16:28:56",
+        "dateShort": "Oct 4",
+        "dateLabel": "Oct 4, 2026 \u00b7 16:28",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "odin-s-shakespeare-cape": {
+    "slug": "odin-s-shakespeare-cape",
+    "cover": "/projects/odin-s-shakespeare-cape/06.jpg",
+    "coverJpg": "/projects/odin-s-shakespeare-cape.jpg",
+    "photoCount": 6,
+    "startDate": "2026-10-05",
+    "endDate": "2026-10-28",
+    "dateRangeLabel": "Oct 5 \u2013 Oct 28",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/odin-s-shakespeare-cape/01.jpg",
+        "origName": "PXL_20261005_174517066.jpg",
+        "takenAt": "2026-10-05T18:45:17",
+        "dateShort": "Oct 5",
+        "dateLabel": "Oct 5, 2026 \u00b7 18:45",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/odin-s-shakespeare-cape/02.jpg",
+        "origName": "IMG-20261006-WA0015.jpg",
+        "takenAt": "2026-10-06T12:00:00",
+        "dateShort": "Oct 6",
+        "dateLabel": "Oct 6, 2026 \u00b7 12:00",
+        "width": 1200,
+        "height": 1600,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/odin-s-shakespeare-cape/03.jpg",
+        "origName": "PXL_20261008_172307871.MP.jpg",
+        "takenAt": "2026-10-08T18:23:07",
+        "dateShort": "Oct 8",
+        "dateLabel": "Oct 8, 2026 \u00b7 18:23",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/odin-s-shakespeare-cape/04.jpg",
+        "origName": "PXL_20261028_105301266.jpg",
+        "takenAt": "2026-10-28T10:53:01",
+        "dateShort": "Oct 28",
+        "dateLabel": "Oct 28, 2026 \u00b7 10:53",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/odin-s-shakespeare-cape/05.jpg",
+        "origName": "PXL_20261028_105323336.jpg",
+        "takenAt": "2026-10-28T10:53:23",
+        "dateShort": "Oct 28",
+        "dateLabel": "Oct 28, 2026 \u00b7 10:53",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/odin-s-shakespeare-cape/06.jpg",
+        "origName": "PXL_20261028_105422438.MP.jpg",
+        "takenAt": "2026-10-28T10:54:22",
+        "dateShort": "Oct 28",
+        "dateLabel": "Oct 28, 2026 \u00b7 10:54",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  },
+  "patched-mv-sweatshirt": {
+    "slug": "patched-mv-sweatshirt",
+    "cover": "/projects/patched-mv-sweatshirt/16.jpg",
+    "coverJpg": "/projects/patched-mv-sweatshirt.jpg",
+    "photoCount": 16,
+    "startDate": "2026-09-12",
+    "endDate": "2026-09-14",
+    "dateRangeLabel": "Sep 12 \u2013 Sep 14",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/patched-mv-sweatshirt/01.jpg",
+        "origName": "PXL_20260912_201152568.jpg",
+        "takenAt": "2026-09-12T21:11:52",
+        "dateShort": "Sep 12",
+        "dateLabel": "Sep 12, 2026 \u00b7 21:11",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/patched-mv-sweatshirt/02.jpg",
+        "origName": "PXL_20260912_203259022.jpg",
+        "takenAt": "2026-09-12T21:32:59",
+        "dateShort": "Sep 12",
+        "dateLabel": "Sep 12, 2026 \u00b7 21:32",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/patched-mv-sweatshirt/03.jpg",
+        "origName": "PXL_20260912_210236341.jpg",
+        "takenAt": "2026-09-12T22:02:36",
+        "dateShort": "Sep 12",
+        "dateLabel": "Sep 12, 2026 \u00b7 22:02",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/patched-mv-sweatshirt/04.jpg",
+        "origName": "PXL_20260912_220422356.jpg",
+        "takenAt": "2026-09-12T23:04:22",
+        "dateShort": "Sep 12",
+        "dateLabel": "Sep 12, 2026 \u00b7 23:04",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/patched-mv-sweatshirt/05.jpg",
+        "origName": "PXL_20260912_224319403.jpg",
+        "takenAt": "2026-09-12T23:43:19",
+        "dateShort": "Sep 12",
+        "dateLabel": "Sep 12, 2026 \u00b7 23:43",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/patched-mv-sweatshirt/06.jpg",
+        "origName": "PXL_20260912_224448110.jpg",
+        "takenAt": "2026-09-12T23:44:48",
+        "dateShort": "Sep 12",
+        "dateLabel": "Sep 12, 2026 \u00b7 23:44",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/patched-mv-sweatshirt/07.jpg",
+        "origName": "PXL_20260913_084821165.jpg",
+        "takenAt": "2026-09-13T09:48:21",
+        "dateShort": "Sep 13",
+        "dateLabel": "Sep 13, 2026 \u00b7 09:48",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/patched-mv-sweatshirt/08.jpg",
+        "origName": "PXL_20260913_090802518.jpg",
+        "takenAt": "2026-09-13T10:08:02",
+        "dateShort": "Sep 13",
+        "dateLabel": "Sep 13, 2026 \u00b7 10:08",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 9,
+        "src": "/projects/patched-mv-sweatshirt/09.jpg",
+        "origName": "PXL_20260913_133142821.jpg",
+        "takenAt": "2026-09-13T14:31:42",
+        "dateShort": "Sep 13",
+        "dateLabel": "Sep 13, 2026 \u00b7 14:31",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 10,
+        "src": "/projects/patched-mv-sweatshirt/10.jpg",
+        "origName": "PXL_20260913_134053804.jpg",
+        "takenAt": "2026-09-13T14:40:53",
+        "dateShort": "Sep 13",
+        "dateLabel": "Sep 13, 2026 \u00b7 14:40",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 11,
+        "src": "/projects/patched-mv-sweatshirt/11.jpg",
+        "origName": "PXL_20260913_134816964.jpg",
+        "takenAt": "2026-09-13T14:48:16",
+        "dateShort": "Sep 13",
+        "dateLabel": "Sep 13, 2026 \u00b7 14:48",
+        "width": 2048,
+        "height": 1536,
+        "isFinal": false
+      },
+      {
+        "step": 12,
+        "src": "/projects/patched-mv-sweatshirt/12.jpg",
+        "origName": "PXL_20260914_113452812.MP.jpg",
+        "takenAt": "2026-09-14T12:34:52",
+        "dateShort": "Sep 14",
+        "dateLabel": "Sep 14, 2026 \u00b7 12:34",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 13,
+        "src": "/projects/patched-mv-sweatshirt/13.jpg",
+        "origName": "PXL_20260914_171141391.jpg",
+        "takenAt": "2026-09-14T18:11:41",
+        "dateShort": "Sep 14",
+        "dateLabel": "Sep 14, 2026 \u00b7 18:11",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 14,
+        "src": "/projects/patched-mv-sweatshirt/14.jpg",
+        "origName": "PXL_20260914_171202770.jpg",
+        "takenAt": "2026-09-14T18:12:02",
+        "dateShort": "Sep 14",
+        "dateLabel": "Sep 14, 2026 \u00b7 18:12",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 15,
+        "src": "/projects/patched-mv-sweatshirt/15.jpg",
+        "origName": "Screenshot_20260914-225645.png",
+        "takenAt": "2026-09-14T22:56:45",
+        "dateShort": "Sep 14",
+        "dateLabel": "Sep 14, 2026 \u00b7 22:56",
+        "width": 864,
+        "height": 1255,
+        "isFinal": false
+      },
+      {
+        "step": 16,
+        "src": "/projects/patched-mv-sweatshirt/16.jpg",
+        "origName": "Screenshot_20260914-225700.png",
+        "takenAt": "2026-09-14T22:57:00",
+        "dateShort": "Sep 14",
+        "dateLabel": "Sep 14, 2026 \u00b7 22:57",
+        "width": 864,
+        "height": 1108,
+        "isFinal": true
+      }
+    ]
+  },
+  "powerpuff-girls-dress": {
+    "slug": "powerpuff-girls-dress",
+    "cover": "/projects/powerpuff-girls-dress/08.jpg",
+    "coverJpg": "/projects/powerpuff-girls-dress.jpg",
+    "photoCount": 8,
+    "startDate": "2026-10-30",
+    "endDate": "2026-11-14",
+    "dateRangeLabel": "Oct 30 \u2013 Nov 14",
+    "photos": [
+      {
+        "step": 1,
+        "src": "/projects/powerpuff-girls-dress/01.jpg",
+        "origName": "PXL_20261030_104100667.jpg",
+        "takenAt": "2026-10-30T10:41:00",
+        "dateShort": "Oct 30",
+        "dateLabel": "Oct 30, 2026 \u00b7 10:41",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 2,
+        "src": "/projects/powerpuff-girls-dress/02.jpg",
+        "origName": "PXL_20261030_104946466.MP.jpg",
+        "takenAt": "2026-10-30T10:49:46",
+        "dateShort": "Oct 30",
+        "dateLabel": "Oct 30, 2026 \u00b7 10:49",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 3,
+        "src": "/projects/powerpuff-girls-dress/03.jpg",
+        "origName": "PXL_20261031_145428949.jpg",
+        "takenAt": "2026-10-31T14:54:28",
+        "dateShort": "Oct 31",
+        "dateLabel": "Oct 31, 2026 \u00b7 14:54",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 4,
+        "src": "/projects/powerpuff-girls-dress/04.jpg",
+        "origName": "PXL_20261031_145546503.jpg",
+        "takenAt": "2026-10-31T14:55:46",
+        "dateShort": "Oct 31",
+        "dateLabel": "Oct 31, 2026 \u00b7 14:55",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 5,
+        "src": "/projects/powerpuff-girls-dress/05.jpg",
+        "origName": "PXL_20261114_112238138.MP.jpg",
+        "takenAt": "2026-11-14T11:22:38",
+        "dateShort": "Nov 14",
+        "dateLabel": "Nov 14, 2026 \u00b7 11:22",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 6,
+        "src": "/projects/powerpuff-girls-dress/06.jpg",
+        "origName": "PXL_20261114_190511651.MP.jpg",
+        "takenAt": "2026-11-14T19:05:11",
+        "dateShort": "Nov 14",
+        "dateLabel": "Nov 14, 2026 \u00b7 19:05",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 7,
+        "src": "/projects/powerpuff-girls-dress/07.jpg",
+        "origName": "PXL_20261114_190921316.jpg",
+        "takenAt": "2026-11-14T19:09:21",
+        "dateShort": "Nov 14",
+        "dateLabel": "Nov 14, 2026 \u00b7 19:09",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": false
+      },
+      {
+        "step": 8,
+        "src": "/projects/powerpuff-girls-dress/08.jpg",
+        "origName": "PXL_20261114_190953416.jpg",
+        "takenAt": "2026-11-14T19:09:53",
+        "dateShort": "Nov 14",
+        "dateLabel": "Nov 14, 2026 \u00b7 19:09",
+        "width": 1536,
+        "height": 2048,
+        "isFinal": true
+      }
+    ]
+  }
+}
