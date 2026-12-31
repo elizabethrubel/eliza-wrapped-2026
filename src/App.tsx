@@ -4,15 +4,11 @@ import { BlackworkFloret, BlackworkSideMotifs } from './components/BlackworkOrna
 import rawData from './data/wrapped2026.json';
 import type { ViewId, Wrapped2026Data } from './types';
 import { BooksView } from './views/BooksView';
-import { GoalsView } from './views/GoalsView';
-import { HealthView } from './views/HealthView';
 import { MediaView } from './views/MediaView';
 import { MentorshipView } from './views/MentorshipView';
+import { MomentsView } from './views/MomentsView';
 import { OverviewView } from './views/OverviewView';
-import { PhotosView } from './views/PhotosView';
 import { ProjectsView } from './views/ProjectsView';
-import { TravelEventsView } from './views/TravelEventsView';
-import { YouTubeView } from './views/YouTubeView';
 
 const data = rawData as Wrapped2026Data;
 
@@ -23,14 +19,10 @@ interface TabItem {
 
 const TABS: TabItem[] = [
   { id: 'overview', label: 'Overview' },
-  { id: 'goals', label: 'Goals' },
+  { id: 'moments', label: 'Moments' },
   { id: 'projects', label: 'Projects' },
-  { id: 'travel', label: 'Travel' },
   { id: 'mentorship', label: 'Mentorship' },
   { id: 'books', label: 'Books' },
-  { id: 'health', label: 'Health' },
-  { id: 'photos', label: 'Photos' },
-  { id: 'youtube', label: 'YouTube' },
   { id: 'media', label: 'Media' },
 ];
 
@@ -60,9 +52,22 @@ export default function App() {
   }, [theme]);
 
   const currentIdx = TABS.findIndex((t) => t.id === activeView);
-  const goTo = (view: ViewId) => {
+  const goTo = (view: ViewId, anchorId?: string) => {
     setActiveView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (anchorId) {
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          const target = document.getElementById(anchorId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 40);
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
@@ -111,14 +116,10 @@ export default function App() {
 
       <main className="main-content">
         {activeView === 'overview' && <OverviewView data={data} onNavigate={goTo} />}
-        {activeView === 'goals' && <GoalsView data={data} />}
+        {activeView === 'moments' && <MomentsView data={data} />}
         {activeView === 'projects' && <ProjectsView data={data} />}
-        {activeView === 'travel' && <TravelEventsView data={data} />}
         {activeView === 'mentorship' && <MentorshipView data={data} />}
         {activeView === 'books' && <BooksView data={data} />}
-        {activeView === 'health' && <HealthView data={data} />}
-        {activeView === 'photos' && <PhotosView data={data} />}
-        {activeView === 'youtube' && <YouTubeView data={data} />}
         {activeView === 'media' && <MediaView data={data} />}
       </main>
 

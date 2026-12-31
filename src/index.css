@@ -696,6 +696,84 @@ button.kpi-cell:hover .kpi-value {
   background: var(--bg-hover);
 }
 
+/* --- Unboxed Editorial Chapter Index (Overview Jumping-Off Hub) --- */
+.chapter-index {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chapter-row {
+  display: grid;
+  grid-template-columns: 34px minmax(115px, 145px) 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1.15rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.85rem 0.25rem;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.chapter-row:hover {
+  background: var(--bg-hover);
+  border-bottom-color: var(--embroidery);
+}
+
+.chapter-num {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.chapter-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chapter-desc {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.chapter-cta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.chapter-row:hover .chapter-cta {
+  color: var(--ink-primary);
+  transform: translateX(2px);
+}
+
+.section-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (max-width: 720px) {
+  .chapter-row {
+    grid-template-columns: 28px 1fr auto;
+  }
+
+  .chapter-desc {
+    grid-column: 2 / -1;
+    margin-top: 0.15rem;
+  }
+}
+
 /* --- Lightbox Modal --- */
 .modal-backdrop {
   position: fixed;

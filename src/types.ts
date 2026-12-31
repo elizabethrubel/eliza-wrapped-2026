@@ -372,12 +372,8 @@ export interface Wrapped2026Data {
 
 export type ViewId =
   | 'overview'
-  | 'goals'
+  | 'moments'
   | 'projects'
-  | 'travel'
   | 'mentorship'
   | 'books'
-  | 'health'
-  | 'photos'
-  | 'youtube'
   | 'media';
