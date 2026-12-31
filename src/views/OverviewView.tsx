@@ -19,7 +19,7 @@ export function OverviewView({ data, onNavigate }: Props) {
 
   return (
     <div>
-      <BlackworkPageHeader title={data.meta.theme} meta="2026" />
+      <BlackworkPageHeader title="ElizaWrapped 2026" />
 
       <section className="kpi-strip" aria-label="2026 Key Numbers">
         <button id="tile-mentorship" className="kpi-cell" onClick={() => onNavigate('mentorship')}>

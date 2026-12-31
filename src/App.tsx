@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react';
-import { BlackworkFloret, BlackworkFrameCorners } from './components/BlackworkOrnaments';
+import { BlackworkFloret, BlackworkSideMotifs } from './components/BlackworkOrnaments';
 import rawData from './data/wrapped2026.json';
 import type { ViewId, Wrapped2026Data } from './types';
 import { BooksView } from './views/BooksView';
@@ -69,6 +69,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <BlackworkSideMotifs />
+
       <header className="masthead">
         <div className="masthead-inner">
           <button id="brand-home" className="brand-btn" onClick={() => goTo('overview')}>
@@ -108,19 +110,16 @@ export default function App() {
       </header>
 
       <main className="main-content">
-        <div className="embroidered-frame">
-          <BlackworkFrameCorners />
-          {activeView === 'overview' && <OverviewView data={data} onNavigate={goTo} />}
-          {activeView === 'goals' && <GoalsView data={data} />}
-          {activeView === 'projects' && <ProjectsView data={data} />}
-          {activeView === 'travel' && <TravelEventsView data={data} />}
-          {activeView === 'mentorship' && <MentorshipView data={data} />}
-          {activeView === 'books' && <BooksView data={data} />}
-          {activeView === 'health' && <HealthView data={data} />}
-          {activeView === 'photos' && <PhotosView data={data} />}
-          {activeView === 'youtube' && <YouTubeView data={data} />}
-          {activeView === 'media' && <MediaView data={data} />}
-        </div>
+        {activeView === 'overview' && <OverviewView data={data} onNavigate={goTo} />}
+        {activeView === 'goals' && <GoalsView data={data} />}
+        {activeView === 'projects' && <ProjectsView data={data} />}
+        {activeView === 'travel' && <TravelEventsView data={data} />}
+        {activeView === 'mentorship' && <MentorshipView data={data} />}
+        {activeView === 'books' && <BooksView data={data} />}
+        {activeView === 'health' && <HealthView data={data} />}
+        {activeView === 'photos' && <PhotosView data={data} />}
+        {activeView === 'youtube' && <YouTubeView data={data} />}
+        {activeView === 'media' && <MediaView data={data} />}
       </main>
 
       <div className="mobile-bar" aria-label="Section navigation">

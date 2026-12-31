@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import {
+  BlackworkStitchPatternDefs,
+  EmbroideredBaseline,
+} from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
@@ -88,22 +92,25 @@ export function PhotosView({ data }: Props) {
             </div>
 
             <div style={{ width: '100%', overflowX: 'auto' }}>
-              <svg viewBox="0 0 760 246" style={{ width: '100%', height: 'auto', minWidth: 540, display: 'block' }} role="img" aria-label="Monthly photos split by camera">
-                {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+              <svg viewBox="0 0 760 248" style={{ width: '100%', height: 'auto', minWidth: 540, display: 'block' }} role="img" aria-label="Monthly photos split by camera">
+                <BlackworkStitchPatternDefs prefix="photos-bar" />
+                {[0.25, 0.5, 0.75, 1].map((frac) => {
                   const y = 205 - frac * 170;
                   const val = Math.round(maxMonth * frac);
                   return (
                     <g key={frac}>
-                      <line x1={48} x2={740} y1={y} y2={y} stroke={frac === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={frac === 0 ? undefined : '2 4'} />
+                      <line x1={48} x2={740} y1={y} y2={y} stroke="var(--grid-line)" strokeDasharray="2 4" />
                       <text x={40} y={y + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">
                         {val}
                       </text>
                     </g>
                   );
                 })}
+                <text x={40} y={209} textAnchor="end" fontSize="12" fill="var(--ink-muted)">0</text>
+                <EmbroideredBaseline x1={48} x2={740} y={205} />
 
                 {monthly.map((m, i) => {
-                  const colW = 36;
+                  const colW = 34;
                   const gap = (740 - 48) / 12;
                   const x = 48 + i * gap + (gap - colW) / 2;
                   const sonyVal = m.sony ?? 0;
@@ -126,17 +133,27 @@ export function PhotosView({ data }: Props) {
                       onMouseLeave={() => setHoveredMonth(null)}
                       style={{ cursor: 'pointer' }}
                     >
-                      {isHov && <rect x={x - 5} y={24} width={colW + 10} height={182} fill="var(--bg-subtle)" />}
-                      {phoneH > 0 && <rect x={x} y={yBase - phoneH} width={colW} height={phoneH} fill="var(--chart-blue)" />}
-                      {sonyH > 0 && <rect x={x} y={yBase - phoneH - sonyH} width={colW} height={sonyH} fill="var(--chart-green)" />}
-                      {otherH > 0 && <rect x={x} y={yBase - phoneH - sonyH - otherH} width={colW} height={otherH} fill="var(--chart-neutral)" />}
+                      {isHov && <rect x={x - 5} y={24} width={colW + 10} height={181} fill="var(--bg-subtle)" />}
+                      {phoneH > 0 && <rect x={x} y={yBase - phoneH} width={colW} height={phoneH} fill="var(--chart-blue)" fillOpacity={0.86} />}
+                      {sonyH > 0 && <rect x={x} y={yBase - phoneH - sonyH} width={colW} height={sonyH} fill="var(--chart-green)" fillOpacity={0.88} />}
+                      {otherH > 0 && <rect x={x} y={yBase - phoneH - sonyH - otherH} width={colW} height={otherH} fill="var(--chart-neutral)" fillOpacity={0.75} />}
                       {digiH > 0 && (
                         <rect
                           x={x}
                           y={yBase - phoneH - sonyH - otherH - digiH}
                           width={colW}
                           height={Math.max(3, digiH)}
-                          fill="var(--chart-orange)"
+                          fill="var(--chart-gold)"
+                          fillOpacity={0.92}
+                        />
+                      )}
+                      {totalBarH > 0 && (
+                        <rect
+                          x={x}
+                          y={yBase - totalBarH}
+                          width={colW}
+                          height={totalBarH}
+                          fill="url(#photos-bar-lattice)"
                         />
                       )}
 
@@ -153,11 +170,11 @@ export function PhotosView({ data }: Props) {
                         </text>
                       )}
 
-                      <text x={x + colW / 2} y={224} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink-secondary)">
+                      <text x={x + colW / 2} y={225} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink-secondary)">
                         {m.month.slice(0, 3)}
                       </text>
                       {m.monthIndex === 9 && (
-                        <text x={x + colW / 2} y={241} textAnchor="middle" fontSize="11.5" fontStyle="italic" fontWeight="600" fill="var(--ink-primary)">
+                        <text x={x + colW / 2} y={242} textAnchor="middle" fontSize="11.5" fontStyle="italic" fontWeight="600" fill="var(--ink-primary)">
                           Odin
                         </text>
                       )}
@@ -168,13 +185,25 @@ export function PhotosView({ data }: Props) {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.75rem', fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-blue)', marginRight: 5 }} />Pixel Phone</span>
+              <div style={{ display: 'flex', gap: '1.1rem', flexWrap: 'wrap' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-blue)' }} />
+                  Pixel Phone
+                </span>
                 {hasSony && (
-                  <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-green)', marginRight: 5 }} />Sony RX100 VII / a6700</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-green)' }} />
+                    Sony RX100 VII / a6700
+                  </span>
                 )}
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-orange)', marginRight: 5 }} />2007 FinePix Z10fd</span>
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-neutral)', marginRight: 5 }} />Other</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-gold)' }} />
+                  2007 FinePix Z10fd
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-neutral)' }} />
+                  Other
+                </span>
               </div>
               <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
                 Note: 2007 FinePix clock resets to Jan 1 on battery removal.

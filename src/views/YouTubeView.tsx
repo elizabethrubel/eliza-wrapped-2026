@@ -1,4 +1,10 @@
 import { useState } from 'react';
+import {
+  BlackworkDiamond,
+  BlackworkStitchPatternDefs,
+  EmbroideredBaseline,
+  FlorilegiumFloret,
+} from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
@@ -150,7 +156,8 @@ export function YouTubeView({ data }: Props) {
 
         <div style={{ width: '100%', overflowX: 'auto' }}>
           {arcMode !== 'monthly' ? (
-            <svg viewBox="0 0 760 236" style={{ width: '100%', height: 'auto', minWidth: 520, display: 'block' }} role="img" aria-label="5-year YouTube watch trajectory">
+            <svg viewBox="0 0 760 240" style={{ width: '100%', height: 'auto', minWidth: 520, display: 'block' }} role="img" aria-label="5-year YouTube watch trajectory">
+              <BlackworkStitchPatternDefs prefix="yt-arc" />
               {(() => {
                 const maxVal =
                   arcMode === 'intentional'
@@ -158,35 +165,38 @@ export function YouTubeView({ data }: Props) {
                     : Math.max(...yt.yearlyArc.map((y) => y.total), 36000);
                 return (
                   <>
-                    {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+                    {[0.25, 0.5, 0.75, 1].map((frac) => {
                       const y = 195 - frac * 160;
                       const v = Math.round(maxVal * frac);
                       return (
                         <g key={frac}>
-                          <line x1={54} x2={736} y1={y} y2={y} stroke={frac === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={frac === 0 ? undefined : '2 4'} />
+                          <line x1={54} x2={736} y1={y} y2={y} stroke="var(--grid-line)" strokeDasharray="2 4" />
                           <text x={46} y={y + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">
                             {v >= 1000 ? `${(v / 1000).toFixed(v % 1000 === 0 ? 0 : 1)}k` : v}
                           </text>
                         </g>
                       );
                     })}
+                    <text x={46} y={199} textAnchor="end" fontSize="12" fill="var(--ink-muted)">0</text>
+                    <EmbroideredBaseline x1={54} x2={736} y={195} />
                     {yt.yearlyArc.map((yItem, idx) => {
                       const slot = (736 - 54) / yt.yearlyArc.length;
-                      const bw = 64;
+                      const bw = 62;
                       const x = 54 + idx * slot + (slot - bw) / 2;
                       const yBase = 195;
                       if (arcMode === 'intentional') {
                         const h = (yItem.intentional / maxVal) * 160;
                         return (
                           <g key={yItem.year}>
-                            <rect x={x} y={yBase - h} width={bw} height={h} fill={yItem.year === 2026 ? 'var(--chart-orange)' : 'var(--chart-blue)'} />
+                            <rect x={x} y={yBase - h} width={bw} height={h} fill={yItem.year === 2026 ? 'var(--chart-gold)' : 'var(--chart-blue)'} fillOpacity={0.9} />
+                            <rect x={x} y={yBase - h} width={bw} height={h} fill="url(#yt-arc-lattice)" />
                             <text x={x + bw / 2} y={yBase - h - 7} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
                               {yItem.intentional.toLocaleString()}
                             </text>
-                            <text x={x + bw / 2} y={214} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
+                            <text x={x + bw / 2} y={216} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
                               {yItem.year}{yItem.inProgress ? '*' : ''}
                             </text>
-                            <text x={x + bw / 2} y={230} textAnchor="middle" fontSize="11.5" fill="var(--ink-muted)">
+                            <text x={x + bw / 2} y={232} textAnchor="middle" fontSize="11.5" fontStyle="italic" fill="var(--ink-muted)">
                               {yItem.intentionalChannels.toLocaleString()} ch
                             </text>
                           </g>
@@ -197,15 +207,16 @@ export function YouTubeView({ data }: Props) {
                       const totH = intH + rapH;
                       return (
                         <g key={yItem.year}>
-                          <rect x={x} y={yBase - intH} width={bw} height={Math.max(2, intH)} fill="var(--chart-blue)" />
-                          <rect x={x} y={yBase - totH} width={bw} height={rapH} fill="var(--chart-orange)" fillOpacity={yItem.year === 2026 ? 1 : 0.45} />
+                          <rect x={x} y={yBase - intH} width={bw} height={Math.max(2, intH)} fill="var(--chart-blue)" fillOpacity={0.9} />
+                          <rect x={x} y={yBase - totH} width={bw} height={rapH} fill={yItem.year === 2026 ? 'var(--chart-gold)' : 'var(--chart-orange)'} fillOpacity={yItem.year === 2026 ? 0.92 : 0.45} />
+                          <rect x={x} y={yBase - totH} width={bw} height={totH} fill="url(#yt-arc-lattice)" />
                           <text x={x + bw / 2} y={yBase - totH - 7} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
                             {yItem.total.toLocaleString()}
                           </text>
-                          <text x={x + bw / 2} y={214} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
+                          <text x={x + bw / 2} y={216} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
                             {yItem.year}{yItem.inProgress ? '*' : ''}
                           </text>
-                          <text x={x + bw / 2} y={230} textAnchor="middle" fontSize="11.5" fill="var(--ink-muted)">
+                          <text x={x + bw / 2} y={232} textAnchor="middle" fontSize="11.5" fontStyle="italic" fill="var(--ink-muted)">
                             {yItem.intentional.toLocaleString()} deep
                           </text>
                         </g>
@@ -216,23 +227,26 @@ export function YouTubeView({ data }: Props) {
               })()}
             </svg>
           ) : (
-            <svg viewBox="0 0 760 230" style={{ width: '100%', height: 'auto', minWidth: 520, display: 'block' }} role="img" aria-label="2026 vs 2025 monthly YouTube plays">
+            <svg viewBox="0 0 760 234" style={{ width: '100%', height: 'auto', minWidth: 520, display: 'block' }} role="img" aria-label="2026 vs 2025 monthly YouTube plays">
+              <BlackworkStitchPatternDefs prefix="yt-mo" />
               {(() => {
                 const maxM = Math.max(...yt.monthly.map((m) => Math.max(m.count, m.prev2025)), 4800);
                 return (
                   <>
-                    {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+                    {[0.25, 0.5, 0.75, 1].map((frac) => {
                       const y = 195 - frac * 160;
                       const v = Math.round(maxM * frac);
                       return (
                         <g key={frac}>
-                          <line x1={54} x2={736} y1={y} y2={y} stroke={frac === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={frac === 0 ? undefined : '2 4'} />
+                          <line x1={54} x2={736} y1={y} y2={y} stroke="var(--grid-line)" strokeDasharray="2 4" />
                           <text x={46} y={y + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">
                             {v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v}
                           </text>
                         </g>
                       );
                     })}
+                    <text x={46} y={199} textAnchor="end" fontSize="12" fill="var(--ink-muted)">0</text>
+                    <EmbroideredBaseline x1={54} x2={736} y={195} />
                     {yt.monthly.map((m, i) => {
                       const slot = (736 - 54) / 12;
                       const cx = 54 + i * slot + slot / 2;
@@ -240,9 +254,10 @@ export function YouTubeView({ data }: Props) {
                       const h26 = (m.count / maxM) * 160;
                       return (
                         <g key={m.month}>
-                          <rect x={cx - 16} y={195 - h25} width={14} height={h25} fill="var(--chart-neutral)" />
-                          <rect x={cx + 2} y={195 - h26} width={14} height={h26} fill="var(--chart-orange)" />
-                          <text x={cx} y={215} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink-secondary)">
+                          <rect x={cx - 16} y={195 - h25} width={14} height={h25} fill="var(--chart-neutral)" fillOpacity={0.78} />
+                          <rect x={cx + 2} y={195 - h26} width={14} height={h26} fill="var(--chart-gold)" fillOpacity={0.92} />
+                          <rect x={cx + 2} y={195 - h26} width={14} height={h26} fill="url(#yt-mo-stitch)" />
+                          <text x={cx} y={217} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink-secondary)">
                             {MONTHS_SHORT[i]}
                           </text>
                         </g>
@@ -255,17 +270,29 @@ export function YouTubeView({ data }: Props) {
           )}
         </div>
 
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '0.65rem', fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
+        <div style={{ display: 'flex', gap: '1.1rem', flexWrap: 'wrap', marginTop: '0.65rem', fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
           {arcMode === 'monthly' ? (
             <>
-              <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-neutral)', marginRight: 5 }} />2025</span>
-              <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-orange)', marginRight: 5 }} />2026</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-neutral)' }} />
+                2025
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-gold)' }} />
+                2026
+              </span>
             </>
           ) : (
             <>
-              <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-blue)', marginRight: 5 }} />Intentional (&gt;90s / Music)</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-blue)' }} />
+                Intentional (&gt;90s / Music)
+              </span>
               {arcMode === 'yearly' && (
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-orange)', marginRight: 5 }} />Shorts Swipes (≤90s)</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-gold)' }} />
+                  Shorts Swipes (≤90s)
+                </span>
               )}
             </>
           )}
@@ -286,17 +313,17 @@ export function YouTubeView({ data }: Props) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))', gap: '1.35rem 1.75rem', marginBottom: '1.25rem' }}>
           {topics.map((t) => {
             const isSel = selectedTopic?.id === t.id;
-            const col = TOPIC_COLORS[t.id] ?? 'var(--chart-blue)';
+            const col = isSel ? 'var(--chart-gold)' : (TOPIC_COLORS[t.id] ?? 'var(--chart-blue)');
             const vals = t.monthlyAll.slice(0, 11);
             const mx = Math.max(...vals, 1);
             const sw = 160;
-            const sh = 46;
-            const pts = vals.map((v, i) => [4 + (i / 10) * (sw - 8), sh - 5 - (v / mx) * (sh - 12)]);
+            const sh = 48;
+            const pts = vals.map((v, i) => [6 + (i / 10) * (sw - 12), sh - 6 - (v / mx) * (sh - 16)]);
             const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-            const areaD = `${lineD} L ${pts[pts.length - 1][0].toFixed(1)} ${sh - 4} L ${pts[0][0].toFixed(1)} ${sh - 4} Z`;
+            const areaD = `${lineD} L ${pts[pts.length - 1][0].toFixed(1)} ${sh - 5} L ${pts[0][0].toFixed(1)} ${sh - 5} Z`;
             const peakIdx = vals.indexOf(mx);
             return (
               <button
@@ -304,19 +331,27 @@ export function YouTubeView({ data }: Props) {
                 onClick={() => setSelectedTopicId(t.id)}
                 style={{
                   textAlign: 'left',
-                  padding: '0.75rem',
-                  background: isSel ? 'var(--bg-subtle)' : 'transparent',
-                  border: `1px solid ${isSel ? 'var(--embroidery)' : 'var(--border-subtle)'}`,
+                  padding: '0.2rem 0 0.65rem',
+                  background: 'transparent',
+                  border: 'none',
+                  borderBottom: isSel ? `2px solid ${col}` : '1px solid var(--border-subtle)',
+                  opacity: isSel ? 1 : 0.88,
+                  transition: 'opacity 0.15s ease, border-color 0.15s ease',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.35rem' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--ink-primary)' }}>{t.short}</span>
+                  <span style={{ fontWeight: isSel ? 700 : 600, fontSize: '0.94rem', color: 'var(--ink-primary)' }}>{t.short}</span>
                   <span className="mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-primary)' }}>{t.totalAll.toLocaleString()}</span>
                 </div>
-                <svg viewBox={`0 0 ${sw} ${sh}`} style={{ width: '100%', height: 42, display: 'block', margin: '0.35rem 0' }}>
-                  <path d={areaD} fill={col} fillOpacity="0.16" />
-                  <path d={lineD} fill="none" stroke={col} strokeWidth="2" strokeLinejoin="round" />
-                  <circle cx={pts[peakIdx][0]} cy={pts[peakIdx][1]} r="3.2" fill={col} stroke="var(--chart-halo)" strokeWidth="1.2" />
+                <svg viewBox={`0 0 ${sw} ${sh}`} style={{ width: '100%', height: 44, display: 'block', margin: '0.35rem 0' }}>
+                  <path d={areaD} fill={col} fillOpacity={isSel ? '0.18' : '0.1'} />
+                  <line x1={pts[peakIdx][0]} y1={pts[peakIdx][1]} x2={pts[peakIdx][0]} y2={sh - 5} stroke={col} strokeWidth="0.85" strokeDasharray="1.5 2.5" opacity="0.55" />
+                  <path d={lineD} fill="none" stroke={col} strokeWidth={isSel ? '1.9' : '1.5'} strokeLinejoin="round" />
+                  {isSel ? (
+                    <FlorilegiumFloret cx={pts[peakIdx][0]} cy={pts[peakIdx][1]} color={col} size={4.8} />
+                  ) : (
+                    <BlackworkDiamond cx={pts[peakIdx][0]} cy={pts[peakIdx][1]} color={col} size={3.2} filled />
+                  )}
                 </svg>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
                   <span>Peak {t.peakMonth}</span>
@@ -405,7 +440,7 @@ export function YouTubeView({ data }: Props) {
                       y={24 + dIdx * 26}
                       width={24.5}
                       height={21}
-                      fill={val === 0 ? 'var(--chart-empty)' : heatMode === 'all' ? 'var(--chart-orange)' : 'var(--chart-blue)'}
+                      fill={val === 0 ? 'var(--chart-empty)' : heatMode === 'all' ? 'var(--chart-gold)' : 'var(--chart-blue)'}
                       fillOpacity={val === 0 ? 1 : Number((0.14 + intensity * 0.86).toFixed(2))}
                       stroke={isHov ? 'var(--ink-primary)' : 'transparent'}
                       strokeWidth="1.4"
@@ -434,7 +469,7 @@ export function YouTubeView({ data }: Props) {
             <p className="block-sub">
               {hoveredCreatorObj
                 ? `${hoveredCreatorObj.channel}: ${hoveredCreatorObj.intentional} intentional · ${hoveredCreatorObj.rapid} Shorts (${hoveredCreatorObj.shortsSharePct}%)`
-                : 'Bubble size = total plays · Hover bubble to inspect'}
+                : 'Diamond size = total plays · Hover marker to inspect'}
             </p>
           </div>
           <div className="control-group">
@@ -448,17 +483,19 @@ export function YouTubeView({ data }: Props) {
 
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <svg viewBox={`0 0 ${QW} ${QH}`} style={{ width: '100%', height: 'auto', minWidth: 580, display: 'block' }} role="img" aria-label="Creator quadrant plotting intentional watches vs Shorts share">
-            <line x1={QPL + qInnerW / 2} x2={QPL + qInnerW / 2} y1={QPT} y2={QH - QPB} stroke="var(--border-subtle)" strokeDasharray="4 4" />
+            <line x1={QPL + qInnerW / 2} x2={QPL + qInnerW / 2} y1={QPT} y2={QH - QPB} stroke="var(--border-subtle)" strokeDasharray="3 4" />
 
-            <text x={QPL + 8} y={QPT + 14} fontSize="11.5" fontWeight="700" fill="var(--ink-muted)">← DEEP-WATCH</text>
-            <text x={QW - QPR - 8} y={QPT + 14} textAnchor="end" fontSize="11.5" fontWeight="700" fill="var(--ink-muted)">SHORTS FEED →</text>
+            <text x={QPL + 8} y={QPT + 14} fontSize="11.5" fontStyle="italic" fontWeight="700" fill="var(--ink-muted)">← DEEP-WATCH</text>
+            <text x={QW - QPR - 8} y={QPT + 14} textAnchor="end" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="var(--ink-muted)">SHORTS FEED →</text>
 
-            {[0, 15, 30, 45, 60].map((v) => (
+            {[15, 30, 45, 60].map((v) => (
               <g key={v}>
-                <line x1={QPL} x2={QW - QPR} y1={qy(v)} y2={qy(v)} stroke={v === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={v === 0 ? undefined : '2 4'} />
+                <line x1={QPL} x2={QW - QPR} y1={qy(v)} y2={qy(v)} stroke="var(--grid-line)" strokeDasharray="2 4" />
                 <text x={QPL - 8} y={qy(v) + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">{v}</text>
               </g>
             ))}
+            <text x={QPL - 8} y={qy(0) + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">0</text>
+            <EmbroideredBaseline x1={QPL} x2={QW - QPR} y={qy(0)} />
 
             {[0, 25, 50, 75, 100].map((pct) => (
               <text key={pct} x={qx(pct)} y={QH - 22} textAnchor="middle" fontSize="12" fill="var(--ink-muted)">{pct}%</text>
@@ -474,7 +511,7 @@ export function YouTubeView({ data }: Props) {
               const match = quadFilter === 'all' || c.topic === quadFilter;
               const cx = qx(c.shortsSharePct);
               const cy = qy(c.intentional);
-              const r = Math.max(5.5, Math.min(20, Math.sqrt(c.total) * 0.92));
+              const r = Math.max(5.5, Math.min(18, Math.sqrt(c.total) * 0.88));
               const col = TOPIC_COLORS[c.topic] ?? 'var(--ink-secondary)';
               const isHov = hoveredCreator === c.channel;
               const showLabel = isHov || (match && (quadFilter !== 'all' || LABELLED_CREATORS.has(c.channel)));
@@ -485,10 +522,14 @@ export function YouTubeView({ data }: Props) {
                   onMouseEnter={() => setHoveredCreator(c.channel)}
                   onMouseLeave={() => setHoveredCreator(null)}
                 >
-                  <circle cx={cx} cy={cy} r={isHov ? r + 2.5 : r} fill={col} fillOpacity={isHov ? 0.95 : 0.8} stroke="var(--chart-halo)" strokeWidth="1.4" />
+                  {isHov ? (
+                    <FlorilegiumFloret cx={cx} cy={cy} color="var(--chart-gold)" size={Math.max(8, r * 0.85)} gilded />
+                  ) : (
+                    <BlackworkDiamond cx={cx} cy={cy} color={col} size={r} filled />
+                  )}
                   {showLabel && (
                     <text
-                      x={c.shortsSharePct > 78 ? cx - r - 4 : cx + r + 4}
+                      x={c.shortsSharePct > 78 ? cx - r - 6 : cx + r + 6}
                       y={cy + 4}
                       textAnchor={c.shortsSharePct > 78 ? 'end' : 'start'}
                       fontSize="12"

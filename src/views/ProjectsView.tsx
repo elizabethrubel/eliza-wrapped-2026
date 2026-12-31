@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
 import {
+  BlackworkDiamond,
+  FlorilegiumFloret,
+} from '../components/BlackworkChartPrimitives';
+import {
   BlackworkDivider,
-  BlackworkFrameCorners,
   BlackworkPageHeader,
   BlackworkStar,
 } from '../components/BlackworkOrnaments';
@@ -156,16 +159,22 @@ export function ProjectsView({ data }: Props) {
                 : 'Hover a dot to inspect · Click to view gallery'}
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '1rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-            <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--chart-blue)', marginRight: 5 }} />Digital ({digitalCount})</span>
-            <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--chart-orange)', marginRight: 5 }} />Analog ({analogCount})</span>
+          <div style={{ display: 'flex', gap: '1.1rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-blue)' }} />
+              Digital ({digitalCount})
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-gold)' }} />
+              Analog ({analogCount})
+            </span>
           </div>
         </div>
 
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <svg viewBox="0 0 760 206" style={{ width: '100%', height: 'auto', minWidth: 540, display: 'block' }} role="img" aria-label="2026 Digital vs Analog making timeline">
-            <line x1={82} x2={736} y1={78} y2={78} stroke="var(--chart-blue)" strokeOpacity="0.35" strokeWidth="1.8" />
-            <line x1={82} x2={736} y1={148} y2={148} stroke="var(--chart-orange)" strokeOpacity="0.35" strokeWidth="1.8" />
+            <line x1={82} x2={736} y1={78} y2={78} stroke="var(--chart-blue)" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="4 3" />
+            <line x1={82} x2={736} y1={148} y2={148} stroke="var(--chart-gold)" strokeOpacity="0.5" strokeWidth="1.4" strokeDasharray="4 3" />
             <text x={72} y={82} textAnchor="end" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">Digital</text>
             <text x={72} y={152} textAnchor="end" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">Analog</text>
 
@@ -184,7 +193,6 @@ export function ProjectsView({ data }: Props) {
               const baseY = analog ? 148 : 78;
               const cy = baseY - stack * 18;
               const isHov = hoveredTimeline === proj.name;
-              const col = analog ? 'var(--chart-orange)' : 'var(--chart-blue)';
               return (
                 <g
                   key={proj.name}
@@ -193,7 +201,23 @@ export function ProjectsView({ data }: Props) {
                   onMouseLeave={() => setHoveredTimeline(null)}
                   onClick={() => (proj.gallery || proj.image) && openGallery(proj)}
                 >
-                  <circle cx={x} cy={cy} r={isHov ? 9 : 6.5} fill={col} stroke="var(--chart-halo)" strokeWidth="1.8" />
+                  {analog ? (
+                    <FlorilegiumFloret
+                      cx={x}
+                      cy={cy}
+                      color="var(--chart-gold)"
+                      size={isHov ? 8.2 : 6.4}
+                      gilded={isHov}
+                    />
+                  ) : (
+                    <BlackworkDiamond
+                      cx={x}
+                      cy={cy}
+                      color="var(--chart-blue)"
+                      size={isHov ? 7.5 : 5.6}
+                      filled={isHov}
+                    />
+                  )}
                 </g>
               );
             })}
@@ -248,7 +272,6 @@ export function ProjectsView({ data }: Props) {
                     style={{
                       aspectRatio: '1 / 1',
                       overflow: 'hidden',
-                      border: '1px solid var(--border-subtle)',
                       background: 'var(--bg-subtle)',
                       cursor: 'pointer',
                     }}
@@ -295,16 +318,15 @@ export function ProjectsView({ data }: Props) {
       {activeGalleryProj && currentPhoto && (
         <div className="modal-backdrop" onClick={closeGallery} style={{ zIndex: 80 }}>
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-            <BlackworkFrameCorners />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '0.85rem' }}>
               <div>
-                <h2 style={{ fontSize: '1.25rem', margin: 0 }}>{activeGalleryProj.name}</h2>
+                <h2 style={{ fontSize: '1.3rem', margin: 0 }}>{activeGalleryProj.name}</h2>
                 <p style={{ margin: '0.15rem 0 0', fontSize: '0.86rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
                   {currentPhoto.dateLabel} · {stepIdx + 1} / {activePhotos.length}
                 </p>
               </div>
               <button className="toggle-btn" onClick={closeGallery} aria-label="Close photo viewer">
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
@@ -312,7 +334,6 @@ export function ProjectsView({ data }: Props) {
               style={{
                 position: 'relative',
                 background: 'var(--bg-subtle)',
-                border: '1px solid var(--border-subtle)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -341,8 +362,8 @@ export function ProjectsView({ data }: Props) {
                 <button
                   onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
                   aria-label="Previous photo"
-                  className="toggle-btn"
-                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', padding: '0.45rem', background: 'var(--bg-paper)' }}
+                  className="lightbox-nav-btn"
+                  style={{ left: 12 }}
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -351,8 +372,8 @@ export function ProjectsView({ data }: Props) {
                 <button
                   onClick={() => setStepIdx((i) => Math.min(activePhotos.length - 1, i + 1))}
                   aria-label="Next photo"
-                  className="toggle-btn"
-                  style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', padding: '0.45rem', background: 'var(--bg-paper)' }}
+                  className="lightbox-nav-btn"
+                  style={{ right: 12 }}
                 >
                   <ChevronRight size={18} />
                 </button>

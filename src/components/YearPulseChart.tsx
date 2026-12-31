@@ -1,4 +1,9 @@
 import { useMemo, useState } from 'react';
+import {
+  BlackworkDiamond,
+  EmbroideredBaseline,
+  FlorilegiumFloret,
+} from './BlackworkChartPrimitives';
 import { BlackworkStar } from './BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
@@ -28,6 +33,8 @@ interface SeriesDef {
   data: number[];
   max: number;
   color: string;
+  dash?: string;
+  gilded?: boolean;
   format: (v: number) => string;
 }
 
@@ -42,6 +49,7 @@ export function YearPulseChart({ data }: Props) {
     steps: false,
   });
   const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
+  const [hoveredSeries, setHoveredSeries] = useState<LayerKey | null>(null);
 
   const seriesDefs = useMemo<SeriesDef[]>(() => {
     const booksByMonth = Array(12).fill(0) as number[];
@@ -95,7 +103,8 @@ export function YearPulseChart({ data }: Props) {
         label: 'Mentorship',
         data: MENTORSHIP_MONTHLY,
         max: Math.max(...MENTORSHIP_MONTHLY, 18),
-        color: 'var(--chart-amber)',
+        color: 'var(--chart-gold)',
+        gilded: true,
         format: (v) => `${v}`,
       },
       {
@@ -111,7 +120,8 @@ export function YearPulseChart({ data }: Props) {
         label: 'Offline',
         data: eventsByMonth,
         max: Math.max(...eventsByMonth, 8),
-        color: 'var(--chart-violet)',
+        color: 'var(--chart-rose)',
+        dash: '6 3',
         format: (v) => `${v}`,
       },
     ];
@@ -122,7 +132,8 @@ export function YearPulseChart({ data }: Props) {
         label: 'Museums',
         data: museumsByMonth,
         max: Math.max(...museumsByMonth, 8),
-        color: 'var(--chart-rose)',
+        color: 'var(--chart-violet)',
+        dash: '3 3',
         format: (v) => `${v}`,
       });
     }
@@ -145,6 +156,7 @@ export function YearPulseChart({ data }: Props) {
         data: stepsByMonth,
         max: Math.max(...stepsByMonth, 9500),
         color: 'var(--chart-teal)',
+        dash: '8 3 2 3',
         format: (v) => (v > 0 ? v.toLocaleString() : '—'),
       });
     }
@@ -157,13 +169,14 @@ export function YearPulseChart({ data }: Props) {
   };
 
   const W = 860;
-  const H = 332;
+  const H = 336;
   const PL = 52;
   const PR = 52;
-  const PT = 64;
-  const PB = 38;
+  const PT = 66;
+  const PB = 40;
   const cw = W - PL - PR;
   const ch = H - PT - PB;
+  const baseY = H - PB;
   const xAt = (i: number) => PL + (i / 11) * cw;
   const colW = cw / 11;
 
@@ -185,16 +198,23 @@ export function YearPulseChart({ data }: Props) {
                 key={s.key}
                 type="button"
                 className={`toggle-btn ${on ? 'active' : ''}`}
+                style={{
+                  borderBottomColor: on ? s.color : undefined,
+                  opacity: on ? 1 : 0.56,
+                }}
+                onMouseEnter={() => on && setHoveredSeries(s.key)}
+                onMouseLeave={() => setHoveredSeries(null)}
                 onClick={() => toggleLayer(s.key)}
               >
                 <span
                   style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    background: s.color,
+                    width: 7,
+                    height: 7,
+                    transform: 'rotate(45deg)',
+                    background: on ? s.color : 'transparent',
+                    border: `1.4px solid ${s.color}`,
                     display: 'inline-block',
-                    opacity: on ? 1 : 0.45,
+                    opacity: on ? 1 : 0.55,
                   }}
                 />
                 {s.label}
@@ -229,12 +249,20 @@ export function YearPulseChart({ data }: Props) {
                 </span>
               )}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
               {seriesDefs
                 .filter((s) => activeLayers[s.key])
                 .map((s) => (
-                  <span key={s.key} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: s.color }} />
+                  <span key={s.key} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <span
+                      style={{
+                        width: 6,
+                        height: 6,
+                        transform: 'rotate(45deg)',
+                        background: s.color,
+                        display: 'inline-block',
+                      }}
+                    />
                     <span>{s.label}:</span>
                     <strong style={{ color: 'var(--ink-primary)' }}>{s.format(s.data[hoveredMonth])}</strong>
                   </span>
@@ -243,7 +271,7 @@ export function YearPulseChart({ data }: Props) {
           </>
         ) : (
           <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
-            Hover any month to inspect exact counts across active streams.
+            Hover any month to inspect counts · Hover a legend thread to spotlight
           </span>
         )}
       </div>
@@ -261,7 +289,7 @@ export function YearPulseChart({ data }: Props) {
               x={xAt(hoveredMonth) - colW / 2}
               y={PT - 6}
               width={colW}
-              height={ch + 12}
+              height={ch + 10}
               fill="var(--bg-subtle)"
             />
           )}
@@ -275,7 +303,7 @@ export function YearPulseChart({ data }: Props) {
                   x1={x}
                   y1={PT}
                   x2={x}
-                  y2={H - PB}
+                  y2={baseY}
                   stroke={isHov ? 'var(--axis-line)' : 'var(--grid-line)'}
                   strokeDasharray={isHov ? undefined : '2 4'}
                 />
@@ -293,7 +321,7 @@ export function YearPulseChart({ data }: Props) {
             );
           })}
 
-          <line x1={PL} y1={H - PB} x2={W - PR} y2={H - PB} stroke="var(--axis-line)" strokeWidth="1" />
+          <EmbroideredBaseline x1={PL - 4} x2={W - PR + 4} y={baseY} />
 
           {MILESTONES.map((ms) => {
             const x = xAt(ms.m);
@@ -301,14 +329,17 @@ export function YearPulseChart({ data }: Props) {
             const textY = dotY - 9;
             return (
               <g key={ms.label} style={{ cursor: 'pointer' }} onMouseEnter={() => setHoveredMonth(ms.m)}>
-                <line x1={x} y1={dotY + 4} x2={x} y2={H - PB} stroke="var(--embroidery)" strokeWidth="1" opacity="0.24" />
-                <path
-                  d={`M ${x} ${dotY - 3.5} L ${x + 3.5} ${dotY} L ${x} ${dotY + 3.5} L ${x - 3.5} ${dotY} Z`}
-                  fill="var(--bg-paper)"
-                  stroke="var(--embroidery)"
-                  strokeWidth="1.2"
-                />
-                <text x={x} y={textY} textAnchor="middle" fill="var(--ink-primary)" fontSize="12.5" fontWeight="600">
+                <line x1={x} y1={dotY + 4} x2={x} y2={baseY} stroke="var(--embroidery)" strokeWidth="0.9" opacity="0.22" />
+                <BlackworkDiamond cx={x} cy={dotY} color="var(--embroidery)" size={3.5} />
+                <text
+                  x={x}
+                  y={textY}
+                  textAnchor="middle"
+                  fill="var(--ink-primary)"
+                  fontSize="12.5"
+                  fontStyle="italic"
+                  fontWeight="600"
+                >
                   {ms.label}
                 </text>
               </g>
@@ -318,6 +349,11 @@ export function YearPulseChart({ data }: Props) {
           {seriesDefs.map((s) => {
             if (!activeLayers[s.key]) return null;
             const pts = s.data.map((v, i) => [xAt(i), PT + ch - (v / s.max) * ch] as const);
+            const peakVal = Math.max(...s.data);
+            const isSpotlight = hoveredSeries === s.key;
+            const isDimmed = hoveredSeries !== null && hoveredSeries !== s.key;
+            const showGild = Boolean(s.gilded || isSpotlight);
+
             let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
             for (let i = 0; i < pts.length - 1; i++) {
               const [x0, y0] = pts[i];
@@ -325,20 +361,75 @@ export function YearPulseChart({ data }: Props) {
               const mx = (x0 + x1) / 2;
               d += ` C ${mx.toFixed(1)} ${y0.toFixed(1)}, ${mx.toFixed(1)} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
             }
+
             return (
-              <g key={s.key}>
-                <path d={d} fill="none" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" />
-                {pts.map(([px, py], i) => (
-                  <circle
-                    key={`${s.key}-${i}`}
-                    cx={px}
-                    cy={py}
-                    r={hoveredMonth === i ? 5.5 : 3.8}
-                    fill={s.color}
-                    stroke="var(--chart-halo)"
-                    strokeWidth="1.8"
+              <g key={s.key} opacity={isDimmed ? 0.25 : 1} style={{ transition: 'opacity 0.18s ease' }}>
+                {/* Delicate botanical stems anchoring peak blooms down to the stitched baseline */}
+                {pts.map(([px, py], i) => {
+                  if (s.data[i] !== peakVal || peakVal <= 0) return null;
+                  return (
+                    <line
+                      key={`stem-${s.key}-${i}`}
+                      x1={px}
+                      y1={py}
+                      x2={px}
+                      y2={baseY}
+                      stroke={s.color}
+                      strokeWidth="1"
+                      strokeDasharray="1.5 3.5"
+                      opacity={showGild ? 0.65 : 0.42}
+                    />
+                  );
+                })}
+
+                {/* Soft double-threaded goldwork halo on gilded / spotlighted thread */}
+                {showGild && (
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={s.color}
+                    strokeWidth="5"
+                    strokeOpacity="0.16"
+                    strokeLinecap="round"
                   />
-                ))}
+                )}
+
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth={showGild ? '2.25' : '1.7'}
+                  strokeDasharray={isSpotlight ? undefined : s.dash}
+                  strokeLinecap="round"
+                />
+
+                {pts.map(([px, py], i) => {
+                  const isHov = hoveredMonth === i;
+                  const isPeak = s.data[i] === peakVal && peakVal > 0;
+                  if (isPeak) {
+                    return (
+                      <FlorilegiumFloret
+                        key={`${s.key}-${i}`}
+                        cx={px}
+                        cy={py}
+                        color={s.color}
+                        size={isHov ? 7.2 : 5.8}
+                        gilded={showGild}
+                      />
+                    );
+                  }
+                  if (s.data[i] === 0 && !isHov) return null;
+                  return (
+                    <BlackworkDiamond
+                      key={`${s.key}-${i}`}
+                      cx={px}
+                      cy={py}
+                      color={s.color}
+                      size={isHov ? 5 : 3.7}
+                      filled={isHov}
+                    />
+                  );
+                })}
               </g>
             );
           })}

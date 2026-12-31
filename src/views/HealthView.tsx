@@ -1,4 +1,9 @@
 import { useState } from 'react';
+import {
+  BlackworkDiamond,
+  EmbroideredBaseline,
+  FlorilegiumFloret,
+} from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
@@ -126,39 +131,49 @@ export function HealthView({ data }: Props) {
 
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', minWidth: 560, display: 'block' }} role="img" aria-label="Weekly average steps across 2026">
-            {[0, 4000, 8000, 12000].filter((v) => v <= yMax).map((val) => (
+            {[4000, 8000, 12000].filter((v) => v <= yMax).map((val) => (
               <g key={val}>
-                <line x1={padL} x2={W - padR} y1={yPos(val)} y2={yPos(val)} stroke={val === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={val === 0 ? undefined : '2 4'} />
+                <line x1={padL} x2={W - padR} y1={yPos(val)} y2={yPos(val)} stroke="var(--grid-line)" strokeDasharray="2 4" />
                 <text x={padL - 8} y={yPos(val) + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">
-                  {val === 0 ? '0' : `${val / 1000}k`}
+                  {`${val / 1000}k`}
                 </text>
               </g>
             ))}
+            <text x={padL - 8} y={yPos(0) + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">0</text>
+            <EmbroideredBaseline x1={padL} x2={W - padR} y={yPos(0)} />
 
-            {areaPath && <path d={areaPath} fill="var(--chart-green)" fillOpacity="0.12" />}
+            {areaPath && <path d={areaPath} fill="var(--chart-green)" fillOpacity="0.1" />}
 
             <line
               x1={padL}
               x2={W - padR}
               y1={yPos(s.avgDailySteps)}
               y2={yPos(s.avgDailySteps)}
-              stroke="var(--chart-green)"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
+              stroke="var(--chart-gold)"
+              strokeWidth="1.35"
+              strokeDasharray="4 3"
             />
-            <text x={W - padR} y={14} textAnchor="end" fontSize="12" fontWeight="600" fill="var(--ink-primary)">
+            <text x={W - padR} y={14} textAnchor="end" fontSize="12" fontStyle="italic" fontWeight="600" fill="var(--ink-primary)">
               --- 2026 avg: {s.avgDailySteps.toLocaleString()}/d{b ? ` (2025: ${b.avgDailySteps.toLocaleString()})` : ''}
             </text>
 
-            <path d={linePath} fill="none" stroke="var(--chart-green)" strokeWidth="2.2" strokeLinejoin="round" />
+            <path d={linePath} fill="none" stroke="var(--chart-green)" strokeWidth="1.85" strokeLinejoin="round" />
 
             {weekly.map((w, i) => {
               const cx = xPos(i);
               const cy = yPos(w.avgSteps);
               const isHov = hoveredWeek === i;
+              const isPeak = w.avgSteps >= 8500;
               return (
                 <g key={w.weekStart} onMouseEnter={() => setHoveredWeek(i)} onMouseLeave={() => setHoveredWeek(null)} style={{ cursor: 'pointer' }}>
-                  <circle cx={cx} cy={cy} r={isHov ? 5.5 : 3.2} fill={w.avgSteps >= 8000 ? 'var(--chart-orange)' : 'var(--chart-green)'} stroke="var(--chart-halo)" strokeWidth="1.4" />
+                  {isPeak ? (
+                    <>
+                      <line x1={cx} y1={cy} x2={cx} y2={yPos(0)} stroke="var(--chart-gold)" strokeWidth="0.9" strokeDasharray="1.5 3.5" opacity="0.5" />
+                      <FlorilegiumFloret cx={cx} cy={cy} color="var(--chart-gold)" size={isHov ? 6.5 : 5} gilded={isHov} />
+                    </>
+                  ) : (
+                    <BlackworkDiamond cx={cx} cy={cy} color="var(--chart-green)" size={isHov ? 4.8 : 3.2} filled={isHov} />
+                  )}
                   <rect x={cx - 7} y={padT} width={14} height={innerH} fill="transparent" />
                 </g>
               );

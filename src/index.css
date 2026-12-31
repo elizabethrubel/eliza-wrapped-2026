@@ -3,41 +3,46 @@
   color-scheme: light;
 
   /* Natural unbleached linen cream */
-  --bg-paper: #f5efe3;
-  --bg-surface: #efe8da;
-  --bg-subtle: rgba(51, 49, 46, 0.055);
-  --bg-hover: rgba(51, 49, 46, 0.04);
+  --bg-paper: #f3ece0;
+  --bg-surface: #ede5d6;
+  --bg-subtle: rgba(54, 48, 40, 0.055);
+  --bg-hover: rgba(54, 48, 40, 0.04);
 
-  /* Dark charcoal blackwork embroidery & ink */
-  --embroidery: #363432;
-  --embroidery-muted: rgba(54, 52, 50, 0.45);
-  --ink-primary: #252321;
-  --ink-secondary: #53504b;
-  --ink-muted: #78736b;
+  /* Warm antique sepia-charcoal blackwork embroidery & ink */
+  --embroidery: #36322d;
+  --embroidery-muted: rgba(54, 50, 45, 0.45);
+  --motif-ink: #725e49;
+  --motif-ink-deep: #4f3f2f;
+  --ink-primary: #25221e;
+  --ink-secondary: #534d46;
+  --ink-muted: #787167;
 
-  --border-subtle: rgba(54, 52, 50, 0.18);
-  --border-strong: #363432;
-  --grid-line: rgba(54, 52, 50, 0.13);
-  --axis-line: #363432;
-  --chart-halo: #f5efe3;
-  --chart-neutral: #bdb7ab;
-  --chart-empty: rgba(54, 52, 50, 0.08);
-  --bar-track: rgba(54, 52, 50, 0.09);
+  --border-subtle: rgba(54, 50, 45, 0.16);
+  --border-strong: #36322d;
+  --grid-line: rgba(54, 50, 45, 0.13);
+  --axis-line: #36322d;
+  --chart-halo: #f3ece0;
+  --chart-neutral: #bdb6a9;
+  --chart-empty: rgba(54, 50, 45, 0.08);
+  --bar-track: rgba(54, 50, 45, 0.09);
 
   /* Linen weave texture colors (light mode) */
-  --weave-h: rgba(112, 99, 80, 0.055);
-  --weave-v: rgba(112, 99, 80, 0.045);
-  --weave-slub: rgba(255, 252, 245, 0.35);
+  --weave-h: rgba(112, 97, 78, 0.058);
+  --weave-v: rgba(112, 97, 78, 0.048);
+  --weave-slub: rgba(255, 252, 245, 0.36);
 
-  /* Graph-only editorial color palette */
-  --chart-orange: #c95227;
-  --chart-blue: #2363b8;
-  --chart-green: #1b875e;
-  --chart-amber: #c48400;
-  --chart-rose: #bd3160;
-  --chart-violet: #6d3ec4;
-  --chart-teal: #117f78;
-  --chart-red: #bf2b2b;
+  /* Historic Tudor Florilegium & Goldwork pigment palette (light linen) */
+  --chart-gold: #a87a24;
+  --chart-orange: #9c4b2f;
+  --chart-blue: #38536b;
+  --chart-green: #466e5b;
+  --chart-amber: #a87a24;
+  --chart-rose: #7a384e;
+  --chart-violet: #5f4666;
+  --chart-teal: #356162;
+  --chart-red: #8f302c;
+  --chart-ink: #2d2823;
+  --chart-neutral: #9e9384;
 
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -56,16 +61,18 @@
   /* Chalk / flax thread embroidery on dark linen */
   --embroidery: #c2bbb0;
   --embroidery-muted: rgba(194, 187, 176, 0.45);
+  --motif-ink: #8f8576;
+  --motif-ink-deep: #b8ae9e;
   --ink-primary: #ece6da;
   --ink-secondary: #b5aea2;
   --ink-muted: #8a8479;
 
-  --border-subtle: rgba(236, 229, 216, 0.16);
+  --border-subtle: rgba(236, 229, 216, 0.15);
   --border-strong: #c2bbb0;
   --grid-line: rgba(236, 229, 216, 0.11);
   --axis-line: #b5aea2;
   --chart-halo: #191816;
-  --chart-neutral: #5c574f;
+  --chart-neutral: #70695f;
   --chart-empty: rgba(236, 229, 216, 0.07);
   --bar-track: rgba(236, 229, 216, 0.11);
 
@@ -74,15 +81,17 @@
   --weave-v: rgba(255, 248, 235, 0.022);
   --weave-slub: rgba(0, 0, 0, 0.16);
 
-  /* Graph-only color palette tuned for dark linen */
-  --chart-orange: #ec7444;
-  --chart-blue: #609ef2;
-  --chart-green: #38c98f;
-  --chart-amber: #ebae34;
-  --chart-rose: #ec6692;
-  --chart-violet: #a87ef5;
-  --chart-teal: #2ec2b6;
-  --chart-red: #ee5c5c;
+  /* Historic Tudor Florilegium & Spun Goldwork palette (dark linen) */
+  --chart-gold: #dfb458;
+  --chart-orange: #d48666;
+  --chart-blue: #86aac9;
+  --chart-green: #7eb59b;
+  --chart-amber: #dfb458;
+  --chart-rose: #c77d96;
+  --chart-violet: #ad91b5;
+  --chart-teal: #79b0b0;
+  --chart-red: #d47872;
+  --chart-ink: #dfd7c8;
 }
 
 *,
@@ -151,48 +160,92 @@ button {
   cursor: pointer;
 }
 
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 1.5px solid var(--embroidery);
+  outline-offset: 3px;
+}
+
 img {
   filter: grayscale(100%);
 }
 
-/* --- Bare Layout Shell --- */
+/* --- Open Linen Layout Shell with Side Embroidery Motifs --- */
 .app-shell {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
+.bw-side-motifs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bw-side-motif {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 310px;
+  opacity: 0.8;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme='light'] .bw-side-motif {
+  mix-blend-mode: multiply;
+}
+
+[data-theme='dark'] .bw-side-motif {
+  opacity: 0.44;
+}
+
+.bw-side-left {
+  left: 0;
+}
+
+.bw-side-right {
+  right: 0;
+}
+
+.bw-side-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Open Translucent Masthead --- */
 .masthead {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--bg-paper);
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 2px,
-      var(--weave-h) 2px,
-      var(--weave-h) 3px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 2px,
-      var(--weave-v) 2px,
-      var(--weave-v) 3px
-    );
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg-paper) 22%, transparent) 0%,
+    color-mix(in srgb, var(--bg-paper) 88%, transparent) 16%,
+    color-mix(in srgb, var(--bg-paper) 88%, transparent) 84%,
+    color-mix(in srgb, var(--bg-paper) 22%, transparent) 100%
+  );
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .masthead-inner {
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 0.95rem 1.5rem 0;
+  padding: 0.95rem 1.75rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
@@ -232,7 +285,7 @@ img {
 
 .nav-strip {
   display: flex;
-  gap: 0.1rem;
+  gap: 0.05rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -245,7 +298,7 @@ img {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.65rem 0.85rem;
+  padding: 0.15rem 0.55rem 0.85rem;
   background: transparent;
   border: none;
   border-bottom: 1.5px solid transparent;
@@ -271,69 +324,34 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-bottom: 0.8rem;
-  padding: 0.22rem 0.58rem;
+  margin-bottom: 0.85rem;
+  padding: 0.15rem 0.15rem 0.2rem;
   background: transparent;
-  border: 1px solid var(--border-subtle);
+  border: none;
+  border-bottom: 1px solid transparent;
   color: var(--ink-secondary);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   flex-shrink: 0;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .theme-toggle:hover {
-  border-color: var(--embroidery);
+  border-bottom-color: var(--embroidery);
   color: var(--ink-primary);
 }
 
+/* --- Open Editorial Main Column (No Outer Box Frame) --- */
 .main-content {
-  max-width: 1120px;
+  position: relative;
+  z-index: 2;
+  max-width: 1030px;
   width: 100%;
   margin: 0 auto;
-  padding: 2.25rem 1.5rem 5rem;
+  padding: 2.5rem 1.75rem 5.5rem;
   flex: 1;
-}
-
-/* --- Framed Linen Sheet with Subtle Blackwork Corners --- */
-.embroidered-frame {
-  position: relative;
-  padding: 2rem 2.25rem 2.5rem;
-  border: 1px solid var(--border-subtle);
-}
-
-.bw-corner {
-  position: absolute;
-  width: 38px;
-  height: 38px;
-  color: var(--embroidery);
-  pointer-events: none;
-  opacity: 0.85;
-}
-
-.bw-corner-tl {
-  top: -1px;
-  left: -1px;
-}
-
-.bw-corner-tr {
-  top: -1px;
-  right: -1px;
-  transform: scaleX(-1);
-}
-
-.bw-corner-bl {
-  bottom: -1px;
-  left: -1px;
-  transform: scaleY(-1);
-}
-
-.bw-corner-br {
-  bottom: -1px;
-  right: -1px;
-  transform: scale(-1, -1);
 }
 
 /* --- Blackwork Stitch Dividers & Header Ornaments --- */
@@ -341,7 +359,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin: 2.25rem 0 1.75rem;
+  margin: 2.5rem 0 1.9rem;
   color: var(--embroidery);
 }
 
@@ -355,7 +373,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 0.85rem;
+  margin-top: 0.95rem;
   color: var(--embroidery);
 }
 
@@ -363,7 +381,7 @@ img {
   flex: 1;
   height: 1px;
   background: var(--embroidery);
-  opacity: 0.45;
+  opacity: 0.36;
 }
 
 .bw-inline-mark {
@@ -373,9 +391,9 @@ img {
   flex-shrink: 0;
 }
 
-/* --- Bare Typography & Structural Sections --- */
+/* --- Open Editorial Typography & Structural Sections --- */
 .page-header {
-  margin-bottom: 2rem;
+  margin-bottom: 2.1rem;
 }
 
 .page-header-row {
@@ -386,23 +404,17 @@ img {
   flex-wrap: wrap;
 }
 
-.page-title-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
 .page-title {
-  font-size: clamp(1.85rem, 3.4vw, 2.45rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.08;
+  font-size: clamp(2.15rem, 3.8vw, 3.05rem);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
   margin: 0;
   color: var(--ink-primary);
 }
 
 .page-meta {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-style: italic;
   color: var(--ink-muted);
   margin: 0;
@@ -424,14 +436,14 @@ img {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
 }
 
 .block-title {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.18rem;
+  font-size: 1.22rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   margin: 0;
@@ -449,12 +461,12 @@ img {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* --- Bare KPI Strip --- */
+/* --- Open KPI Strip --- */
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   gap: 1.25rem 1.5rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
   margin-bottom: 0;
 }
 
@@ -465,7 +477,7 @@ img {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.18rem;
 }
 
 button.kpi-cell {
@@ -479,15 +491,15 @@ button.kpi-cell:hover .kpi-value {
 }
 
 .kpi-label {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
 
 .kpi-value {
-  font-size: 2.15rem;
+  font-size: 2.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.05;
@@ -499,46 +511,57 @@ button.kpi-cell:hover .kpi-value {
   color: var(--ink-secondary);
 }
 
-/* --- Flat Monochrome Controls --- */
+/* --- Unboxed Editorial Controls (Hairline Tabs, Not Rectangles) --- */
 .control-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.45rem 1.05rem;
 }
 
 .toggle-btn {
   background: transparent;
-  color: var(--ink-secondary);
-  border: 1px solid var(--border-subtle);
-  padding: 0.25rem 0.68rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  color: var(--ink-muted);
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  padding: 0.18rem 0.05rem 0.28rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
 
 .toggle-btn:hover {
-  border-color: var(--embroidery);
   color: var(--ink-primary);
+  border-bottom-color: var(--border-subtle);
 }
 
 .toggle-btn.active {
-  background: var(--embroidery);
-  color: var(--bg-paper);
-  border-color: var(--embroidery);
+  background: transparent;
+  color: var(--ink-primary);
+  font-weight: 700;
+  border-bottom-color: var(--embroidery);
+}
+
+.toggle-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
 }
 
 .bare-input {
-  padding: 0.32rem 0.7rem;
-  border: 1px solid var(--border-subtle);
+  padding: 0.28rem 0.15rem;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
   background: transparent;
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   outline: none;
+  min-width: 210px;
+  transition: border-color 0.15s ease;
 }
 
 .bare-input::placeholder {
@@ -547,7 +570,7 @@ button.kpi-cell:hover .kpi-value {
 }
 
 .bare-input:focus {
-  border-color: var(--embroidery);
+  border-bottom-color: var(--embroidery);
 }
 
 .bare-link {
@@ -579,27 +602,72 @@ button.kpi-cell:hover .kpi-value {
   gap: 2rem;
 }
 
-/* --- Bar Visuals (Graph Color Only Inside .bar-fill) --- */
+/* --- Bar Visuals (Tudor Florilegium Stem + Diamond Bud Finial) --- */
 .bar-row {
   display: grid;
   grid-template-columns: 145px 1fr 78px;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
   font-size: 0.9rem;
 }
 
 .bar-track {
-  height: 8px;
-  background: var(--bar-track);
-  overflow: hidden;
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
+  background: transparent;
+}
+
+.bar-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-subtle) 0 2px,
+    transparent 2px 6px
+  );
+  pointer-events: none;
 }
 
 .bar-fill {
-  height: 100%;
+  position: relative;
+  height: 2.5px;
   transition: width 0.3s ease;
 }
 
-/* --- Bare Tables --- */
+.bar-fill::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 3px;
+  top: -3.5px;
+  bottom: -3.5px;
+  background: inherit;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%) rotate(45deg);
+  background: inherit;
+  box-shadow: 0 0 0 1.5px var(--bg-paper);
+  pointer-events: none;
+}
+
+/* --- Open Editorial Tables --- */
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -618,7 +686,7 @@ button.kpi-cell:hover .kpi-value {
 }
 
 .data-table td {
-  padding: 0.6rem 0.6rem 0.6rem 0;
+  padding: 0.62rem 0.6rem 0.62rem 0;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
   color: var(--ink-primary);
@@ -628,32 +696,106 @@ button.kpi-cell:hover .kpi-value {
   background: var(--bg-hover);
 }
 
-/* --- Bare Modal (Lightbox) --- */
+/* --- Lightbox Modal --- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 19, 17, 0.76);
+  background: rgba(20, 19, 17, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.25rem;
 }
 
 .modal-panel {
   position: relative;
   background: var(--bg-paper);
-  border: 1px solid var(--embroidery);
-  max-width: 1180px;
+  max-width: 1120px;
   width: 100%;
   max-height: 94vh;
   overflow-y: auto;
-  padding: 1.5rem;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: color-mix(in srgb, var(--bg-paper) 88%, transparent);
+  color: var(--ink-primary);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--bg-paper);
 }
 
 /* --- Mobile Navigation Bar --- */
 .mobile-bar {
   display: none;
+}
+
+/* --- Responsive Side Motif Framing --- */
+@media (max-width: 1520px) {
+  .bw-side-left {
+    transform: translateX(-48px);
+  }
+
+  .bw-side-right {
+    transform: translateX(48px);
+  }
+}
+
+@media (max-width: 1360px) {
+  .bw-side-left {
+    transform: translateX(-115px);
+  }
+
+  .bw-side-right {
+    transform: translateX(115px);
+  }
+
+  .bw-side-motif {
+    opacity: 0.62;
+  }
+}
+
+@media (max-width: 1180px) {
+  .bw-side-left {
+    transform: translateX(-180px);
+  }
+
+  .bw-side-right {
+    transform: translateX(180px);
+  }
+
+  .bw-side-motif {
+    opacity: 0.42;
+  }
+}
+
+@media (max-width: 960px) {
+  .bw-side-motifs {
+    opacity: 0.25;
+  }
+
+  .bw-side-left {
+    transform: translateX(-225px);
+  }
+
+  .bw-side-right {
+    transform: translateX(225px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -676,28 +818,19 @@ button.kpi-cell:hover .kpi-value {
   .masthead-right {
     justify-content: space-between;
   }
-
-  .embroidered-frame {
-    padding: 1.5rem 1.25rem 2rem;
-  }
 }
 
 @media (max-width: 640px) {
+  .bw-side-motifs {
+    display: none;
+  }
+
   .masthead-inner {
     padding: 0.75rem 1rem 0;
   }
 
   .main-content {
-    padding: 1.25rem 0.85rem 5.5rem;
-  }
-
-  .embroidered-frame {
-    padding: 1.35rem 1rem 1.75rem;
-  }
-
-  .bw-corner {
-    width: 28px;
-    height: 28px;
+    padding: 1.5rem 1rem 5.5rem;
   }
 
   .bar-row {
@@ -714,7 +847,7 @@ button.kpi-cell:hover .kpi-value {
     align-items: center;
     justify-content: space-between;
     background: var(--bg-paper);
-    border-top: 1px solid var(--embroidery);
+    border-top: 1px solid var(--border-subtle);
     padding: 0.55rem 1rem;
   }
 }

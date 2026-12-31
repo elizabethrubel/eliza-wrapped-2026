@@ -84,7 +84,7 @@ export function MediaView({ data }: Props) {
                   <p className="block-sub">{morningPct}% of plays between 7–9 AM</p>
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: 150, paddingTop: '0.5rem', borderBottom: '1px solid var(--axis-line)' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: 150, paddingTop: '0.5rem', borderBottom: '1px solid var(--axis-line)', paddingBottom: '2px', boxShadow: '0 3px 0 -2px var(--border-subtle)' }}>
                 {ytHourly.map((h) => {
                   const pct = Math.max(3, (h.count / maxYtHour) * 100);
                   const isMorning = h.hour >= 7 && h.hour <= 9;
@@ -99,7 +99,8 @@ export function MediaView({ data }: Props) {
                         style={{
                           width: '100%',
                           height: `${pct}%`,
-                          background: isMorning ? 'var(--chart-orange)' : isEvening ? 'var(--chart-violet)' : 'var(--chart-neutral)',
+                          background: isMorning ? 'var(--chart-gold)' : isEvening ? 'var(--chart-rose)' : 'var(--chart-neutral)',
+                          opacity: isMorning ? 0.94 : isEvening ? 0.88 : 0.65,
                         }}
                       />
                     </div>

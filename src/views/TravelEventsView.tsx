@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { BlackworkDiamond } from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { MuseumVisit, Wrapped2026Data } from '../types';
 
@@ -247,9 +248,10 @@ export function TravelEventsView({ data }: Props) {
                       alignItems: 'center',
                       justifyContent: 'flex-end',
                       gap: '0.25rem',
-                      padding: '0.25rem 0.1rem',
-                      border: isSelected ? '1px solid var(--embroidery)' : '1px solid transparent',
-                      background: isSelected ? 'var(--bg-subtle)' : 'transparent',
+                      padding: '0.25rem 0.1rem 0.3rem',
+                      border: 'none',
+                      borderBottom: isSelected ? '2px solid var(--embroidery)' : '2px solid transparent',
+                      background: 'transparent',
                       cursor: hasVisits ? 'pointer' : 'default',
                       opacity: activeMuseumMonth !== null && !isSelected ? 0.3 : 1,
                     }}
@@ -445,18 +447,16 @@ export function TravelEventsView({ data }: Props) {
                     </text>
                     {cat.monthly.map((val, mi) => {
                       const cx = 155 + (mi + 0.5) * 31;
-                      const r = val === 0 ? 2.5 : val === 1 ? 6.5 : 9.5;
+                      const r = val === 0 ? 2.2 : val === 1 ? 6 : 9.2;
                       return (
-                        <g key={`${cat.label}-${mi}`}>
-                          <circle
-                            cx={cx}
-                            cy={cy}
-                            r={r}
-                            fill={val === 0 ? 'var(--chart-empty)' : cat.color}
-                            opacity={dimmed ? 0.14 : 0.94}
-                          />
+                        <g key={`${cat.label}-${mi}`} opacity={dimmed ? 0.14 : 0.94}>
+                          {val === 0 ? (
+                            <BlackworkDiamond cx={cx} cy={cy} color="var(--border-subtle)" size={r} />
+                          ) : (
+                            <BlackworkDiamond cx={cx} cy={cy} color={cat.color} size={r} filled />
+                          )}
                           {val >= 2 && (
-                            <text x={cx} y={cy + 4} textAnchor="middle" fill="#ffffff" fontSize={11} fontWeight={700}>
+                            <text x={cx} y={cy + 3.5} textAnchor="middle" fill="var(--bg-paper)" fontSize={10.5} fontWeight={700}>
                               {val}
                             </text>
                           )}

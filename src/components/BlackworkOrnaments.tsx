@@ -5,55 +5,6 @@ import type { ReactNode } from 'react';
  * Every stroke snaps cleanly onto an orthogonal + 45-degree embroidery grid.
  */
 
-export function BlackworkCorner({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 44 44"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.05"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      aria-hidden="true"
-    >
-      {/* Outer L-frame running stitch border */}
-      <path d="M 1 42 L 1 1 L 42 1" />
-      {/* Inner stepped corner diamond */}
-      <path d="M 1 9 L 9 1" />
-      <path d="M 5 5 L 11 11" />
-      {/* Counted-thread quatrefoil floret nestled in the corner (from ref 1) */}
-      <path d="M 13 11 L 15 13 L 13 15 L 11 13 Z" />
-      <path d="M 13 11 L 11 8 L 13 5 L 15 8 Z" />
-      <path d="M 13 15 L 15 18 L 13 21 L 11 18 Z" />
-      <path d="M 11 13 L 8 11 L 5 13 L 8 15 Z" />
-      <path d="M 15 13 L 18 11 L 21 13 L 18 15 Z" />
-      {/* Extending top edge diamond & eyelet finial */}
-      <path d="M 21 5 L 25 1 L 29 5 L 25 9 Z" />
-      <path d="M 29 5 L 35 5" />
-      <path d="M 37 3 L 39 5 L 37 7 L 35 5 Z" />
-      {/* Extending left edge diamond & eyelet finial */}
-      <path d="M 5 21 L 9 25 L 5 29 L 1 25 Z" />
-      <path d="M 5 29 L 5 35" />
-      <path d="M 5 35 L 7 37 L 5 39 L 3 37 Z" />
-      {/* Inner diagonal eyelet sprig */}
-      <path d="M 16 16 L 22 22" />
-      <path d="M 22 22 L 24 22 L 24 24 L 22 24 Z" />
-    </svg>
-  );
-}
-
-export function BlackworkFrameCorners() {
-  return (
-    <>
-      <BlackworkCorner className="bw-corner bw-corner-tl" />
-      <BlackworkCorner className="bw-corner bw-corner-tr" />
-      <BlackworkCorner className="bw-corner bw-corner-bl" />
-      <BlackworkCorner className="bw-corner bw-corner-br" />
-    </>
-  );
-}
-
 export function BlackworkFloret({ size = 18 }: { size?: number }) {
   return (
     <svg
@@ -69,7 +20,7 @@ export function BlackworkFloret({ size = 18 }: { size?: number }) {
     >
       {/* Center diamond */}
       <path d="M 12 10 L 14 12 L 12 14 L 10 12 Z" />
-      {/* 4 cardinal petals (Holbein quatrefoil from ref 1) */}
+      {/* 4 cardinal petals (Holbein quatrefoil) */}
       <path d="M 12 10 L 10 6.5 L 12 3 L 14 6.5 Z" />
       <path d="M 12 14 L 14 17.5 L 12 21 L 10 17.5 Z" />
       <path d="M 10 12 L 6.5 10 L 3 12 L 6.5 14 Z" />
@@ -100,7 +51,7 @@ export function BlackworkStar({ size = 14 }: { size?: number }) {
       strokeLinejoin="miter"
       aria-hidden="true"
     >
-      {/* 8-pointed Elizabethan Tudor blackwork star (from ref 3 & 4) */}
+      {/* 8-pointed Elizabethan Tudor blackwork star */}
       <path d="M 10 2 L 12 6 L 16 4 L 14 8 L 18 10 L 14 12 L 16 16 L 12 14 L 10 18 L 8 14 L 4 16 L 6 12 L 2 10 L 6 8 L 4 4 L 8 6 Z" />
       <path d="M 10 8 L 12 10 L 10 12 L 8 10 Z" />
     </svg>
@@ -157,7 +108,7 @@ export function BlackworkDivider({ variant = 'floret' }: { variant?: 'floret' | 
           strokeLinecap="square"
           strokeLinejoin="miter"
         >
-          {/* Running bead-and-star collar band inspired by ref 4 */}
+          {/* Running bead-and-star collar band */}
           <path d="M 2 9 L 12 9" />
           <path d="M 12 9 L 15 6 L 19 6 L 22 9 L 19 12 L 15 12 Z" />
           <path d="M 22 9 L 30 9" />
@@ -183,7 +134,7 @@ export function BlackworkDivider({ variant = 'floret' }: { variant?: 'floret' | 
           strokeLinecap="square"
           strokeLinejoin="miter"
         >
-          {/* Stepped Holbein diamond trellis inspired by ref 2 */}
+          {/* Stepped Holbein diamond trellis */}
           <path d="M 2 8 L 12 8 L 20 2 L 28 8 L 36 2 L 44 8 L 52 2 L 60 8 L 68 2 L 76 8 L 84 8" />
           <path d="M 12 8 L 20 14 L 28 8 L 36 14 L 44 8 L 52 14 L 60 8 L 68 14 L 76 8" />
           <path d="M 20 6 L 22 8 L 20 10 L 18 8 Z" />
@@ -209,12 +160,7 @@ export function BlackworkPageHeader({
   return (
     <header className="page-header">
       <div className="page-header-row">
-        <div className="page-title-wrap">
-          <span className="bw-inline-mark">
-            <BlackworkFloret size={20} />
-          </span>
-          <h1 className="page-title">{title}</h1>
-        </div>
+        <h1 className="page-title">{title}</h1>
         {meta && <p className="page-meta">{meta}</p>}
       </div>
       <div className="bw-header-rule" aria-hidden="true">
@@ -227,7 +173,15 @@ export function BlackworkPageHeader({
         <span className="bw-header-rule-line" />
         <BlackworkStar size={12} />
         <span className="bw-header-rule-line" />
-        <svg width="26" height="10" viewBox="0 0 26 10" fill="none" stroke="currentColor" strokeWidth="1.05" style={{ transform: 'scaleX(-1)' }}>
+        <svg
+          width="26"
+          height="10"
+          viewBox="0 0 26 10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.05"
+          style={{ transform: 'scaleX(-1)' }}
+        >
           <path d="M 1 5 L 5 1 L 9 5 L 5 9 Z" />
           <path d="M 9 5 L 17 5" />
           <path d="M 19 3 L 21 5 L 19 7 L 17 5 Z" />
@@ -235,5 +189,314 @@ export function BlackworkPageHeader({
         </svg>
       </div>
     </header>
+  );
+}
+
+/* ============================================================================
+ * Elizabethan Blackwork Side Motifs (Tapered Shaded Holbein Quatrefoil Lattice)
+ *
+ * Constructed on a counted-thread checkerboard grid (half-pitch R = 42px)
+ * where adjacent florets at (c, r) and (c±1, r±1) kiss cleanly tip-to-tip
+ * while diagonal eyelet stems meet at midpoints ((c±0.5)R, (r±0.5)R).
+ *
+ * 4 authentic stitch densities transition organically from the outer edges:
+ *   - dense:  double-stitched shaded core + 4 almond petals + 4 eyelet stems
+ *   - medium: 4 almond petals + center diamond + 4 eyelet stems
+ *   - sprig:  airy diagonal X-trellis arms tipped with hollow square eyelets
+ *   - light:  delicate solitary floating 4-petal Holbein quatrefoil
+ * ============================================================================ */
+
+const PITCH = 42;
+const TILE_ROWS = 24;
+const TILE_H = PITCH * TILE_ROWS; // 1008px seamless vertical repeat
+const TILE_W = 310;
+
+type StitchKind = 'dense' | 'medium' | 'light' | 'sprig';
+type ArmDir = 'nw' | 'ne' | 'sw' | 'se';
+
+interface MotifNode {
+  c: number;
+  r: number;
+  kind: StitchKind;
+  arms?: ArmDir[];
+}
+
+// Left edge organic embroidery map (c = 0 is the far left viewport edge)
+const LEFT_MOTIF_NODES: MotifNode[] = [
+  // Top wave — dense edge dissolving into upper open trellis
+  { c: 0, r: 0, kind: 'dense' },
+  { c: 1, r: 1, kind: 'medium' },
+  { c: 2, r: 0, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 3, r: 1, kind: 'sprig', arms: ['nw', 'sw'] },
+  { c: 0, r: 2, kind: 'dense' },
+  { c: 2, r: 2, kind: 'medium' },
+
+  // Upper-mid lush cluster swelling gently inward
+  { c: 1, r: 3, kind: 'dense' },
+  { c: 0, r: 4, kind: 'dense' },
+  { c: 2, r: 4, kind: 'dense' },
+  { c: 3, r: 3, kind: 'light' },
+  { c: 1, r: 5, kind: 'dense' },
+  { c: 3, r: 5, kind: 'medium' },
+  { c: 0, r: 6, kind: 'dense' },
+  { c: 2, r: 6, kind: 'dense' },
+  { c: 4, r: 6, kind: 'light' },
+  { c: 1, r: 7, kind: 'dense' },
+  { c: 3, r: 7, kind: 'medium' },
+  { c: 0, r: 8, kind: 'dense' },
+  { c: 2, r: 8, kind: 'medium' },
+
+  // Mid airy cove — open diagonal X-stems with tiny square eyelet buds
+  { c: 1, r: 9, kind: 'medium' },
+  { c: 3, r: 9, kind: 'sprig', arms: ['nw', 'sw', 'se'] },
+  { c: 0, r: 10, kind: 'medium' },
+  { c: 2, r: 10, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 4, r: 10, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 1, r: 11, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 3, r: 11, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 0, r: 12, kind: 'medium' },
+  { c: 2, r: 12, kind: 'sprig', arms: ['nw', 'ne', 'sw'] },
+
+  // Lower-mid sculpted cluster + floating solitary florets
+  { c: 1, r: 13, kind: 'dense' },
+  { c: 0, r: 14, kind: 'dense' },
+  { c: 2, r: 14, kind: 'medium' },
+  { c: 1, r: 15, kind: 'dense' },
+  { c: 3, r: 15, kind: 'light' },
+  { c: 0, r: 16, kind: 'dense' },
+  { c: 2, r: 16, kind: 'medium' },
+  { c: 1, r: 17, kind: 'medium' },
+  { c: 0, r: 18, kind: 'dense' },
+  { c: 4, r: 18, kind: 'light' }, // floating solitary floret
+
+  // Bottom rhythmic taper wrapping seamlessly back to row 0
+  { c: 2, r: 18, kind: 'sprig', arms: ['nw', 'sw', 'se'] },
+  { c: 1, r: 19, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 0, r: 20, kind: 'dense' },
+  { c: 2, r: 20, kind: 'medium' },
+  { c: 5, r: 21, kind: 'light' }, // distant drifting floret
+  { c: 1, r: 21, kind: 'dense' },
+  { c: 0, r: 22, kind: 'dense' },
+  { c: 2, r: 22, kind: 'medium' },
+  { c: 1, r: 23, kind: 'dense' },
+  { c: 3, r: 23, kind: 'sprig', arms: ['nw', 'sw'] },
+];
+
+// Right edge organic embroidery map (distinct asymmetric composition; c = 0 sits at right viewport edge)
+const RIGHT_MOTIF_NODES: MotifNode[] = [
+  // Top airy diagonal trellis cascading into upper florets
+  { c: 0, r: 0, kind: 'dense' },
+  { c: 2, r: 0, kind: 'sprig', arms: ['ne', 'se', 'sw'] },
+  { c: 1, r: 1, kind: 'dense' },
+  { c: 0, r: 2, kind: 'dense' },
+  { c: 2, r: 2, kind: 'medium' },
+  { c: 1, r: 3, kind: 'dense' },
+  { c: 3, r: 3, kind: 'medium' },
+  { c: 0, r: 4, kind: 'dense' },
+  { c: 2, r: 4, kind: 'medium' },
+  { c: 1, r: 5, kind: 'medium' },
+  { c: 3, r: 5, kind: 'light' },
+  { c: 0, r: 6, kind: 'dense' },
+  { c: 2, r: 6, kind: 'sprig', arms: ['ne', 'nw', 'se'] },
+
+  // Open mid-upper linen pause with drifting solitary florets
+  { c: 1, r: 7, kind: 'medium' },
+  { c: 0, r: 8, kind: 'medium' },
+  { c: 5, r: 8, kind: 'light' }, // poetic floating quatrefoil
+  { c: 1, r: 9, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 3, r: 9, kind: 'light' },
+  { c: 0, r: 10, kind: 'dense' },
+  { c: 2, r: 10, kind: 'medium' },
+
+  // Sweeping lower-right Elizabethan flourish (rich shaded mass tapering diagonally)
+  { c: 1, r: 11, kind: 'dense' },
+  { c: 3, r: 11, kind: 'medium' },
+  { c: 0, r: 12, kind: 'dense' },
+  { c: 2, r: 12, kind: 'dense' },
+  { c: 4, r: 12, kind: 'light' },
+  { c: 1, r: 13, kind: 'dense' },
+  { c: 3, r: 13, kind: 'medium' },
+  { c: 0, r: 14, kind: 'dense' },
+  { c: 2, r: 14, kind: 'dense' },
+  { c: 4, r: 14, kind: 'medium' },
+  { c: 1, r: 15, kind: 'dense' },
+  { c: 3, r: 15, kind: 'dense' },
+  { c: 0, r: 16, kind: 'dense' },
+  { c: 2, r: 16, kind: 'dense' },
+  { c: 4, r: 16, kind: 'light' },
+  { c: 1, r: 17, kind: 'dense' },
+  { c: 3, r: 17, kind: 'medium' },
+
+  // Lower airy X-trellis taper back into row 0
+  { c: 0, r: 18, kind: 'dense' },
+  { c: 2, r: 18, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 4, r: 18, kind: 'sprig', arms: ['ne', 'se', 'nw'] },
+  { c: 1, r: 19, kind: 'medium' },
+  { c: 3, r: 19, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 0, r: 20, kind: 'dense' },
+  { c: 2, r: 20, kind: 'medium' },
+  { c: 1, r: 21, kind: 'dense' },
+  { c: 3, r: 21, kind: 'light' },
+  { c: 0, r: 22, kind: 'dense' },
+  { c: 2, r: 22, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
+  { c: 1, r: 23, kind: 'dense' },
+];
+
+// Reusable counted-thread Holbein almond quatrefoil path (radius 41px around origin)
+const QUATREFOIL_PETALS = [
+  // Center tiny diamond
+  'M 0 -7 L 7 0 L 0 7 L -7 0 Z',
+  // North almond petal (counted-thread octagonal profile)
+  'M 0 -7 L -13.5 -17.5 L -13.5 -28.5 L 0 -40.5 L 13.5 -28.5 L 13.5 -17.5 Z',
+  // South almond petal
+  'M 0 7 L 13.5 17.5 L 13.5 28.5 L 0 40.5 L -13.5 28.5 L -13.5 17.5 Z',
+  // West almond petal
+  'M -7 0 L -17.5 -13.5 L -28.5 -13.5 L -40.5 0 L -28.5 13.5 L -17.5 13.5 Z',
+  // East almond petal
+  'M 7 0 L 17.5 -13.5 L 28.5 -13.5 L 40.5 0 L 28.5 13.5 L 17.5 13.5 Z',
+].join(' ');
+
+// Inner nested diamond + diagonal cross-lattice accents for dense Elizabethan shading
+const DENSE_SHADING_PATH = [
+  'M 0 -12.5 L 12.5 0 L 0 12.5 L -12.5 0 Z',
+  'M 0 -4.5 L 4.5 0 L 0 4.5 L -4.5 0 Z',
+  'M -19 -19 L 19 19',
+  'M 19 -19 L -19 19',
+].join(' ');
+
+const ARM_VECTORS: Record<ArmDir, { dx: number; dy: number }> = {
+  nw: { dx: -1, dy: -1 },
+  ne: { dx: 1, dy: -1 },
+  sw: { dx: -1, dy: 1 },
+  se: { dx: 1, dy: 1 },
+};
+
+function renderMotifNode(node: MotifNode, side: 'left' | 'right', rowOffset = 0) {
+  const row = node.r + rowOffset;
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = row * PITCH;
+  const key = `${side}-${node.c}-${node.r}-${rowOffset}`;
+
+  const renderArm = (dir: ArmDir, startDist: number, strokeW: number) => {
+    const { dx, dy } = ARM_VECTORS[dir];
+    const ex = dx * (PITCH / 2); // ±21
+    const ey = dy * (PITCH / 2);
+    const sx = dx * startDist;
+    const sy = dy * startDist;
+    const lineEndX = dx * (PITCH / 2 - 3.2);
+    const lineEndY = dy * (PITCH / 2 - 3.2);
+    return (
+      <g key={dir}>
+        <line x1={sx} y1={sy} x2={lineEndX} y2={lineEndY} strokeWidth={strokeW} />
+        <rect x={ex - 3.2} y={ey - 3.2} width={6.4} height={6.4} strokeWidth={strokeW} />
+      </g>
+    );
+  };
+
+  if (node.kind === 'light') {
+    return (
+      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.68}>
+        <path d={QUATREFOIL_PETALS} strokeWidth={1.55} />
+      </g>
+    );
+  }
+
+  if (node.kind === 'sprig') {
+    const dirs = node.arms ?? (['nw', 'ne', 'sw', 'se'] as ArmDir[]);
+    return (
+      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.76}>
+        {dirs.map((d) => renderArm(d, 0, 1.55))}
+      </g>
+    );
+  }
+
+  if (node.kind === 'medium') {
+    const dirs: ArmDir[] = ['nw', 'ne', 'sw', 'se'];
+    return (
+      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.84}>
+        <path d={QUATREFOIL_PETALS} strokeWidth={1.7} />
+        {dirs.map((d) => renderArm(d, 5, 1.5))}
+      </g>
+    );
+  }
+
+  // 'dense' — double-threaded Elizabethan shaded core
+  const dirs: ArmDir[] = ['nw', 'ne', 'sw', 'se'];
+  return (
+    <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.94}>
+      {/* Soft raised thread shadow halo mimicking twisted silk on linen */}
+      <path d={QUATREFOIL_PETALS} strokeWidth={3.6} opacity={0.14} />
+      <path d={QUATREFOIL_PETALS} strokeWidth={1.95} />
+      <path d={DENSE_SHADING_PATH} strokeWidth={1.65} stroke="var(--motif-ink-deep)" />
+      <path d="M -9 -9 L 9 9 M 9 -9 L -9 9" strokeWidth={2.7} stroke="var(--motif-ink-deep)" />
+      {dirs.map((d) => renderArm(d, 5, 1.65))}
+    </g>
+  );
+}
+
+function renderWrappedNodes(nodes: MotifNode[], side: 'left' | 'right') {
+  const rendered: ReactNode[] = [];
+  for (const node of nodes) {
+    rendered.push(renderMotifNode(node, side, 0));
+    // Wrap boundary rows so the 1008px pattern repeats seamlessly without clipped petals
+    if (node.r <= 1) {
+      rendered.push(renderMotifNode(node, side, TILE_ROWS));
+    }
+    if (node.r >= TILE_ROWS - 2) {
+      rendered.push(renderMotifNode(node, side, -TILE_ROWS));
+    }
+  }
+  return rendered;
+}
+
+export function BlackworkSideMotifs() {
+  return (
+    <div className="bw-side-motifs" aria-hidden="true">
+      <div className="bw-side-motif bw-side-left">
+        <svg className="bw-side-svg" width="100%" height="100%" preserveAspectRatio="none">
+          <defs>
+            <pattern
+              id="bw-left-embroidery"
+              patternUnits="userSpaceOnUse"
+              width={TILE_W}
+              height={TILE_H}
+            >
+              <g
+                fill="none"
+                stroke="var(--motif-ink)"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {renderWrappedNodes(LEFT_MOTIF_NODES, 'left')}
+              </g>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="100%" height="100%" fill="url(#bw-left-embroidery)" />
+        </svg>
+      </div>
+
+      <div className="bw-side-motif bw-side-right">
+        <svg className="bw-side-svg" width="100%" height="100%" preserveAspectRatio="none">
+          <defs>
+            <pattern
+              id="bw-right-embroidery"
+              patternUnits="userSpaceOnUse"
+              width={TILE_W}
+              height={TILE_H}
+            >
+              <g
+                fill="none"
+                stroke="var(--motif-ink)"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {renderWrappedNodes(RIGHT_MOTIF_NODES, 'right')}
+              </g>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="100%" height="100%" fill="url(#bw-right-embroidery)" />
+        </svg>
+      </div>
+    </div>
   );
 }

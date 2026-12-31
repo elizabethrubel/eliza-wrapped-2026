@@ -1,4 +1,9 @@
 import { useMemo, useState } from 'react';
+import {
+  BlackworkDiamond,
+  EmbroideredBaseline,
+  FlorilegiumFloret,
+} from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { BookItem, Wrapped2026Data } from '../types';
 
@@ -253,9 +258,12 @@ export function BooksView({ data }: Props) {
                     onClick={() => setSelectedTitle(book.title)}
                   >
                     {book.myRating === 5 && inFilter && (
-                      <path
-                        d={`M ${x + w / 2 - 4} ${y - 11} L ${x + w / 2 + 4} ${y - 11} L ${x + w / 2 + 4} ${y + 2} L ${x + w / 2} ${y - 3} L ${x + w / 2 - 4} ${y + 2} Z`}
-                        fill="var(--chart-amber)"
+                      <BlackworkDiamond
+                        cx={x + w / 2}
+                        cy={y - 7}
+                        color="var(--chart-gold)"
+                        size={3.8}
+                        filled
                       />
                     )}
                     <rect
@@ -263,15 +271,21 @@ export function BooksView({ data }: Props) {
                       y={y}
                       width={w}
                       height={h}
-                      rx={1.5}
+                      rx={1}
                       fill={fill}
                       stroke={isSel ? 'var(--ink-primary)' : 'var(--chart-halo)'}
-                      strokeWidth={isSel ? 2.2 : 0.8}
+                      strokeWidth={isSel ? 2 : 0.8}
                     />
+                    {book.myRating === 5 && (
+                      <>
+                        <line x1={x + 1} y1={y + 10} x2={x + w - 1} y2={y + 10} stroke="var(--chart-gold)" strokeWidth={1.1} opacity={0.85} />
+                        <line x1={x + 1} y1={y + h - 10} x2={x + w - 1} y2={y + h - 10} stroke="var(--chart-gold)" strokeWidth={1.1} opacity={0.85} />
+                      </>
+                    )}
                   </g>
                 );
               })}
-              <line x1={shelf.BSPL - 4} y1={shelf.SHELF_Y} x2={shelf.BSPL + shelf.usableW + 4} y2={shelf.SHELF_Y} stroke="var(--axis-line)" strokeWidth={1.3} />
+              <EmbroideredBaseline x1={shelf.BSPL - 4} x2={shelf.BSPL + shelf.usableW + 4} y={shelf.SHELF_Y} />
               {Object.entries(shelf.monthRanges).map(([mi, rng]) => (
                 <g key={mi}>
                   <line x1={rng.start} y1={shelf.SHELF_Y} x2={rng.start} y2={shelf.SHELF_Y + 8} stroke="var(--embroidery-muted)" />
@@ -328,35 +342,43 @@ export function BooksView({ data }: Props) {
                   <svg viewBox={`0 0 ${mountain.MW} ${mountain.MH}`} style={{ width: '100%', minWidth: 380, height: 'auto', display: 'block' }}>
                     <defs>
                       <linearGradient id="reactPageGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--chart-orange)" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="var(--chart-orange)" stopOpacity="0.01" />
+                        <stop offset="0%" stopColor="var(--chart-gold)" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="var(--chart-gold)" stopOpacity="0.01" />
                       </linearGradient>
                     </defs>
-                    {[0, 5000, 10000, 15000, 20000].map((p) => {
+                    {[5000, 10000, 15000, 20000].map((p) => {
                       const y = mountain.my(p);
                       return (
                         <g key={p}>
-                          <line x1={mountain.MPL} y1={y} x2={mountain.MW - mountain.MPR} y2={y} stroke={p === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={p === 0 ? undefined : '2 4'} />
+                          <line x1={mountain.MPL} y1={y} x2={mountain.MW - mountain.MPR} y2={y} stroke="var(--grid-line)" strokeDasharray="2 4" />
                           <text x={mountain.MPL - 8} y={y + 4} textAnchor="end" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>
-                            {p === 0 ? '0' : `${p / 1000}k`}
+                            {`${p / 1000}k`}
                           </text>
                         </g>
                       );
                     })}
+                    <text x={mountain.MPL - 8} y={mountain.my(0) + 4} textAnchor="end" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>0</text>
+                    <EmbroideredBaseline x1={mountain.MPL} x2={mountain.MW - mountain.MPR} y={mountain.my(0)} />
+
                     {MONTHS.map((m, i) => (
                       <text key={m} x={mountain.mx(i)} y={mountain.MH - 10} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>
                         {m.slice(0, 1)}
                       </text>
                     ))}
-                    <line x1={mountain.MPL} y1={mountain.my(19406)} x2={mountain.MW - mountain.MPR} y2={mountain.my(19406)} stroke="var(--ink-muted)" strokeDasharray="4 4" />
-                    <text x={mountain.MPL + 6} y={mountain.my(19406) + 14} fill="var(--ink-muted)" fontSize={11.5} fontWeight={600}>2024: 19,406p</text>
-                    <line x1={mountain.MPL} y1={mountain.my(21227)} x2={mountain.MW - mountain.MPR} y2={mountain.my(21227)} stroke="var(--chart-green)" strokeWidth={1.4} strokeDasharray="4 4" />
-                    <text x={mountain.MPL + 6} y={mountain.my(21227) - 5} fill="var(--ink-primary)" fontSize={11.5} fontWeight={700}>2025: 21,227p</text>
+                    <line x1={mountain.MPL} y1={mountain.my(19406)} x2={mountain.MW - mountain.MPR} y2={mountain.my(19406)} stroke="var(--ink-muted)" strokeDasharray="3 4" />
+                    <text x={mountain.MPL + 6} y={mountain.my(19406) + 14} fill="var(--ink-muted)" fontSize={11.5} fontStyle="italic" fontWeight={600}>2024: 19,406p</text>
+                    <line x1={mountain.MPL} y1={mountain.my(21227)} x2={mountain.MW - mountain.MPR} y2={mountain.my(21227)} stroke="var(--chart-green)" strokeWidth={1.3} strokeDasharray="4 3" />
+                    <text x={mountain.MPL + 6} y={mountain.my(21227) - 5} fill="var(--ink-primary)" fontSize={11.5} fontStyle="italic" fontWeight={700}>2025: 21,227p</text>
                     <path d={mountain.area} fill="url(#reactPageGrad)" />
-                    <path d={mountain.line} fill="none" stroke="var(--chart-orange)" strokeWidth={2.5} strokeLinecap="round" />
-                    {mountain.pts.map(([x, y], i) => (
-                      <circle key={i} cx={x} cy={y} r={i === 10 ? 5 : 3.6} fill={i === 10 ? 'var(--chart-green)' : 'var(--chart-orange)'} stroke="var(--chart-halo)" strokeWidth={1.8} />
-                    ))}
+                    <path d={mountain.line} fill="none" stroke="var(--chart-gold)" strokeWidth={4.8} strokeOpacity={0.16} strokeLinecap="round" />
+                    <path d={mountain.line} fill="none" stroke="var(--chart-gold)" strokeWidth={2.1} strokeLinecap="round" />
+                    {mountain.pts.map(([x, y], i) =>
+                      i === mountain.pts.length - 1 ? (
+                        <FlorilegiumFloret key={i} cx={x} cy={y} color="var(--chart-gold)" size={6.2} gilded />
+                      ) : (
+                        <BlackworkDiamond key={i} cx={x} cy={y} color="var(--chart-gold)" size={3.6} />
+                      ),
+                    )}
                   </svg>
                 </div>
               </div>
@@ -380,7 +402,7 @@ export function BooksView({ data }: Props) {
                           key={arc.type}
                           d={arc.d}
                           fill={arc.color}
-                          opacity={active ? 0.92 : 0.18}
+                          opacity={active ? 0.9 : 0.18}
                           style={{ cursor: 'pointer' }}
                           onClick={() => setSbFilter(sbFilter?.kind === 'type' && sbFilter.value === arc.type ? null : { kind: 'type', value: arc.type })}
                         />
@@ -396,7 +418,7 @@ export function BooksView({ data }: Props) {
                           key={`${arc.type}-${arc.genre}`}
                           d={arc.d}
                           fill={arc.color}
-                          opacity={active ? 0.9 : 0.15}
+                          opacity={active ? 0.88 : 0.15}
                           style={{ cursor: 'pointer' }}
                           onClick={() => setSbFilter(sbFilter?.kind === 'genre' && sbFilter.value === arc.genre ? null : { kind: 'genre', value: arc.genre })}
                         />
@@ -405,7 +427,7 @@ export function BooksView({ data }: Props) {
                     <text x={sunburst.CX} y={sunburst.CY - 2} textAnchor="middle" fill="var(--ink-primary)" fontSize={24} fontWeight={700}>
                       {books.items.filter(matchesFilter).length}
                     </text>
-                    <text x={sunburst.CX} y={sunburst.CY + 16} textAnchor="middle" fill="var(--ink-muted)" fontSize={12.5} fontWeight={500}>
+                    <text x={sunburst.CX} y={sunburst.CY + 16} textAnchor="middle" fill="var(--ink-muted)" fontSize={12.5} fontStyle="italic" fontWeight={500}>
                       {sbFilter ? sbFilter.value : 'All Books'}
                     </text>
                   </svg>
@@ -425,8 +447,8 @@ export function BooksView({ data }: Props) {
                           fontWeight: sbFilter?.value === o.genre ? 700 : 500,
                         }}
                       >
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                          <span style={{ width: 8, height: 8, borderRadius: '50%', background: o.color, display: 'inline-block' }} />
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ width: 6.5, height: 6.5, transform: 'rotate(45deg)', background: o.color, display: 'inline-block' }} />
                           {o.genre}
                         </span>
                         <span style={{ color: 'var(--ink-muted)' }}>{o.count}</span>
@@ -470,9 +492,9 @@ export function BooksView({ data }: Props) {
                   return (
                     <>
                       <line x1={zeroX} y1={20} x2={zeroX} y2={26 + divBooks.length * 26} stroke="var(--axis-line)" strokeWidth={1.1} />
-                      <text x={dx(-1.3)} y={14} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>← Lower than GR</text>
+                      <text x={dx(-1.3)} y={14} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontStyle="italic" fontWeight={600}>← Lower than GR</text>
                       <text x={zeroX} y={14} textAnchor="middle" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>0</text>
-                      <text x={dx(0.85)} y={14} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>Higher than GR →</text>
+                      <text x={dx(0.85)} y={14} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontStyle="italic" fontWeight={600}>Higher than GR →</text>
                       {divBooks.map((b, idx) => {
                         const y = 26 + idx * 26 + 13;
                         const xEnd = dx(b.delta);
@@ -485,9 +507,9 @@ export function BooksView({ data }: Props) {
                             <text x={DPL - 12} y={y + 4} textAnchor="end" fill={isSel ? 'var(--ink-primary)' : 'var(--ink-secondary)'} fontSize={12.5} fontWeight={isSel ? 700 : 500}>
                               {label}
                             </text>
-                            <line x1={zeroX} y1={y} x2={xEnd} y2={y} stroke={col} strokeWidth={isSel ? 3 : 2.1} strokeLinecap="round" />
-                            <circle cx={xEnd} cy={y} r={isSel ? 5.5 : 4.4} fill={col} stroke="var(--chart-halo)" strokeWidth={1.4} />
-                            <text x={b.delta >= 0 ? xEnd + 9 : xEnd - 9} y={y + 4} textAnchor={b.delta >= 0 ? 'start' : 'end'} fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
+                            <line x1={zeroX} y1={y} x2={xEnd} y2={y} stroke={col} strokeWidth={isSel ? 2.4 : 1.7} strokeLinecap="round" />
+                            <BlackworkDiamond cx={xEnd} cy={y} color={col} size={isSel ? 5.6 : 4.4} filled={isSel || b.delta >= 0} />
+                            <text x={b.delta >= 0 ? xEnd + 10 : xEnd - 10} y={y + 4} textAnchor={b.delta >= 0 ? 'start' : 'end'} fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
                               {b.delta >= 0 ? '+' : ''}{b.delta.toFixed(2)}
                             </text>
                           </g>

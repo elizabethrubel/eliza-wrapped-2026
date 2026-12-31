@@ -1,5 +1,10 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  BlackworkDiamond,
+  BlackworkStitchPatternDefs,
+  EmbroideredBaseline,
+} from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
@@ -23,10 +28,10 @@ function rosettePath(cx: number, cy: number, rOuter: number, rInner: number, lob
 
 const AWARDS = [
   { x: 90, val: '50', title: 'Top 50', date: 'Mar 2026', fill: 'var(--chart-blue)', halo: false, outline: true },
-  { x: 225, val: '1%', title: 'Top 1%', date: 'Apr 2026', fill: 'var(--chart-orange)', halo: true, outline: false },
-  { x: 365, val: '1%', title: 'Top 1%', date: 'May 2026', fill: 'var(--chart-orange)', halo: true, outline: false },
-  { x: 500, val: '10', title: 'Top 10', date: 'Jun 2026', fill: 'var(--chart-amber)', halo: false, outline: false },
-  { x: 775, val: '1%', title: 'Top 1%', date: 'Oct 2026', fill: 'var(--chart-orange)', halo: true, outline: false },
+  { x: 225, val: '1%', title: 'Top 1%', date: 'Apr 2026', fill: 'var(--chart-gold)', halo: true, outline: false },
+  { x: 365, val: '1%', title: 'Top 1%', date: 'May 2026', fill: 'var(--chart-gold)', halo: true, outline: false },
+  { x: 500, val: '10', title: 'Top 10', date: 'Jun 2026', fill: 'var(--chart-orange)', halo: false, outline: false },
+  { x: 775, val: '1%', title: 'Top 1%', date: 'Oct 2026', fill: 'var(--chart-gold)', halo: true, outline: false },
 ];
 
 const CADENCE = [
@@ -129,39 +134,52 @@ export function MentorshipView({ data }: Props) {
 
         <div style={{ overflowX: 'auto' }}>
           <svg viewBox={`0 0 ${CW} ${CH}`} style={{ width: '100%', minWidth: 620, height: 'auto', display: 'block' }}>
-            {[0, 5, 10, 15].map((tick) => {
+            {[5, 10, 15].map((tick) => {
               const y = cyAt(tick);
               return (
                 <g key={tick}>
-                  <line x1={CPL} y1={y} x2={CW - CPR} y2={y} stroke={tick === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={tick === 0 ? undefined : '2 4'} />
+                  <line x1={CPL} y1={y} x2={CW - CPR} y2={y} stroke="var(--grid-line)" strokeDasharray="2 4" />
                   <text x={CPL - 10} y={y + 4} textAnchor="end" fill="var(--ink-muted)" fontSize={12.5} fontWeight={600}>{tick}</text>
                 </g>
               );
             })}
-            <rect x={spLeft} y={CPT - 8} width={spRight - spLeft} height={cch + 8} fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-            <text x={(spLeft + spRight) / 2} y={CPT + 78} textAnchor="middle" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>SUMMER PAUSE</text>
-            <text x={(spLeft + spRight) / 2} y={CPT + 96} textAnchor="middle" fill="var(--ink-muted)" fontSize={12}>Jul – Sep</text>
+            <text x={CPL - 10} y={cyAt(0) + 4} textAnchor="end" fill="var(--ink-muted)" fontSize={12.5} fontWeight={600}>0</text>
+            <EmbroideredBaseline x1={CPL} x2={CW - CPR} y={cyAt(0)} />
 
-            <path d={h1Path} fill="none" stroke="var(--chart-amber)" strokeWidth={2.4} strokeLinecap="round" />
-            <path d={h2Path} fill="none" stroke="var(--chart-amber)" strokeWidth={2.4} strokeLinecap="round" />
+            <rect x={spLeft} y={CPT - 8} width={spRight - spLeft} height={cch + 8} fill="var(--bg-subtle)" />
+            <line x1={spLeft} y1={CPT - 8} x2={spLeft} y2={CPT + cch} stroke="var(--border-subtle)" strokeDasharray="3 4" />
+            <line x1={spRight} y1={CPT - 8} x2={spRight} y2={CPT + cch} stroke="var(--border-subtle)" strokeDasharray="3 4" />
+            <text x={(spLeft + spRight) / 2} y={CPT + 78} textAnchor="middle" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>SUMMER PAUSE</text>
+            <text x={(spLeft + spRight) / 2} y={CPT + 96} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontStyle="italic">Jul – Sep</text>
+
+            {/* Double-threaded Goldwork glow + crisp thread */}
+            <path d={h1Path} fill="none" stroke="var(--chart-gold)" strokeWidth={5.5} strokeOpacity={0.16} strokeLinecap="round" />
+            <path d={h2Path} fill="none" stroke="var(--chart-gold)" strokeWidth={5.5} strokeOpacity={0.16} strokeLinecap="round" />
+            <path d={h1Path} fill="none" stroke="var(--chart-gold)" strokeWidth={2.1} strokeLinecap="round" />
+            <path d={h2Path} fill="none" stroke="var(--chart-gold)" strokeWidth={2.1} strokeLinecap="round" />
 
             {CADENCE.map((c, i) => {
               const x = cxAt(i);
               const y = cyAt(c.v);
-              const r = 13 + c.v * 0.9;
-              const fill = c.peak ? 'var(--chart-orange)' : 'var(--chart-amber)';
+              const r = 13 + c.v * 0.85;
+              const fill = c.peak ? 'var(--chart-gold)' : 'var(--chart-ink)';
               return (
                 <g key={c.m}>
-                  <text x={x} y={CH - 12} textAnchor="middle" fill={c.pause ? 'var(--ink-muted)' : 'var(--ink-primary)'} fontSize={12.5} fontWeight={c.pause ? 500 : 700}>
+                  <text x={x} y={CH - 10} textAnchor="middle" fill={c.pause ? 'var(--ink-muted)' : 'var(--ink-primary)'} fontSize={12.5} fontWeight={c.pause ? 500 : 700}>
                     {c.m}
                   </text>
                   {c.pause ? (
-                    <circle cx={x} cy={cyAt(0)} r={4} fill="var(--bg-paper)" stroke="var(--ink-muted)" strokeWidth={1.5} />
+                    <BlackworkDiamond cx={x} cy={cyAt(0)} color="var(--ink-muted)" size={4} />
                   ) : (
                     <>
-                      {c.peak && <circle cx={x} cy={y} r={r + 6} fill="none" stroke={fill} strokeDasharray="3 3" strokeWidth={1.4} />}
+                      {c.peak && (
+                        <>
+                          <line x1={x} y1={y + r} x2={x} y2={cyAt(0)} stroke="var(--chart-gold)" strokeWidth={1} strokeDasharray="1.5 3.5" opacity={0.55} />
+                          <circle cx={x} cy={y} r={r + 6} fill="none" stroke={fill} strokeDasharray="2.5 3" strokeWidth={1.3} />
+                        </>
+                      )}
                       <circle cx={x} cy={y} r={r} fill={fill} stroke="var(--chart-halo)" strokeWidth={2} />
-                      <text x={x} y={y + 4.5} textAnchor="middle" fill="#ffffff" fontSize={13} fontWeight={700}>{c.v}</text>
+                      <text x={x} y={y + 4.5} textAnchor="middle" fill="var(--bg-paper)" fontSize={13} fontWeight={700}>{c.v}</text>
                     </>
                   )}
                 </g>
@@ -191,6 +209,7 @@ export function MentorshipView({ data }: Props) {
 
         <div style={{ overflowX: 'auto' }}>
           <svg viewBox="0 0 840 284" style={{ width: '100%', minWidth: 620, height: 'auto', display: 'block' }}>
+            <BlackworkStitchPatternDefs prefix="mentor-reach" />
             <text x={300} y={18} textAnchor="end" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>MENTEES (n = 34)</text>
             <text x={420} y={18} textAnchor="middle" fill="var(--ink-muted)" fontSize={11.5} fontWeight={600}>REGION</text>
             <text x={540} y={18} textAnchor="start" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>SESSIONS (n = 82)</text>
@@ -200,8 +219,8 @@ export function MentorshipView({ data }: Props) {
             {REGIONS.map((reg, i) => {
               const y = 38 + i * 38;
               const cy = y + 19;
-              const lw = Math.max(8, (reg.menteePct / 58) * 215);
-              const rw = Math.max(8, (reg.sessPct / 58) * 215);
+              const lw = Math.max(10, (reg.menteePct / 58) * 215);
+              const rw = Math.max(10, (reg.sessPct / 58) * 215);
               const isHot = regionHighlight === reg.id;
               const dim = regionHighlight !== null && !isHot;
               return (
@@ -212,16 +231,20 @@ export function MentorshipView({ data }: Props) {
                   onClick={() => setRegionHighlight(isHot ? null : reg.id)}
                 >
                   {isHot && <rect x={16} y={y + 2} width={808} height={34} fill="var(--bg-subtle)" />}
-                  <rect x={300 - lw} y={cy - 8} width={lw} height={16} fill="var(--chart-green)" />
-                  <text x={300 - lw - 8} y={cy + 4} textAnchor="end" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
+                  <rect x={300 - lw} y={cy - 6.5} width={lw} height={13} fill="var(--chart-green)" fillOpacity={0.85} />
+                  <rect x={300 - lw} y={cy - 6.5} width={lw} height={13} fill="url(#mentor-reach-lattice)" />
+                  <BlackworkDiamond cx={300 - lw} cy={cy} color="var(--chart-green)" size={4.2} filled />
+                  <text x={300 - lw - 10} y={cy + 4} textAnchor="end" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
                     {reg.menteePct}% <tspan fill="var(--ink-muted)" fontWeight={500}>({reg.mentees})</tspan>
                   </text>
 
                   <text x={420} y={cy - 1} textAnchor="middle" fill="var(--ink-primary)" fontSize={13.5} fontWeight={700}>{reg.name}</text>
-                  <text x={420} y={cy + 13} textAnchor="middle" fill="var(--ink-muted)" fontSize={11.5}>{reg.sub}</text>
+                  <text x={420} y={cy + 13} textAnchor="middle" fill="var(--ink-muted)" fontSize={11.5} fontStyle="italic">{reg.sub}</text>
 
-                  <rect x={540} y={cy - 8} width={rw} height={16} fill="var(--chart-orange)" />
-                  <text x={540 + rw + 8} y={cy + 4} textAnchor="start" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
+                  <rect x={540} y={cy - 6.5} width={rw} height={13} fill="var(--chart-gold)" fillOpacity={0.88} />
+                  <rect x={540} y={cy - 6.5} width={rw} height={13} fill="url(#mentor-reach-lattice)" />
+                  <BlackworkDiamond cx={540 + rw} cy={cy} color="var(--chart-gold)" size={4.2} filled />
+                  <text x={540 + rw + 10} y={cy + 4} textAnchor="start" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
                     {reg.sessPct}% <tspan fill="var(--ink-muted)" fontWeight={500}>({reg.sessions})</tspan>
                   </text>
                 </g>
@@ -244,7 +267,9 @@ export function MentorshipView({ data }: Props) {
         <div style={{ overflowX: 'auto' }}>
           <svg viewBox="0 0 860 185" style={{ width: '100%', minWidth: 620, height: 'auto', display: 'block' }}>
             <line x1={48} y1={84} x2={812} y2={84} stroke="var(--border-subtle)" strokeWidth={1.5} />
-            <rect x={572} y={24} width={124} height={120} fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+            <rect x={572} y={24} width={124} height={120} fill="var(--bg-subtle)" />
+            <line x1={572} y1={24} x2={572} y2={144} stroke="var(--border-subtle)" strokeDasharray="3 4" />
+            <line x1={696} y1={24} x2={696} y2={144} stroke="var(--border-subtle)" strokeDasharray="3 4" />
             <text x={634} y={80} textAnchor="middle" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>Summer pause</text>
             <text x={634} y={98} textAnchor="middle" fill="var(--ink-muted)" fontSize={12}>Jul – Sep</text>
             {AWARDS.map((a) => {
