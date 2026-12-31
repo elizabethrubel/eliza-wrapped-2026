@@ -611,21 +611,11 @@ export function BooksView({ data }: Props) {
                   role="img"
                   aria-label={row.label}
                 >
-                  <defs>
-                    <linearGradient id={`spine-sheen-${row.id}`} x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#000000" stopOpacity="0.24" />
-                      <stop offset="22%" stopColor="#ffffff" stopOpacity="0.16" />
-                      <stop offset="55%" stopColor="#ffffff" stopOpacity="0.02" />
-                      <stop offset="86%" stopColor="#000000" stopOpacity="0.12" />
-                      <stop offset="100%" stopColor="#000000" stopOpacity="0.3" />
-                    </linearGradient>
-                  </defs>
-
                   {row.spines.map(({ book, x, w, h }) => {
                     const isSel = book.title === selectedBook.title;
                     const isHov = hoveredBookTitle === book.title;
                     const inFilter = matchesFilter(book);
-                    const lift = isSel ? 13 : isHov ? 8 : 0;
+                    const lift = isSel ? 12 : isHov ? 7 : 0;
                     const y = shelves.SHELF_Y - h - lift;
                     const fill = getSpineColor(book);
                     const delta = Number(((book.myRating ?? 0) - book.avgRating).toFixed(2));
@@ -667,7 +657,7 @@ export function BooksView({ data }: Props) {
                       <g
                         key={`${book.title}-${book.dateRead}`}
                         style={{ cursor: 'pointer', transition: 'opacity 0.16s ease' }}
-                        opacity={!inFilter ? 0.14 : isSel || isHov ? 1 : 0.94}
+                        opacity={!inFilter ? 0.14 : isSel || isHov ? 1 : 0.92}
                         onClick={() => setSelectedTitle(book.title)}
                         onMouseEnter={(e) => {
                           setHoveredBookTitle(book.title);
@@ -679,63 +669,56 @@ export function BooksView({ data }: Props) {
                           hideTip();
                         }}
                       >
-                        {(isSel || isHov) && (
-                          <path
-                            d={`M ${x + 1} ${y} L ${x + 4} ${y - 4} L ${x + w - 1} ${y - 4} L ${x + w - 1} ${y} Z`}
-                            fill="var(--bg-paper)"
-                            stroke="var(--border-subtle)"
-                            strokeWidth={0.7}
-                          />
-                        )}
-
                         {book.myRating === 5 && inFilter && (
                           <BlackworkDiamond
                             cx={x + w / 2}
-                            cy={y - (isSel || isHov ? 11 : 7)}
+                            cy={y - 7}
                             color="var(--chart-gold)"
-                            size={3.5}
+                            size={3.4}
                             filled
                           />
                         )}
 
-                        <rect x={x} y={y} width={w} height={h} rx={1.5} fill={fill} />
+                        {/* Pure flat 2D editorial spine */}
                         <rect
                           x={x}
                           y={y}
                           width={w}
                           height={h}
-                          rx={1.5}
-                          fill={`url(#spine-sheen-${row.id})`}
-                          stroke={isSel ? 'var(--ink-primary)' : 'rgba(20, 17, 13, 0.25)'}
-                          strokeWidth={isSel ? 1.7 : 0.65}
+                          fill={fill}
+                          stroke={isSel ? 'var(--ink-primary)' : 'none'}
+                          strokeWidth={isSel ? 1.5 : 0}
                         />
 
+                        {/* Flat 2D head & tail editorial rules */}
                         <line
-                          x1={x + 1.5}
-                          y1={y + 10}
-                          x2={x + w - 1.5}
-                          y2={y + 10}
-                          stroke={book.myRating === 5 ? 'var(--chart-gold)' : 'rgba(250, 245, 235, 0.36)'}
-                          strokeWidth={book.myRating === 5 ? 1.35 : 0.8}
+                          x1={x + 2}
+                          y1={y + 9}
+                          x2={x + w - 2}
+                          y2={y + 9}
+                          stroke="var(--spine-ink)"
+                          strokeOpacity={book.myRating === 5 ? 0.65 : 0.34}
+                          strokeWidth={book.myRating === 5 ? 1.2 : 0.8}
                         />
                         {book.myRating === 5 && (
                           <line
-                            x1={x + 1.5}
-                            y1={y + 13.5}
-                            x2={x + w - 1.5}
-                            y2={y + 13.5}
-                            stroke="var(--chart-gold)"
-                            strokeWidth={0.85}
-                            opacity={0.85}
+                            x1={x + 2}
+                            y1={y + 12.5}
+                            x2={x + w - 2}
+                            y2={y + 12.5}
+                            stroke="var(--spine-ink)"
+                            strokeOpacity={0.5}
+                            strokeWidth={0.8}
                           />
                         )}
                         <line
-                          x1={x + 1.5}
-                          y1={y + h - 11}
-                          x2={x + w - 1.5}
-                          y2={y + h - 11}
-                          stroke={book.myRating === 5 ? 'var(--chart-gold)' : 'rgba(250, 245, 235, 0.36)'}
-                          strokeWidth={book.myRating === 5 ? 1.35 : 0.8}
+                          x1={x + 2}
+                          y1={y + h - 10}
+                          x2={x + w - 2}
+                          y2={y + h - 10}
+                          stroke="var(--spine-ink)"
+                          strokeOpacity={book.myRating === 5 ? 0.65 : 0.34}
+                          strokeWidth={book.myRating === 5 ? 1.2 : 0.8}
                         />
 
                         {showTitle && (
@@ -745,16 +728,12 @@ export function BooksView({ data }: Props) {
                             textAnchor="middle"
                             dominantBaseline="central"
                             transform={`rotate(-90 ${x + w / 2} ${y + h / 2 + 1})`}
-                            fill="#faf5eb"
-                            fillOpacity={0.96}
+                            fill="var(--spine-ink)"
+                            fillOpacity={0.94}
                             fontSize={fontSize}
                             fontWeight={600}
                             letterSpacing="0.02em"
-                            style={{
-                              pointerEvents: 'none',
-                              userSelect: 'none',
-                              textShadow: '0 1px 2px rgba(18, 14, 10, 0.45)',
-                            }}
+                            style={{ pointerEvents: 'none', userSelect: 'none' }}
                           >
                             {spineText}
                           </text>
@@ -966,7 +945,7 @@ export function BooksView({ data }: Props) {
                           strokeDasharray={info.isApproxStart ? '3 2' : undefined}
                         />
                         {info.clippedStart && (
-                          <text x={x1 + 3} y={y + 10.5} fill="#faf5eb" fontSize={9.5} fontWeight={700}>
+                          <text x={x1 + 3} y={y + 10.5} fill="var(--spine-ink)" fontSize={9.5} fontWeight={700}>
                             ← Dec 14
                           </text>
                         )}
@@ -974,10 +953,10 @@ export function BooksView({ data }: Props) {
                           <text
                             x={x1 + 6}
                             y={y + 10.5}
-                            fill="#faf5eb"
+                            fill="var(--spine-ink)"
                             fontSize={9.6}
                             fontWeight={600}
-                            style={{ pointerEvents: 'none', textShadow: '0 1px 1.5px rgba(18,14,10,0.4)' }}
+                            style={{ pointerEvents: 'none' }}
                           >
                             {shortSpineTitle(b.title, Math.max(6, maxCh))}
                           </text>
@@ -986,10 +965,10 @@ export function BooksView({ data }: Props) {
                           <text
                             x={x1 + 48}
                             y={y + 10.5}
-                            fill="#faf5eb"
+                            fill="var(--spine-ink)"
                             fontSize={9.6}
                             fontWeight={600}
-                            style={{ pointerEvents: 'none', textShadow: '0 1px 1.5px rgba(18,14,10,0.4)' }}
+                            style={{ pointerEvents: 'none' }}
                           >
                             Concorde (90d)
                           </text>

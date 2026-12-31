@@ -2,47 +2,47 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  /* Natural unbleached linen cream */
-  --bg-paper: #f3ece0;
-  --bg-surface: #ede5d6;
-  --bg-subtle: rgba(54, 48, 40, 0.055);
-  --bg-hover: rgba(54, 48, 40, 0.04);
+  /* Flake White / unbleached historical linen ground */
+  --bg-paper: #f3ede1;
+  --bg-surface: #ebe3d3;
+  --bg-subtle: rgba(38, 33, 28, 0.055);
+  --bg-hover: rgba(38, 33, 28, 0.045);
 
-  /* Warm antique sepia-charcoal blackwork embroidery & ink */
-  --embroidery: #36322d;
-  --embroidery-muted: rgba(54, 50, 45, 0.45);
-  --motif-ink: #725e49;
-  --motif-ink-deep: #4f3f2f;
-  --ink-primary: #25221e;
-  --ink-secondary: #534d46;
-  --ink-muted: #787167;
+  /* Ivory Black & Raw Umber blackwork embroidery & ink */
+  --embroidery: #2b2621;
+  --embroidery-muted: rgba(43, 38, 33, 0.44);
+  --motif-ink: #6e5e4d;
+  --motif-ink-deep: #463a2e;
+  --ink-primary: #1e1b18;
+  --ink-secondary: #4e473f;
+  --ink-muted: #786f64;
 
-  --border-subtle: rgba(54, 50, 45, 0.16);
-  --border-strong: #36322d;
-  --grid-line: rgba(54, 50, 45, 0.13);
-  --axis-line: #36322d;
-  --chart-halo: #f3ece0;
-  --chart-neutral: #bdb6a9;
-  --chart-empty: rgba(54, 50, 45, 0.08);
-  --bar-track: rgba(54, 50, 45, 0.09);
+  --border-subtle: rgba(43, 38, 33, 0.16);
+  --border-strong: #2b2621;
+  --grid-line: rgba(43, 38, 33, 0.13);
+  --axis-line: #2b2621;
+  --chart-halo: #f3ede1;
+  --chart-empty: rgba(43, 38, 33, 0.08);
+  --bar-track: rgba(43, 38, 33, 0.09);
+  --spine-ink: #f6f0e4;
 
   /* Linen weave texture colors (light mode) */
-  --weave-h: rgba(112, 97, 78, 0.058);
-  --weave-v: rgba(112, 97, 78, 0.048);
-  --weave-slub: rgba(255, 252, 245, 0.36);
+  --weave-h: rgba(105, 92, 74, 0.055);
+  --weave-v: rgba(105, 92, 74, 0.045);
+  --weave-slub: rgba(255, 251, 242, 0.36);
 
-  /* Historic Tudor Florilegium & Goldwork pigment palette (light linen) */
-  --chart-gold: #a87a24;
-  --chart-orange: #9c4b2f;
-  --chart-blue: #38536b;
-  --chart-green: #466e5b;
-  --chart-amber: #a87a24;
-  --chart-rose: #7a384e;
-  --chart-violet: #5f4666;
-  --chart-teal: #356162;
-  --chart-red: #8f302c;
-  --chart-ink: #2d2823;
-  --chart-neutral: #9e9384;
+  /* Historical Anders Zorn 4-Pigment Palette (Ivory Black, Flake White, Yellow Ochre, Vermilion) */
+  --chart-gold: #b58534;     /* Yellow Ochre */
+  --chart-amber: #9e6f28;    /* Deep Raw Ochre */
+  --chart-orange: #b05536;   /* Vermilion + Yellow Ochre (Terracotta) */
+  --chart-red: #9b382a;      /* Vermilion / Venetian Red */
+  --chart-rose: #b27866;     /* Vermilion + Flake White (Fresco Blush) */
+  --chart-blue: #4f585c;     /* Ivory Black + Flake White (Zorn Optical Slate) */
+  --chart-green: #696b45;    /* Yellow Ochre + Ivory Black (Zorn Olive-Moss) */
+  --chart-teal: #5c6356;     /* Ivory Black + Ochre + White (Pewter Sage) */
+  --chart-violet: #6c493f;   /* Vermilion + Ivory Black (Burnt Umber) */
+  --chart-ink: #24201c;      /* Ivory Black */
+  --chart-neutral: #a69c8c;  /* Warm Raw Linen Stone */
 
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -52,46 +52,47 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Deep dyed charcoal linen */
-  --bg-paper: #191816;
-  --bg-surface: #21201d;
-  --bg-subtle: rgba(236, 229, 216, 0.065);
-  --bg-hover: rgba(236, 229, 216, 0.045);
+  /* Deep Ivory Black studio linen */
+  --bg-paper: #181614;
+  --bg-surface: #211e1b;
+  --bg-subtle: rgba(238, 231, 217, 0.065);
+  --bg-hover: rgba(238, 231, 217, 0.045);
 
-  /* Chalk / flax thread embroidery on dark linen */
-  --embroidery: #c2bbb0;
-  --embroidery-muted: rgba(194, 187, 176, 0.45);
-  --motif-ink: #8f8576;
-  --motif-ink-deep: #b8ae9e;
-  --ink-primary: #ece6da;
-  --ink-secondary: #b5aea2;
-  --ink-muted: #8a8479;
+  /* Flake White / raw flax embroidery on dark linen */
+  --embroidery: #c4bba9;
+  --embroidery-muted: rgba(196, 187, 169, 0.44);
+  --motif-ink: #8f8474;
+  --motif-ink-deep: #b8ad9b;
+  --ink-primary: #eee7d9;
+  --ink-secondary: #bab1a0;
+  --ink-muted: #8c8375;
 
-  --border-subtle: rgba(236, 229, 216, 0.15);
-  --border-strong: #c2bbb0;
-  --grid-line: rgba(236, 229, 216, 0.11);
-  --axis-line: #b5aea2;
-  --chart-halo: #191816;
-  --chart-neutral: #70695f;
-  --chart-empty: rgba(236, 229, 216, 0.07);
-  --bar-track: rgba(236, 229, 216, 0.11);
+  --border-subtle: rgba(238, 231, 217, 0.15);
+  --border-strong: #c4bba9;
+  --grid-line: rgba(238, 231, 217, 0.11);
+  --axis-line: #bab1a0;
+  --chart-halo: #181614;
+  --chart-empty: rgba(238, 231, 217, 0.07);
+  --bar-track: rgba(238, 231, 217, 0.11);
+  --spine-ink: #181614;
 
   /* Linen weave texture colors (dark mode) */
-  --weave-h: rgba(255, 248, 235, 0.028);
-  --weave-v: rgba(255, 248, 235, 0.022);
+  --weave-h: rgba(255, 248, 235, 0.026);
+  --weave-v: rgba(255, 248, 235, 0.02);
   --weave-slub: rgba(0, 0, 0, 0.16);
 
-  /* Historic Tudor Florilegium & Spun Goldwork palette (dark linen) */
-  --chart-gold: #dfb458;
-  --chart-orange: #d48666;
-  --chart-blue: #86aac9;
-  --chart-green: #7eb59b;
-  --chart-amber: #dfb458;
-  --chart-rose: #c77d96;
-  --chart-violet: #ad91b5;
-  --chart-teal: #79b0b0;
-  --chart-red: #d47872;
-  --chart-ink: #dfd7c8;
+  /* Historical Anders Zorn Palette (luminous mixes on Ivory Black ground) */
+  --chart-gold: #d9a952;     /* Luminous Yellow Ochre */
+  --chart-amber: #c7933e;    /* Warm Ochre */
+  --chart-orange: #d47957;   /* Vermilion + Ochre */
+  --chart-red: #c95c4b;      /* Warm Vermilion */
+  --chart-rose: #cfa08f;     /* Vermilion + Flake White */
+  --chart-blue: #96a2a8;     /* Ivory Black + Flake White (Optical Pewter-Blue) */
+  --chart-green: #a4a672;    /* Yellow Ochre + Ivory Black (Luminous Olive) */
+  --chart-teal: #939c8a;     /* Pewter Sage */
+  --chart-violet: #aa8275;   /* Warm Burnt Umber */
+  --chart-ink: #e4dccb;      /* Flake White */
+  --chart-neutral: #70685c;  /* Muted Umber Stone */
 }
 
 *,
