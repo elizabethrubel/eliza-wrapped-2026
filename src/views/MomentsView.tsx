@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import {
   BlackworkDiamond,
   BlackworkStitchPatternDefs,
@@ -8,7 +8,7 @@ import {
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import { ChartTooltip, InsightHeader } from '../components/ChartTooltip';
 import { useChartTooltip } from '../components/useChartTooltip';
-import type { EventItem, MuseumVisit, Wrapped2026Data } from '../types';
+import type { EventItem, MuseumVisit, TripItem, Wrapped2026Data } from '../types';
 
 interface Props {
   data: Wrapped2026Data;
@@ -16,6 +16,27 @@ interface Props {
 
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const MONTH_FULL = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_START_DOY = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
+const YEAR_START_UTC = Date.UTC(2026, 0, 1);
+const MS_PER_DAY = 86_400_000;
+
+function isoToDoy(iso: string): number {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return 1;
+  return Math.max(1, Math.min(365, Math.round((Date.UTC(y, m - 1, d) - YEAR_START_UTC) / MS_PER_DAY) + 1));
+}
+
+function fmtTripDate(iso: string): string {
+  const m = Number(iso.slice(5, 7));
+  const d = Number(iso.slice(8, 10));
+  if (m >= 1 && m <= 12) return `${MONTH_FULL[m - 1]} ${d}`;
+  return iso;
+}
+
+function isBusinessTrip(t: TripItem): boolean {
+  return /business|work/i.test(t.cityOccasion);
+}
+
 const CATEGORY_COLORS = [
   'var(--chart-gold)',
   'var(--chart-green)',
@@ -51,6 +72,9 @@ export function MomentsView({ data }: Props) {
   const [activeCat, setActiveCat] = useState<string | null>(null);
   const [museumFilter, setMuseumFilter] = useState<string>('all');
   const [activeMuseumMonth, setActiveMuseumMonth] = useState<number | null>(null);
+  const [showMuseumsTable, setShowMuseumsTable] = useState<boolean>(false);
+  const [showTripsTable, setShowTripsTable] = useState<boolean>(false);
+  const [hoveredTripKey, setHoveredTripKey] = useState<string | null>(null);
   const [hoveredPhotoMonth, setHoveredPhotoMonth] = useState<number | null>(null);
   const [cameraFilter, setCameraFilter] = useState<'all' | 'phone' | 'sony' | 'digicam'>('all');
   const { tip, showTip, moveTip, hideTip } = useChartTooltip();
@@ -117,18 +141,26 @@ export function MomentsView({ data }: Props) {
     });
   }, [museumItems, museumFilter, activeMuseumMonth]);
 
-  // Travel data with trips per country for tooltips
-  const countryDays = useMemo(() => {
-    const map: Record<string, { days: number; trips: typeof data.travel.trips }> = {};
+  const museumsTableVisible = showMuseumsTable || museumFilter !== 'all' || activeMuseumMonth !== null;
+
+  // Travel timeline rows (ordered by total days desc, then earliest trip date)
+  const travelTimeline = useMemo(() => {
+    const map: Record<string, { days: number; firstDate: string; trips: TripItem[] }> = {};
+    let personalDays = 0;
+    let businessDays = 0;
     for (const t of data.travel.trips) {
-      if (!map[t.country]) map[t.country] = { days: 0, trips: [] };
+      if (isBusinessTrip(t)) businessDays += t.daysOut;
+      else personalDays += t.daysOut;
+      if (!map[t.country]) map[t.country] = { days: 0, firstDate: t.dateLeft, trips: [] };
       map[t.country].days += t.daysOut;
+      if (t.dateLeft < map[t.country].firstDate) map[t.country].firstDate = t.dateLeft;
       map[t.country].trips.push(t);
     }
-    return Object.entries(map).sort((a, b) => b[1].days - a[1].days);
+    const rows = Object.entries(map)
+      .map(([country, info]) => ({ country, ...info }))
+      .sort((a, b) => b.days - a.days || a.firstDate.localeCompare(b.firstDate));
+    return { rows, personalDays, businessDays };
   }, [data.travel.trips]);
-
-  const maxCountryDays = Math.max(...countryDays.map(([, info]) => info.days), 1);
 
   // Camera roll / off-phone photography data
   const p = data.photos;
@@ -435,7 +467,7 @@ export function MomentsView({ data }: Props) {
               })}
             </div>
 
-            <div className="section-bar">
+            <div className="section-bar" style={{ marginBottom: museumsTableVisible ? '0.65rem' : 0 }}>
               <div className="control-group">
                 <button className={`toggle-btn ${museumFilter === 'all' ? 'active' : ''}`} onClick={() => setMuseumFilter('all')}>
                   All ({museums.total})
@@ -460,109 +492,251 @@ export function MomentsView({ data }: Props) {
                   </button>
                 )}
               </div>
+              <button
+                type="button"
+                className="disclosure-btn"
+                onClick={() => {
+                  if (museumsTableVisible) {
+                    setShowMuseumsTable(false);
+                    setMuseumFilter('all');
+                    setActiveMuseumMonth(null);
+                  } else {
+                    setShowMuseumsTable(true);
+                  }
+                }}
+              >
+                {museumsTableVisible ? (
+                  <>
+                    Hide visits <ChevronUp size={13} />
+                  </>
+                ) : (
+                  <>
+                    Show all {filteredMuseums.length} visits <ChevronDown size={13} />
+                  </>
+                )}
+              </button>
             </div>
 
-            <div style={{ overflowX: 'auto' }}>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Museum</th>
-                    <th>Exhibition</th>
-                    <th>City</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredMuseums.map((visit) => (
-                    <tr key={`${visit.dateIso}-${visit.museum}`}>
-                      <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>{formatMuseumDate(visit)}</td>
-                      <td style={{ fontWeight: 600 }}>{visit.museum}</td>
-                      <td style={{ color: 'var(--ink-secondary)' }}>{visit.hasExhibit ? visit.exhibit : 'Permanent collection'}</td>
-                      <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-secondary)' }}>{visit.city}</td>
-                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                        {visit.link && (
-                          <a href={visit.link} target="_blank" rel="noreferrer" className="bare-link">
-                            Link <ExternalLink size={11} />
-                          </a>
-                        )}
-                      </td>
+            {museumsTableVisible && (
+              <div className="compact-scroll-table" style={{ maxHeight: 320 }}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Museum</th>
+                      <th>Exhibition</th>
+                      <th>City</th>
+                      <th></th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {filteredMuseums.map((visit) => (
+                      <tr key={`${visit.dateIso}-${visit.museum}`}>
+                        <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>{formatMuseumDate(visit)}</td>
+                        <td style={{ fontWeight: 600 }}>{visit.museum}</td>
+                        <td style={{ color: 'var(--ink-secondary)' }}>{visit.hasExhibit ? visit.exhibit : 'Permanent collection'}</td>
+                        <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-secondary)' }}>{visit.city}</td>
+                        <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                          {visit.link && (
+                            <a href={visit.link} target="_blank" rel="noreferrer" className="bare-link">
+                              Link <ExternalLink size={11} />
+                            </a>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         </>
       )}
 
       <BlackworkDivider variant="lattice" />
 
-      {/* INSIGHT 3: TRAVEL & DAYS ABROAD */}
+      {/* INSIGHT 3: TRAVEL TIMELINE (JAN–DEC BY COUNTRY, PERSONAL VS BUSINESS) */}
       <section id="moments-travel" className="bare-section section-anchor">
         <InsightHeader
-          kicker="Insight 3 of 4 · Travel & Days Abroad"
-          headline={`${data.travel.daysOutOfUk} days abroad across ${data.travel.countriesCount} countries—8 more days than 2025.`}
+          kicker="Insight 3 of 4 · 2026 Travel Timeline"
+          headline={`${data.travel.daysOutOfUk} days outside the UK (vs. ${data.travel.baseline2025.daysOutOfUk} in 2025).`}
           summary={
             <>
-              Logged carefully ahead of my UK citizenship application: <strong>{data.travel.trips.length} trips</strong> and <strong>{data.travel.weddingsAttended} weddings</strong> spanning the US, Ireland, Czech Republic, Spain, and Belgium. Hover any country stem for trip details.
+              <strong>{data.travel.trips.length} trips across {data.travel.countriesCount} countries</strong> logged for the Dec 3 UK citizenship application—including {data.travel.weddingsAttended} weddings. Hover any trip bar for exact dates and details.
             </>
           }
-          accentColor="var(--chart-green)"
+          accentColor="var(--chart-blue)"
+          controls={
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ width: 9, height: 9, borderRadius: 3, background: 'var(--chart-blue)', display: 'inline-block' }} />
+                Personal ({travelTimeline.personalDays}d)
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ width: 9, height: 9, borderRadius: 3, background: 'var(--chart-green)', display: 'inline-block' }} />
+                Business ({travelTimeline.businessDays}d)
+              </span>
+            </div>
+          }
         />
 
-        <div className="two-col" style={{ alignItems: 'start' }}>
-          <div>
-            <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
-              <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
-                <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
-                Days by Country
-              </h3>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              {countryDays.map(([country, info]) => {
-                const payload = {
-                  kicker: '2026 Travel',
-                  title: country,
-                  subtitle: info.trips.map((t) => t.cityOccasion).join(' · '),
-                  color: 'var(--chart-blue)',
-                  lines: [
-                    { label: 'Total days', value: `${info.days}d (${Math.round((info.days / data.travel.daysOutOfUk) * 100)}%)` },
-                    { label: 'Trips', value: `${info.trips.length}` },
-                  ],
-                };
-                return (
-                  <div
-                    key={country}
-                    className="bar-row"
-                    style={{ gridTemplateColumns: '125px 1fr 42px', cursor: 'pointer' }}
-                    onMouseEnter={(e) => showTip(e, payload)}
-                    onMouseMove={(e) => moveTip(e, payload)}
-                    onMouseLeave={hideTip}
-                  >
-                    <span style={{ fontWeight: 600 }}>{country}</span>
-                    <div className="bar-track">
-                      <div
-                        className="bar-fill"
-                        style={{ width: `${(info.days / maxCountryDays) * 100}%`, background: 'var(--chart-blue)' }}
-                      />
-                    </div>
-                    <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)' }}>
-                      {info.days}d
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+        {(() => {
+          const TW = 920;
+          const TPL = 148;
+          const TPR = 18;
+          const TPT = 34;
+          const ROW_H = 42;
+          const TH = TPT + travelTimeline.rows.length * ROW_H + 14;
+          const tcw = TW - TPL - TPR;
+          const tx = (doy: number) => TPL + ((doy - 1) / 365) * tcw;
 
-          <div style={{ overflowX: 'auto' }}>
-            <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
-              <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
-                <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
-                Trips ({data.travel.trips.length})
-              </h3>
+          return (
+            <div style={{ overflowX: 'auto' }}>
+              <svg
+                viewBox={`0 0 ${TW} ${TH}`}
+                style={{ width: '100%', minWidth: 660, height: 'auto', display: 'block' }}
+                role="img"
+                aria-label="2026 Travel Timeline across five countries from January to December"
+              >
+                {/* Monthly vertical dashed gridlines and top labels */}
+                {MONTH_FULL.map((mon, mi) => {
+                  const xStart = tx(MONTH_START_DOY[mi]);
+                  const xEnd = tx(MONTH_START_DOY[mi + 1]);
+                  const xMid = (xStart + xEnd) / 2;
+                  return (
+                    <g key={mon}>
+                      <line
+                        x1={xStart}
+                        y1={TPT - 6}
+                        x2={xStart}
+                        y2={TH - 10}
+                        stroke="var(--grid-line)"
+                        strokeWidth={1}
+                        strokeDasharray="3 4"
+                      />
+                      <text
+                        x={xMid}
+                        y={18}
+                        textAnchor="middle"
+                        fill="var(--ink-secondary)"
+                        fontSize={13}
+                        fontWeight={500}
+                      >
+                        {mon}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Country swimlane rows + trip bars */}
+                {travelTimeline.rows.map((row, rIdx) => {
+                  const cy = TPT + rIdx * ROW_H + ROW_H / 2;
+                  return (
+                    <g key={row.country}>
+                      <text
+                        x={TPL - 18}
+                        y={cy + 4.5}
+                        textAnchor="end"
+                        fill="var(--ink-primary)"
+                        fontSize={14}
+                        fontWeight={600}
+                      >
+                        {row.country}
+                      </text>
+
+                      {row.trips.map((t, ti) => {
+                        const key = `${t.country}-${t.dateLeft}-${ti}`;
+                        const startDoy = isoToDoy(t.dateLeft);
+                        const endDoy = isoToDoy(t.dateBack);
+                        const x1 = tx(startDoy);
+                        const x2 = tx(Math.max(startDoy + 1, endDoy));
+                        const pillW = Math.max(13, x2 - x1);
+                        const pillH = 22;
+                        const biz = isBusinessTrip(t);
+                        const col = biz ? 'var(--chart-green)' : 'var(--chart-blue)';
+                        const isHov = hoveredTripKey === key;
+
+                        const payload = {
+                          kicker: `${biz ? 'Business' : 'Personal'} · ${t.country}`,
+                          title: t.cityOccasion,
+                          color: col,
+                          lines: [
+                            { label: 'Dates', value: `${fmtTripDate(t.dateLeft)} → ${fmtTripDate(t.dateBack)}` },
+                            { label: 'Days outside UK', value: `${t.daysOut} ${t.daysOut === 1 ? 'day' : 'days'}` },
+                            { label: `${t.country} total`, value: `${row.days}d (${row.trips.length} ${row.trips.length === 1 ? 'trip' : 'trips'})` },
+                          ],
+                        };
+
+                        return (
+                          <g
+                            key={key}
+                            style={{ cursor: 'pointer' }}
+                            onMouseEnter={(e) => {
+                              setHoveredTripKey(key);
+                              showTip(e, payload);
+                            }}
+                            onMouseMove={(e) => moveTip(e, payload)}
+                            onMouseLeave={() => {
+                              setHoveredTripKey(null);
+                              hideTip();
+                            }}
+                          >
+                            <rect
+                              x={x1 - 3}
+                              y={cy - pillH / 2 - 4}
+                              width={pillW + 6}
+                              height={pillH + 8}
+                              fill="transparent"
+                            />
+                            <rect
+                              x={x1}
+                              y={cy - pillH / 2}
+                              width={pillW}
+                              height={pillH}
+                              rx={5.5}
+                              fill={col}
+                              fillOpacity={hoveredTripKey && !isHov ? 0.48 : 0.92}
+                              stroke={isHov ? 'var(--ink-primary)' : 'none'}
+                              strokeWidth={isHov ? 1.5 : 0}
+                            />
+                          </g>
+                        );
+                      })}
+                    </g>
+                  );
+                })}
+              </svg>
             </div>
+          );
+        })()}
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.8rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+            {travelTimeline.rows.map((row) => (
+              <span key={row.country}>
+                <strong style={{ color: 'var(--ink-secondary)' }}>{row.country}</strong> {row.days}d
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="disclosure-btn"
+            onClick={() => setShowTripsTable((v) => !v)}
+          >
+            {showTripsTable ? (
+              <>
+                Hide trip log <ChevronUp size={13} />
+              </>
+            ) : (
+              <>
+                Show trip log ({data.travel.trips.length}) <ChevronDown size={13} />
+              </>
+            )}
+          </button>
+        </div>
+
+        {showTripsTable && (
+          <div className="compact-scroll-table" style={{ maxHeight: 300, marginTop: '0.75rem' }}>
             <table className="data-table">
               <thead>
                 <tr>
@@ -578,15 +752,15 @@ export function MomentsView({ data }: Props) {
                     <td style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{t.country}</td>
                     <td style={{ color: 'var(--ink-secondary)' }}>{t.cityOccasion}</td>
                     <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>
-                      {t.dateLeft} → {t.dateBack.slice(5)}
+                      {fmtTripDate(t.dateLeft)} → {fmtTripDate(t.dateBack)}
                     </td>
-                    <td className="mono" style={{ textAlign: 'right', fontWeight: 600 }}>{t.daysOut}</td>
+                    <td className="mono" style={{ textAlign: 'right', fontWeight: 600 }}>{t.daysOut}d</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        )}
       </section>
 
       {/* INSIGHT 4: CAMERA ROLL (CAPTURING LIFE OFF-PHONE) */}

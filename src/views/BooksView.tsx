@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
   BlackworkDiamond,
   BlackworkStitchPatternDefs,
@@ -149,6 +150,7 @@ export function BooksView({ data }: Props) {
   const [sbFilter, setSbFilter] = useState<{ kind: 'type' | 'genre'; value: string } | null>(null);
   const [divScope, setDivScope] = useState<'top' | 'all'>('top');
   const [query, setQuery] = useState('');
+  const [showBooksTable, setShowBooksTable] = useState(false);
   const [hoveredBookTitle, setHoveredBookTitle] = useState<string | null>(null);
   const [hoveredGanttTitle, setHoveredGanttTitle] = useState<string | null>(null);
   const { tip, showTip, moveTip, hideTip } = useChartTooltip();
@@ -1676,7 +1678,7 @@ export function BooksView({ data }: Props) {
                   const DPL = 248;
                   const DPR = 64;
                   const dcw = 840 - DPL - DPR;
-                  const dx = (v: number) => DPL + ((v + 2.0) / 3.6) * dcw;
+                  const dx = (v: number) => DPL + ((v + 2.35) / 3.95) * dcw;
                   const zeroX = dx(0);
                   return (
                     <>
@@ -1738,57 +1740,91 @@ export function BooksView({ data }: Props) {
       <BlackworkDivider variant="lattice" />
 
       <section className="bare-section">
-        <div className="section-bar">
-          <h2 className="block-title">
-            <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-            All Books ({filteredTable.length})
-          </h2>
-          <input
-            type="search"
-            className="bare-input"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter title, author, genre"
-          />
-        </div>
+        {(() => {
+          const tableOpen = showBooksTable || query.trim().length > 0 || sbFilter !== null;
+          return (
+            <>
+              <div className="section-bar" style={{ marginBottom: tableOpen ? '0.85rem' : 0 }}>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  All Books ({filteredTable.length})
+                </h2>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', flexWrap: 'wrap' }}>
+                  <input
+                    type="search"
+                    className="bare-input"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Filter title, author, genre"
+                  />
+                  <button
+                    type="button"
+                    className="disclosure-btn"
+                    onClick={() => {
+                      if (tableOpen) {
+                        setShowBooksTable(false);
+                        setQuery('');
+                        setSbFilter(null);
+                      } else {
+                        setShowBooksTable(true);
+                      }
+                    }}
+                  >
+                    {tableOpen ? (
+                      <>
+                        Hide log <ChevronUp size={13} />
+                      </>
+                    ) : (
+                      <>
+                        Show full reading log <ChevronDown size={13} />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
 
-        <div style={{ overflowX: 'auto' }}>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Author</th>
-                <th>Window</th>
-                <th>Pace</th>
-                <th>Pages</th>
-                <th>Genre</th>
-                <th>Rating</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredTable.map((b, i) => {
-                const info = readingAnalytics.byTitle.get(b.title);
-                return (
-                  <tr key={`${b.title}-${i}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedTitle(b.title)}>
-                    <td style={{ fontWeight: 600 }}>{b.title}</td>
-                    <td style={{ color: 'var(--ink-secondary)' }}>{b.author}</td>
-                    <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)', fontSize: '0.82rem' }}>
-                      {b.dateStarted ? `${fmtShortDate(b.dateStarted)} → ${fmtShortDate(b.dateRead)}` : fmtShortDate(b.dateRead)}
-                    </td>
-                    <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-secondary)', fontSize: '0.82rem' }}>
-                      {info && info.days !== null && info.ppd !== null
-                        ? `${info.days}d · ${Math.round(info.ppd)} p/d`
-                        : '—'}
-                    </td>
-                    <td className="mono">{b.pages.toLocaleString()}</td>
-                    <td style={{ color: 'var(--ink-secondary)' }}>{b.genre}</td>
-                    <td className="mono">{b.myRating ? `${b.myRating}★` : '—'}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+              {tableOpen && (
+                <div className="compact-scroll-table" style={{ maxHeight: 440 }}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Window</th>
+                        <th>Pace</th>
+                        <th>Pages</th>
+                        <th>Genre</th>
+                        <th>Rating</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredTable.map((b, i) => {
+                        const info = readingAnalytics.byTitle.get(b.title);
+                        return (
+                          <tr key={`${b.title}-${i}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedTitle(b.title)}>
+                            <td style={{ fontWeight: 600 }}>{b.title}</td>
+                            <td style={{ color: 'var(--ink-secondary)' }}>{b.author}</td>
+                            <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)', fontSize: '0.82rem' }}>
+                              {b.dateStarted ? `${fmtShortDate(b.dateStarted)} → ${fmtShortDate(b.dateRead)}` : fmtShortDate(b.dateRead)}
+                            </td>
+                            <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-secondary)', fontSize: '0.82rem' }}>
+                              {info && info.days !== null && info.ppd !== null
+                                ? `${info.days}d · ${Math.round(info.ppd)} p/d`
+                                : '—'}
+                            </td>
+                            <td className="mono">{b.pages.toLocaleString()}</td>
+                            <td style={{ color: 'var(--ink-secondary)' }}>{b.genre}</td>
+                            <td className="mono">{b.myRating ? `${b.myRating}★` : '—'}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          );
+        })()}
       </section>
 
       <ChartTooltip tip={tip} />

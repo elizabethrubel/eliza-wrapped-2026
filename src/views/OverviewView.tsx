@@ -164,95 +164,76 @@ export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) 
       <BlackworkDivider variant="floret" />
 
       <section id="overview-goals" className="bare-section section-anchor">
-        <div className="section-bar">
+        <div className="two-col" style={{ alignItems: 'start', gap: '2.75rem' }}>
           <div>
-            <h2 className="block-title">
-              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-              2026 Goals
-            </h2>
-            <p className="block-sub">An honest tally—what landed, what’s in motion, and what’s carrying into 2027</p>
-          </div>
-        </div>
+            <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+              <div>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  2026 Goals
+                </h2>
+                <p className="block-sub">What landed, what’s in motion, and what’s carrying into 2027</p>
+              </div>
+            </div>
 
-        <div style={{ overflowX: 'auto' }}>
-          <table className="data-table overview-table">
-            <thead>
-              <tr>
-                <th>Goal</th>
-                <th>Status</th>
-                <th>Progress</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
+            <div className="ledger-list">
               {data.goals.map((g) => {
                 const target = goalTargetView(g.linkedTab);
                 return (
-                  <tr key={g.goal}>
-                    <td style={{ fontWeight: 600, width: '30%' }}>{g.goal}</td>
-                    <td style={{ whiteSpace: 'nowrap', fontStyle: 'italic', color: 'var(--ink-secondary)' }}>
-                      {statusLabel(g.status)}
-                    </td>
-                    <td style={{ color: 'var(--ink-secondary)' }}>{g.progress}</td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <div key={g.goal} className="ledger-row">
+                    <div className="ledger-row-top">
+                      <span className="ledger-title">{g.goal}</span>
+                      <span className="ledger-status">{statusLabel(g.status)}</span>
+                    </div>
+                    <div className="ledger-meta">
+                      <span>{g.progress}</span>
                       {target && (
                         <button
                           type="button"
                           className="bare-link"
-                          style={{ background: 'none', border: 'none', padding: 0 }}
+                          style={{ background: 'none', border: 'none', padding: 0, flexShrink: 0 }}
                           onClick={() => onNavigate(target.view, target.anchor)}
                         >
-                          {target.label} <ArrowRight size={12} />
+                          {target.label} <ArrowRight size={11} />
                         </button>
                       )}
-                    </td>
-                  </tr>
+                    </div>
+                  </div>
                 );
               })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <BlackworkDivider variant="band" />
-
-      <section id="overview-shifts" className="bare-section section-anchor">
-        <div className="section-bar">
-          <div>
-            <h2 className="block-title">
-              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-              Life Shifts
-            </h2>
-            <p className="block-sub">The six turning points that shaped the rest of the year</p>
+            </div>
           </div>
-        </div>
 
-        <div style={{ overflowX: 'auto' }}>
-          <table className="data-table overview-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Milestone</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
+          <div id="overview-shifts" className="section-anchor">
+            <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+              <div>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  Life Shifts
+                </h2>
+                <p className="block-sub">The six turning points that shaped the year</p>
+              </div>
+            </div>
+
+            <div className="ledger-list">
               {data.lifeShifts.map((shift) => {
                 const cleanNote = shift.note.toLowerCase().startsWith('add ')
                   ? 'A new chapter at work in 2026.'
                   : shift.note;
                 return (
-                  <tr key={shift.milestone}>
-                    <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>
-                      {shift.date || '2026'}
-                    </td>
-                    <td style={{ fontWeight: 600, width: '30%' }}>{shift.milestone}</td>
-                    <td style={{ color: 'var(--ink-secondary)' }}>{cleanNote}</td>
-                  </tr>
+                  <div key={shift.milestone} className="ledger-shift-row">
+                    <span className="ledger-date">{shift.date || '2026'}</span>
+                    <div>
+                      <div className="ledger-title">{shift.milestone}</div>
+                      <div style={{ fontSize: '0.85rem', lineHeight: 1.4, color: 'var(--ink-secondary)', marginTop: '0.12rem' }}>
+                        {cleanNote}
+                      </div>
+                    </div>
+                  </div>
                 );
               })}
-            </tbody>
-          </table>
+            </div>
+          </div>
         </div>
       </section>
     </div>
