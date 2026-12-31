@@ -5,7 +5,7 @@ import {
   EmbroideredBaseline,
   FlorilegiumFloret,
 } from '../components/BlackworkChartPrimitives';
-import { BlackworkDivider, BlackworkPageHeader } from '../components/BlackworkOrnaments';
+import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import { ChartTooltip, InsightHeader } from '../components/ChartTooltip';
 import { useChartTooltip } from '../components/useChartTooltip';
 import type { Wrapped2026Data } from '../types';
@@ -36,6 +36,12 @@ function fmtHour(h: number) {
   return h < 12 ? `${h}a` : `${h - 12}p`;
 }
 
+function parseIntCell(raw?: string): number {
+  if (!raw) return 0;
+  const n = Number(raw.replace(/[^0-9.]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
 export function MediaView({ data }: Props) {
   const { spotify, youtube, games } = data.media;
   const yt = youtube.takeout;
@@ -44,6 +50,7 @@ export function MediaView({ data }: Props) {
   const [selectedTopicId, setSelectedTopicId] = useState<string>('dogs_odin');
   const [heatMode, setHeatMode] = useState<'all' | 'intentional'>('all');
   const [hoveredCell, setHoveredCell] = useState<{ d: number; h: number; v: number } | null>(null);
+  const [spotifyTab, setSpotifyTab] = useState<'artists' | 'songs' | 'genres' | 'albums'>('artists');
   const { tip, showTip, moveTip, hideTip } = useChartTooltip();
 
   const ytHourly = yt?.hourly ?? [];
@@ -62,6 +69,29 @@ export function MediaView({ data }: Props) {
 
   const heatGrid = yt ? (heatMode === 'all' ? yt.heatmap.all : yt.heatmap.intentional) : [];
   const heatMax = Math.max(...heatGrid.flat(), 1);
+
+  // Parsed Spotify 2026 Wrapped metrics
+  const spFind = (prefix: string) =>
+    spotify.rows.find((r) => r.category.toLowerCase().startsWith(prefix.toLowerCase()));
+  const spList = (prefix: string) =>
+    spotify.rows
+      .filter((r) => r.category.toLowerCase().startsWith(prefix.toLowerCase()) && r.value2026)
+      .map((r) => ({ label: r.value2026, note: r.baseline2025 }));
+
+  const spMinutes26 = parseIntCell(spFind('Total # of minutes')?.value2026);
+  const spGenres26 = parseIntCell(spFind('Total # of genres')?.value2026);
+  const spAge26 = parseIntCell(spFind('Listening age')?.value2026);
+  const spSongs26 = parseIntCell(spFind('Total # of songs')?.value2026);
+  const spAlbums26 = parseIntCell(spFind('Total # of albums')?.value2026);
+  const spArtists26 = parseIntCell(spFind('Total # of artists')?.value2026);
+  const spTopArtists = spList('Top Artist #');
+  const spTopSongs = spList('Top Song #');
+  const spTopGenres = spList('Top Genre #');
+  const spTopAlbums = spList('Top Album #');
+  const spMinDeltaPct = spotify.baseline2025.minutes
+    ? Math.round(((spMinutes26 - spotify.baseline2025.minutes) / spotify.baseline2025.minutes) * 100)
+    : 0;
+  const totalInsights = spotify.ready ? 4 : 3;
 
   return (
     <div>
@@ -93,12 +123,14 @@ export function MediaView({ data }: Props) {
         <div className="kpi-cell">
           <span className="kpi-label">Spotify</span>
           <span className="kpi-value">
-            {spotify.ready
-              ? spotify.rows.find((r) => r.category.includes('minutes'))?.value2026 || 'Synced'
+            {spotify.ready && spMinutes26 > 0
+              ? `${spMinutes26.toLocaleString()} min`
               : `${spotify.baseline2025.minutes.toLocaleString()} min`}
           </span>
           <span className="kpi-note">
-            {spotify.ready ? '2026 total' : `2025 baseline · ${spotify.baseline2025.topArtist}`}
+            {spotify.ready && spMinutes26 > 0
+              ? `${spMinDeltaPct}% vs 2025 · ${spGenres26} genres · #1 ${spTopArtists[0]?.label ?? ''}`
+              : `2025 baseline · ${spotify.baseline2025.topArtist}`}
           </span>
         </div>
 
@@ -122,7 +154,7 @@ export function MediaView({ data }: Props) {
           {/* INSIGHT 1: 5-YEAR TRAJECTORY */}
           <section className="bare-section">
             <InsightHeader
-              kicker="Insight 1 of 3 · Long-Term Watch Arc"
+              kicker={`Insight 1 of ${totalInsights} · Long-Term Watch Arc`}
               headline={`Intentional deep-watches climbed +${s.yoyIntentionalDeltaPct}% YoY—reaching ${s.intentionalCount.toLocaleString()} across 2026.`}
               summary={
                 <>
@@ -339,7 +371,7 @@ export function MediaView({ data }: Props) {
           {/* INSIGHT 2: TOPIC SPARKLINES */}
           <section className="bare-section">
             <InsightHeader
-              kicker="Insight 2 of 3 · Topic Trends"
+              kicker={`Insight 2 of ${totalInsights} · Topic Trends`}
               headline="What I watched mirrored real life—craft & sewing in spring, then Odin & flat setup in autumn."
               summary={
                 <>
@@ -448,7 +480,7 @@ export function MediaView({ data }: Props) {
           {/* INSIGHT 3: 7x24 CIRCADIAN HEATMAP */}
           <section className="bare-section">
             <InsightHeader
-              kicker="Insight 3 of 3 · Daily Rhythm"
+              kicker={`Insight 3 of ${totalInsights} · Daily Rhythm`}
               headline={`${morningPct}% of my YouTube watching happens over morning coffee between 7 and 9 AM.`}
               summary={
                 <>
@@ -516,6 +548,224 @@ export function MediaView({ data }: Props) {
                   </g>
                 ))}
               </svg>
+            </div>
+          </section>
+        </>
+      )}
+
+      {spotify.ready && spMinutes26 > 0 && (
+        <>
+          <BlackworkDivider variant="floret" />
+
+          {/* INSIGHT 4: SPOTIFY WRAPPED 2026 */}
+          <section className="bare-section">
+            <InsightHeader
+              kicker={`Insight ${totalInsights} of ${totalInsights} · Spotify Wrapped 2026`}
+              headline={`${spMinutes26.toLocaleString()} minutes across ${spGenres26} genres—listening age ${spAge26}, split between pop punk and orchestral strings.`}
+              summary={
+                <>
+                  Total listening dropped <strong>{spMinDeltaPct}% vs. 2025</strong> ({spotify.baseline2025.minutes.toLocaleString()} → {spMinutes26.toLocaleString()} min), yet genre breadth surged <strong>{(spGenres26 / Math.max(1, spotify.baseline2025.genres)).toFixed(1)}×</strong> ({spotify.baseline2025.genres} → {spGenres26}). Top artist shifted from Turnstile to <strong>{spTopArtists[0]?.label}</strong>—with <strong>Antonín Dvořák</strong> landing in both Top 5 Artists and Songs the same year I visited his museum in Prague.
+                </>
+              }
+              accentColor="var(--chart-orange)"
+              controls={
+                <div className="control-group">
+                  {(
+                    [
+                      ['artists', 'Top Artists'],
+                      ['songs', 'Top Songs'],
+                      ['genres', 'Genres'],
+                      ['albums', 'Albums'],
+                    ] as const
+                  ).map(([id, lbl]) => (
+                    <button
+                      key={id}
+                      className={`toggle-btn ${spotifyTab === id ? 'active' : ''}`}
+                      onClick={() => setSpotifyTab(id)}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              }
+            />
+
+            <div className="two-col" style={{ alignItems: 'start', gap: '2.5rem' }}>
+              {/* Left: 2025 -> 2026 Spotify Shift Stems */}
+              <div>
+                <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+                  <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
+                    <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
+                    2026 vs. 2025 Listening Shift
+                  </h3>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  {[
+                    {
+                      label: 'Minutes Listened',
+                      v25: spotify.baseline2025.minutes,
+                      v26: spMinutes26,
+                      fmt: (v: number) => `${v.toLocaleString()} min`,
+                      color: 'var(--chart-orange)',
+                      delta: `${spMinDeltaPct}%`,
+                    },
+                    {
+                      label: 'Genres Explored',
+                      v25: spotify.baseline2025.genres,
+                      v26: spGenres26,
+                      fmt: (v: number) => `${v.toLocaleString()}`,
+                      color: 'var(--chart-gold)',
+                      delta: `${(spGenres26 / Math.max(1, spotify.baseline2025.genres)).toFixed(1)}×`,
+                    },
+                    {
+                      label: 'Unique Songs',
+                      v25: spotify.baseline2025.songs,
+                      v26: spSongs26,
+                      fmt: (v: number) => v.toLocaleString(),
+                      color: 'var(--chart-blue)',
+                      delta: `${Math.round(((spSongs26 - spotify.baseline2025.songs) / spotify.baseline2025.songs) * 100)}%`,
+                    },
+                    {
+                      label: 'Unique Artists',
+                      v25: spotify.baseline2025.artists,
+                      v26: spArtists26,
+                      fmt: (v: number) => v.toLocaleString(),
+                      color: 'var(--chart-green)',
+                      delta: `${Math.round(((spArtists26 - spotify.baseline2025.artists) / spotify.baseline2025.artists) * 100)}%`,
+                    },
+                    {
+                      label: 'Albums Played',
+                      v25: spotify.baseline2025.albums,
+                      v26: spAlbums26,
+                      fmt: (v: number) => `${v}`,
+                      color: 'var(--chart-rose)',
+                      delta: `${spAlbums26 - spotify.baseline2025.albums}`,
+                    },
+                    {
+                      label: 'Listening Age',
+                      v25: spotify.baseline2025.listeningAge,
+                      v26: spAge26,
+                      fmt: (v: number) => `${v} yrs`,
+                      color: 'var(--chart-violet)',
+                      delta: `+${spAge26 - spotify.baseline2025.listeningAge}`,
+                    },
+                  ].map((m) => {
+                    const maxV = Math.max(m.v25, m.v26, 1);
+                    const p25 = (m.v25 / maxV) * 100;
+                    const p26 = (m.v26 / maxV) * 100;
+                    const payload = {
+                      kicker: 'Spotify Wrapped YoY',
+                      title: m.label,
+                      color: m.color,
+                      lines: [
+                        { label: '2026', value: m.fmt(m.v26), color: m.color },
+                        { label: '2025', value: m.fmt(m.v25), color: 'var(--chart-neutral)' },
+                        { label: 'Change', value: m.delta },
+                      ],
+                    };
+                    return (
+                      <div
+                        key={m.label}
+                        style={{ cursor: 'pointer' }}
+                        onMouseEnter={(e) => showTip(e, payload)}
+                        onMouseMove={(e) => moveTip(e, payload)}
+                        onMouseLeave={hideTip}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: '0.9rem', marginBottom: 4 }}>
+                          <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>{m.label}</span>
+                          <span className="mono" style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                            <span style={{ color: 'var(--ink-muted)' }}>{m.fmt(m.v25)}</span> →{' '}
+                            <strong style={{ color: 'var(--ink-primary)' }}>{m.fmt(m.v26)}</strong>{' '}
+                            <span style={{ color: m.color, fontWeight: 700 }}>({m.delta})</span>
+                          </span>
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                          <div style={{ position: 'relative', height: 6, display: 'flex', alignItems: 'center' }}>
+                            <div style={{ position: 'absolute', left: 0, right: 0, height: 1, background: 'var(--border-subtle)' }} />
+                            <div style={{ width: `${p25}%`, height: 1.8, background: 'var(--chart-neutral)', position: 'relative' }}>
+                              <span style={{ position: 'absolute', right: -3, top: -2.2, width: 6, height: 6, transform: 'rotate(45deg)', background: 'var(--chart-neutral)', display: 'block' }} />
+                            </div>
+                          </div>
+                          <div style={{ position: 'relative', height: 6, display: 'flex', alignItems: 'center' }}>
+                            <div style={{ position: 'absolute', left: 0, right: 0, height: 1, background: 'var(--border-subtle)' }} />
+                            <div style={{ width: `${p26}%`, height: 2.2, background: m.color, position: 'relative' }}>
+                              <span style={{ position: 'absolute', right: -3.5, top: -2.4, width: 7, height: 7, transform: 'rotate(45deg)', background: m.color, display: 'block' }} />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <div style={{ fontSize: '0.8rem', fontStyle: 'italic', color: 'var(--ink-muted)', marginTop: '0.15rem' }}>
+                    Top stem = 2025 · Bottom colored stem = 2026
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Top Artists / Songs / Genres / Albums ranked editorial list */}
+              <div>
+                <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+                  <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
+                    <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
+                    {spotifyTab === 'artists'
+                      ? '2026 Top Artists'
+                      : spotifyTab === 'songs'
+                        ? '2026 Top Songs'
+                        : spotifyTab === 'genres'
+                          ? '2026 Top Genres (vs. 2025)'
+                          : '2026 Top Albums'}
+                  </h3>
+                </div>
+
+                <div className="ledger-list">
+                  {(spotifyTab === 'artists'
+                    ? spTopArtists
+                    : spotifyTab === 'songs'
+                      ? spTopSongs
+                      : spotifyTab === 'genres'
+                        ? spTopGenres
+                        : spTopAlbums
+                  ).map((item, idx) => {
+                    const byParts = item.label.split(' by ');
+                    const primary = byParts[0];
+                    const secondary = byParts[1] ?? item.note;
+                    return (
+                      <div
+                        key={`${spotifyTab}-${idx}`}
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: '28px minmax(0, 1fr)',
+                          gap: '0.65rem',
+                          alignItems: 'baseline',
+                          padding: '0.72rem 0',
+                          borderBottom: '1px solid var(--border-subtle)',
+                        }}
+                      >
+                        <span
+                          className="mono"
+                          style={{
+                            fontSize: '0.9rem',
+                            fontWeight: 700,
+                            color: idx === 0 ? 'var(--chart-gold)' : 'var(--ink-muted)',
+                          }}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', flexWrap: 'wrap' }}>
+                          <span style={{ fontSize: '1.02rem', fontWeight: idx === 0 ? 700 : 600, color: 'var(--ink-primary)' }}>
+                            {primary}
+                          </span>
+                          {secondary && (
+                            <span style={{ fontSize: '0.86rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                              {secondary}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </section>
         </>

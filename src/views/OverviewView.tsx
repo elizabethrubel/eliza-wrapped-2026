@@ -81,7 +81,9 @@ export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) 
       heading: 'Consuming media',
       color: 'var(--chart-ink)',
       heroMetric: yt ? `${yt.summary.intentionalCount.toLocaleString()} deep watches` : 'Media log',
-      detail: 'YouTube · Spotify · Games',
+      detail: data.media.spotify.ready
+        ? `YouTube · ${data.media.spotify.rows.find((r) => r.category.toLowerCase().includes('minutes'))?.value2026 ?? '7,660'}m Spotify`
+        : 'YouTube · Spotify · Games',
     },
   ];
 

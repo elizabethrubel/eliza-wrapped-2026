@@ -838,9 +838,9 @@
   "mentorship": {
     "ytd": {
       "minutes": 3030,
-      "sessions": 92,
-      "uniqueDesigners": 38,
-      "countriesCount": null,
+      "sessions": 89,
+      "uniqueDesigners": 43,
+      "countriesCount": 12,
       "notes": {
         "minutes": "YTD via Calendar through Nov 28 (50.5 hrs; +60m scheduled Dec) — verify w/ ADPList",
         "sessions": "YTD via Calendar through Nov 28 (94 incl. Dec) — verify w/ ADPList",
@@ -3353,13 +3353,13 @@
     }
   ],
   "museums": {
-    "total": 15,
+    "total": 17,
     "specialExhibitsCount": 6,
     "cities": [
       {
         "city": "London",
         "country": "UK",
-        "count": 8
+        "count": 10
       },
       {
         "city": "Prague",
@@ -3384,177 +3384,45 @@
       0,
       2,
       2,
-      0
+      2
     ],
     "items": [
-      {
-        "museum": "National Portrait Gallery",
-        "location": "London, UK",
-        "city": "London",
-        "country": "UK",
-        "dateRaw": "28-Feb",
-        "dateIso": "2026-02-28",
-        "monthIndex": 2,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://www.npg.org.uk/",
-        "image": "/museums/national-portrait-gallery.jpg"
-      },
-      {
-        "museum": "Prague Castle",
-        "location": "Prague, Czech Republic",
-        "city": "Prague",
-        "country": "Czech Republic",
-        "dateRaw": "06-Mar",
-        "dateIso": "2026-03-06",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://www.hrad.cz/",
-        "image": "/museums/prague-castle.jpg"
-      },
-      {
-        "museum": "Golden Lane",
-        "location": "Prague, Czech Republic",
-        "city": "Prague",
-        "country": "Czech Republic",
-        "dateRaw": "06-Mar",
-        "dateIso": "2026-03-06",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/golden-lane-10334",
-        "image": "/museums/golden-lane.jpg"
-      },
-      {
-        "museum": "Klementinum",
-        "location": "Prague, Czech Republic",
-        "city": "Prague",
-        "country": "Czech Republic",
-        "dateRaw": "06-Mar",
-        "dateIso": "2026-03-06",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/",
-        "image": "/museums/klementinum.jpg"
-      },
-      {
-        "museum": "Antonin Dvorak Museum",
-        "location": "Prague, Czech Republic",
-        "city": "Prague",
-        "country": "Czech Republic",
-        "dateRaw": "07-Mar",
-        "dateIso": "2026-03-07",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://www.nm.cz/en/visit-us/buildings/antonin-dvorak-museum",
-        "image": "/museums/antonin-dvorak-museum.jpg"
-      },
-      {
-        "museum": "Museum of Communism",
-        "location": "Prague, Czech Republic",
-        "city": "Prague",
-        "country": "Czech Republic",
-        "dateRaw": "07-Mar",
-        "dateIso": "2026-03-07",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://prague.eu/en/objevujte/museum-of-communism-muzeum-komunismu/",
-        "image": "/museums/museum-of-communism.jpg"
-      },
-      {
-        "museum": "Spanish Synagogue",
-        "location": "Prague, Czech Republic",
-        "city": "Prague",
-        "country": "Czech Republic",
-        "dateRaw": "08-Mar",
-        "dateIso": "2026-03-08",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://www.jewishmuseum.cz/pamatky-a-expozice/pamatky/spanelska-synagoga/",
-        "image": "/museums/spanish-synagogue.jpg"
-      },
-      {
-        "museum": "Tate Modern",
-        "location": "London, UK",
-        "city": "London",
-        "country": "UK",
-        "dateRaw": "14-Mar",
-        "dateIso": "2026-03-14",
-        "monthIndex": 3,
-        "exhibit": "",
-        "hasExhibit": false,
-        "link": "https://www.tate.org.uk/visit/tate-modern",
-        "image": "/museums/tate-modern.jpg"
-      },
       {
         "museum": "British Museum",
         "location": "London, UK",
         "city": "London",
         "country": "UK",
-        "dateRaw": "28-Mar",
-        "dateIso": "2026-03-28",
-        "monthIndex": 3,
-        "exhibit": "Samurai",
-        "hasExhibit": true,
-        "link": "https://www.britishmuseum.org/exhibitions/samurai",
-        "image": "/museums/british-museum.jpg"
-      },
-      {
-        "museum": "Gravensteen Castle",
-        "location": "Ghent, Belgium",
-        "city": "Ghent",
-        "country": "Belgium",
-        "dateRaw": "27-Jun",
-        "dateIso": "2026-06-27",
-        "monthIndex": 6,
+        "dateRaw": "22-Dec",
+        "dateIso": "2026-12-22",
+        "monthIndex": 12,
         "exhibit": "",
         "hasExhibit": false,
-        "link": "https://historischehuizen.stad.gent/nl/gravensteen",
-        "image": "/museums/gravensteen-castle.jpg"
+        "link": "https://www.britishmuseum.org/"
       },
       {
-        "museum": "Royal Academy of Arts",
+        "museum": "London Museum",
         "location": "London, UK",
         "city": "London",
         "country": "UK",
-        "dateRaw": "24-Jul",
-        "dateIso": "2026-07-24",
-        "monthIndex": 7,
-        "exhibit": "Summer Exhibition 2026",
-        "hasExhibit": true,
-        "link": "https://www.royalacademy.org.uk/exhibition/summer-exhibition-2026",
-        "image": "/museums/royal-academy-of-arts.jpg"
+        "dateRaw": "12-Dec",
+        "dateIso": "2026-12-12",
+        "monthIndex": 12,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.londonmuseum.org.uk/"
       },
       {
-        "museum": "Courtauld Gallery",
+        "museum": "Wallace Collection",
         "location": "London, UK",
         "city": "London",
         "country": "UK",
-        "dateRaw": "10-Oct",
-        "dateIso": "2026-10-10",
-        "monthIndex": 10,
-        "exhibit": "Salman Toor: Someone Like You",
+        "dateRaw": "13-Nov",
+        "dateIso": "2026-11-13",
+        "monthIndex": 11,
+        "exhibit": "Winston Churchill: The Painter",
         "hasExhibit": true,
-        "link": "https://courtauld.ac.uk/whats-on/exh-salman-toor-someone-like-you/",
-        "image": "/museums/courtauld-gallery.jpg"
-      },
-      {
-        "museum": "Design Museum",
-        "location": "London, UK",
-        "city": "London",
-        "country": "UK",
-        "dateRaw": "25-Oct",
-        "dateIso": "2026-10-25",
-        "monthIndex": 10,
-        "exhibit": "Es Devlin: Other Worlds",
-        "hasExhibit": true,
-        "link": "https://designmuseum.org/exhibitions/es-devlin-other-worlds",
-        "image": "/museums/design-museum.jpg"
+        "link": "https://www.wallacecollection.org/whats-on/exhibitions-displays/winston-churchill-the-painter/",
+        "image": "/museums/wallace-collection.jpg"
       },
       {
         "museum": "Building Centre",
@@ -3570,17 +3438,173 @@
         "image": "/museums/building-centre.jpg"
       },
       {
-        "museum": "Wallace Collection",
+        "museum": "Design Museum",
         "location": "London, UK",
         "city": "London",
         "country": "UK",
-        "dateRaw": "13-Nov",
-        "dateIso": "2026-11-13",
-        "monthIndex": 11,
-        "exhibit": "Winston Churchill: The Painter",
+        "dateRaw": "25-Oct",
+        "dateIso": "2026-10-25",
+        "monthIndex": 10,
+        "exhibit": "Es Devlin: Other Worlds",
         "hasExhibit": true,
-        "link": "https://www.wallacecollection.org/whats-on/exhibitions-displays/winston-churchill-the-painter/",
-        "image": "/museums/wallace-collection.jpg"
+        "link": "https://designmuseum.org/exhibitions/es-devlin-other-worlds",
+        "image": "/museums/design-museum.jpg"
+      },
+      {
+        "museum": "Courtauld Gallery",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "10-Oct",
+        "dateIso": "2026-10-10",
+        "monthIndex": 10,
+        "exhibit": "Salman Toor: Someone Like You",
+        "hasExhibit": true,
+        "link": "https://courtauld.ac.uk/whats-on/exh-salman-toor-someone-like-you/",
+        "image": "/museums/courtauld-gallery.jpg"
+      },
+      {
+        "museum": "Royal Academy of Arts",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "24-Jul",
+        "dateIso": "2026-07-24",
+        "monthIndex": 7,
+        "exhibit": "Summer Exhibition 2026",
+        "hasExhibit": true,
+        "link": "https://www.royalacademy.org.uk/exhibition/summer-exhibition-2026",
+        "image": "/museums/royal-academy-of-arts.jpg"
+      },
+      {
+        "museum": "Gravensteen Castle",
+        "location": "Ghent, Belgium",
+        "city": "Ghent",
+        "country": "Belgium",
+        "dateRaw": "27-Jun",
+        "dateIso": "2026-06-27",
+        "monthIndex": 6,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://historischehuizen.stad.gent/nl/gravensteen",
+        "image": "/museums/gravensteen-castle.jpg"
+      },
+      {
+        "museum": "British Museum",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "28-Mar",
+        "dateIso": "2026-03-28",
+        "monthIndex": 3,
+        "exhibit": "Samurai",
+        "hasExhibit": true,
+        "link": "https://www.britishmuseum.org/exhibitions/samurai",
+        "image": "/museums/british-museum.jpg"
+      },
+      {
+        "museum": "Tate Modern",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "14-Mar",
+        "dateIso": "2026-03-14",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.tate.org.uk/visit/tate-modern",
+        "image": "/museums/tate-modern.jpg"
+      },
+      {
+        "museum": "Spanish Synagogue",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "08-Mar",
+        "dateIso": "2026-03-08",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.jewishmuseum.cz/pamatky-a-expozice/pamatky/spanelska-synagoga/",
+        "image": "/museums/spanish-synagogue.jpg"
+      },
+      {
+        "museum": "Museum of Communism",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "07-Mar",
+        "dateIso": "2026-03-07",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://prague.eu/en/objevujte/museum-of-communism-muzeum-komunismu/",
+        "image": "/museums/museum-of-communism.jpg"
+      },
+      {
+        "museum": "Antonin Dvorak Museum",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "07-Mar",
+        "dateIso": "2026-03-07",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.nm.cz/en/visit-us/buildings/antonin-dvorak-museum",
+        "image": "/museums/antonin-dvorak-museum.jpg"
+      },
+      {
+        "museum": "Klementinum",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "06-Mar",
+        "dateIso": "2026-03-06",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/",
+        "image": "/museums/klementinum.jpg"
+      },
+      {
+        "museum": "Golden Lane",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "06-Mar",
+        "dateIso": "2026-03-06",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/golden-lane-10334",
+        "image": "/museums/golden-lane.jpg"
+      },
+      {
+        "museum": "Prague Castle",
+        "location": "Prague, Czech Republic",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "dateRaw": "06-Mar",
+        "dateIso": "2026-03-06",
+        "monthIndex": 3,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.hrad.cz/",
+        "image": "/museums/prague-castle.jpg"
+      },
+      {
+        "museum": "National Portrait Gallery",
+        "location": "London, UK",
+        "city": "London",
+        "country": "UK",
+        "dateRaw": "28-Feb",
+        "dateIso": "2026-02-28",
+        "monthIndex": 2,
+        "exhibit": "",
+        "hasExhibit": false,
+        "link": "https://www.npg.org.uk/",
+        "image": "/museums/national-portrait-gallery.jpg"
       }
     ]
   },
@@ -3769,149 +3793,149 @@
   },
   "media": {
     "spotify": {
-      "ready": false,
+      "ready": true,
       "rows": [
         {
           "category": "Total # of minutes listened",
-          "value2026": "",
+          "value2026": "7,660",
           "baseline2025": "12,969 in 2025",
           "link": ""
         },
         {
           "category": "Total # of genres",
-          "value2026": "",
+          "value2026": "345",
           "baseline2025": "38 in 2025",
           "link": ""
         },
         {
           "category": "Top Genre #1",
-          "value2026": "",
+          "value2026": "Pop Punk",
           "baseline2025": "Punk in 2025",
           "link": ""
         },
         {
           "category": "Top Genre #2",
-          "value2026": "",
+          "value2026": "Britpop",
           "baseline2025": "Indie rock in 2025",
           "link": ""
         },
         {
           "category": "Top Genre #3",
-          "value2026": "",
+          "value2026": "Orchestral",
           "baseline2025": "Tech house in 2025",
           "link": ""
         },
         {
           "category": "Top Genre #4",
-          "value2026": "",
+          "value2026": "Electronica",
           "baseline2025": "Classical in 2025",
           "link": ""
         },
         {
           "category": "Top Genre #5",
-          "value2026": "",
+          "value2026": "Latin Jazz",
           "baseline2025": "Classic rock in 2025",
           "link": ""
         },
         {
           "category": "Listening age",
-          "value2026": "",
+          "value2026": "73",
           "baseline2025": "72 in 2025",
           "link": ""
         },
         {
           "category": "Total # of songs",
-          "value2026": "",
+          "value2026": "1,634",
           "baseline2025": "2,498 in 2025",
           "link": ""
         },
         {
           "category": "Top Song #1",
-          "value2026": "",
+          "value2026": "Lose Yourself by Enter Shikari",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Song #2",
-          "value2026": "",
+          "value2026": "Big Dogs by Dinosaur Pile-Up",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Song #3",
-          "value2026": "",
+          "value2026": "New Tattoo by FIDLAR",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Song #4",
-          "value2026": "",
+          "value2026": "Serenade for Strings in E Major by Antonin Dvorák",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Song #5",
-          "value2026": "",
+          "value2026": "Masquerade by Aram Khachaturian",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Total # of albums",
-          "value2026": "",
+          "value2026": "12",
           "baseline2025": "15 in 2025",
           "link": ""
         },
         {
           "category": "Top Album #1",
-          "value2026": "",
+          "value2026": "Lose Yourself by Enter Shikari",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Album #2",
-          "value2026": "",
+          "value2026": "Never Enough by Turnstile",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Album #3",
-          "value2026": "",
+          "value2026": "Surviving the Dream by FIDLAR",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Total # of artists",
-          "value2026": "",
+          "value2026": "1,120",
           "baseline2025": "1,758 in 2025",
           "link": ""
         },
         {
           "category": "Top Artist #1",
-          "value2026": "",
+          "value2026": "Enter Shikari",
           "baseline2025": "Turnstile (201 min) in 2025",
           "link": ""
         },
         {
           "category": "Top Artist #2",
-          "value2026": "",
+          "value2026": "FIDLAR",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Artist #3",
-          "value2026": "",
+          "value2026": "Sum 41",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Artist #4",
-          "value2026": "",
+          "value2026": "Antonin Dvorák",
           "baseline2025": "",
           "link": ""
         },
         {
           "category": "Top Artist #5",
-          "value2026": "",
+          "value2026": "Turnstile",
           "baseline2025": "",
           "link": ""
         }
