@@ -72,50 +72,61 @@ export default function App() {
 
   const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
 
+  const isOverview = activeView === 'overview';
+
   return (
     <div className="app-shell">
       <BlackworkSideMotifs />
 
-      <header className="masthead">
-        <div className="masthead-inner">
-          <button id="brand-home" className="brand-btn" onClick={() => goTo('overview')}>
-            <span className="bw-inline-mark">
-              <BlackworkFloret size={17} />
-            </span>
-            <span className="brand-title">Elizawrapped</span>
-            <span className="brand-year">2026</span>
-          </button>
-
-          <div className="masthead-right">
-            <nav className="nav-strip" aria-label="Sections">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  id={`nav-${tab.id}`}
-                  className={`nav-tab ${activeView === tab.id ? 'active' : ''}`}
-                  onClick={() => goTo(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
-
-            <button
-              id="theme-toggle"
-              type="button"
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            >
-              {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
-              <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+      {!isOverview && (
+        <header className="masthead">
+          <div className="masthead-inner">
+            <button id="brand-home" className="brand-btn" onClick={() => goTo('overview')}>
+              <span className="bw-inline-mark">
+                <BlackworkFloret size={17} />
+              </span>
+              <span className="brand-title">Elizawrapped</span>
+              <span className="brand-year">2026</span>
             </button>
-          </div>
-        </div>
-      </header>
 
-      <main className="main-content">
-        {activeView === 'overview' && <OverviewView data={data} onNavigate={goTo} />}
+            <div className="masthead-right">
+              <nav className="nav-strip" aria-label="Sections">
+                {TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    id={`nav-${tab.id}`}
+                    className={`nav-tab ${activeView === tab.id ? 'active' : ''}`}
+                    onClick={() => goTo(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </nav>
+
+              <button
+                id="theme-toggle"
+                type="button"
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              >
+                {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
+                <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      )}
+
+      <main className="main-content" style={isOverview ? { paddingTop: '2.5rem' } : undefined}>
+        {activeView === 'overview' && (
+          <OverviewView
+            data={data}
+            onNavigate={goTo}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          />
+        )}
         {activeView === 'moments' && <MomentsView data={data} />}
         {activeView === 'projects' && <ProjectsView data={data} />}
         {activeView === 'mentorship' && <MentorshipView data={data} />}
@@ -123,27 +134,29 @@ export default function App() {
         {activeView === 'media' && <MediaView data={data} />}
       </main>
 
-      <div className="mobile-bar" aria-label="Section navigation">
-        <button
-          className="toggle-btn"
-          disabled={currentIdx === 0}
-          onClick={() => currentIdx > 0 && goTo(TABS[currentIdx - 1].id)}
-          aria-label="Previous section"
-        >
-          <ChevronLeft size={16} />
-        </button>
-        <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-          {TABS[currentIdx]?.label}
-        </span>
-        <button
-          className="toggle-btn"
-          disabled={currentIdx === TABS.length - 1}
-          onClick={() => currentIdx < TABS.length - 1 && goTo(TABS[currentIdx + 1].id)}
-          aria-label="Next section"
-        >
-          <ChevronRight size={16} />
-        </button>
-      </div>
+      {!isOverview && (
+        <div className="mobile-bar" aria-label="Section navigation">
+          <button
+            className="toggle-btn"
+            disabled={currentIdx === 0}
+            onClick={() => currentIdx > 0 && goTo(TABS[currentIdx - 1].id)}
+            aria-label="Previous section"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>
+            {TABS[currentIdx]?.label}
+          </span>
+          <button
+            className="toggle-btn"
+            disabled={currentIdx === TABS.length - 1}
+            onClick={() => currentIdx < TABS.length - 1 && goTo(TABS[currentIdx + 1].id)}
+            aria-label="Next section"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

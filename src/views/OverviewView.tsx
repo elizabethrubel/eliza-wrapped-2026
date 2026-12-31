@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import { YearPulseChart } from '../components/YearPulseChart';
 import type { ViewId, Wrapped2026Data } from '../types';
@@ -7,6 +7,8 @@ import type { ViewId, Wrapped2026Data } from '../types';
 interface Props {
   data: Wrapped2026Data;
   onNavigate: (view: ViewId, anchorId?: string) => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 function goalTargetView(linkedTab: string): { view: ViewId; label: string; anchor?: string } | null {
@@ -18,7 +20,7 @@ function goalTargetView(linkedTab: string): { view: ViewId; label: string; ancho
   return null;
 }
 
-export function OverviewView({ data, onNavigate }: Props) {
+export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) {
   const [spotlightView, setSpotlightView] = useState<ViewId | null>(null);
 
   const mentorshipSessions = 82;
@@ -90,7 +92,22 @@ export function OverviewView({ data, onNavigate }: Props) {
 
   return (
     <div>
-      <BlackworkPageHeader title="ElizaWrapped 2026" />
+      <BlackworkPageHeader
+        title="ElizaWrapped 2026"
+        action={
+          <button
+            id="theme-toggle"
+            type="button"
+            className="theme-toggle"
+            style={{ marginBottom: 0 }}
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
+            <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+          </button>
+        }
+      />
 
       <p className="overview-intro">
         On New Year’s Eve 2025, I finished <em>Careless People</em>—and the very next month, I{' '}

@@ -153,15 +153,17 @@ export function BlackworkDivider({ variant = 'floret' }: { variant?: 'floret' | 
 export function BlackworkPageHeader({
   title,
   meta,
+  action,
 }: {
   title: ReactNode;
   meta?: ReactNode;
+  action?: ReactNode;
 }) {
   return (
     <header className="page-header">
       <div className="page-header-row">
         <h1 className="page-title">{title}</h1>
-        {meta && <p className="page-meta">{meta}</p>}
+        {action ?? (meta && <p className="page-meta">{meta}</p>)}
       </div>
       <div className="bw-header-rule" aria-hidden="true">
         <svg width="26" height="10" viewBox="0 0 26 10" fill="none" stroke="currentColor" strokeWidth="1.05">
