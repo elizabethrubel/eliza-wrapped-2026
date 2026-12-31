@@ -12,6 +12,7 @@ interface Props {
   data: Wrapped2026Data;
   onNavigate: (view: ViewId, anchorId?: string) => void;
   spotlightView?: ViewId | null;
+  onSpotlightChange?: (view: ViewId | null) => void;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -27,13 +28,21 @@ const MILESTONES: {
   targetView: ViewId;
   targetAnchor?: string;
 }[] = [
-  { m: 0, label: 'Off Social', sub: 'Disabled social media', tier: 0, targetView: 'moments', targetAnchor: 'moments-offline' },
+  { m: 0, label: 'Off Social', sub: 'Logged off social media for good', tier: 0, targetView: 'moments', targetAnchor: 'moments-offline' },
   { m: 4, label: '2007 Digicam', sub: 'Thrifted orange point & shoot', tier: 1, targetView: 'moments', targetAnchor: 'moments-photos' },
-  { m: 5, label: 'Ghent', sub: '7 books · 949 photos', tier: 0, targetView: 'moments', targetAnchor: 'moments-travel' },
-  { m: 8, label: 'Odin', sub: 'Adopted dog', tier: 1, targetView: 'moments', targetAnchor: 'moments-photos' },
-  { m: 9, label: 'New Flat', sub: 'Moved Oct 16–17', tier: 0, targetView: 'overview', targetAnchor: 'overview-shifts' },
-  { m: 11, label: 'UK Citizenship', sub: 'Submitted Dec 3', tier: 0, targetView: 'overview', targetAnchor: 'overview-goals' },
+  { m: 5, label: 'Ghent', sub: '7 books & 949 photos in one month', tier: 0, targetView: 'moments', targetAnchor: 'moments-travel' },
+  { m: 8, label: 'Odin', sub: 'Adopted our dog in September', tier: 1, targetView: 'moments', targetAnchor: 'moments-photos' },
+  { m: 9, label: 'New Flat', sub: 'Picked up keys & moved Oct 16–17', tier: 0, targetView: 'overview', targetAnchor: 'overview-shifts' },
+  { m: 11, label: 'UK Citizenship', sub: 'Submitted application Dec 3', tier: 0, targetView: 'overview', targetAnchor: 'overview-goals' },
 ];
+
+const CHAPTER_INSIGHTS: Record<Exclude<ViewId, 'overview'>, string> = {
+  moments: 'Summer peaked with Ghent in June and 16 days abroad in August, while 33 offline moments filled the year in between.',
+  projects: 'Making came in creative bursts—spring web apps & the Belgium murder mystery, then autumn embroidery & Odin’s cape.',
+  mentorship: 'Two big waves of 15 sessions in May and October bookended a deliberate Jul–Sep summer pause.',
+  books: 'Steady all year and peaking at 7 books in June—finishing 50/50 and beating 2025’s page record by over 2,100 pages.',
+  media: 'Intentional deep-watches climbed through autumn, spiking with dog-training & home searches once Odin arrived.',
+};
 
 type LayerKey = 'books' | 'mentorship' | 'travel' | 'events' | 'projects' | 'museums' | 'photos' | 'media';
 
@@ -61,7 +70,12 @@ function parseProjectMonth(p: ProjectItem): number | null {
   return idx >= 0 ? idx : null;
 }
 
-export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props) {
+export function YearPulseChart({
+  data,
+  onNavigate,
+  spotlightView = null,
+  onSpotlightChange,
+}: Props) {
   const [activeLayers, setActiveLayers] = useState<Record<LayerKey, boolean>>({
     books: true,
     mentorship: true,
@@ -141,7 +155,7 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
       },
       {
         key: 'travel',
-        label: 'Travel Days',
+        label: 'Travel',
         data: travelByMonth,
         max: Math.max(...travelByMonth, 16),
         color: 'var(--chart-green)',
@@ -218,7 +232,11 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
     setActiveLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  // Spotlight streams temporarily when user hovers a KPI or Chapter row on Overview
+  const handleSeriesHover = (s: SeriesDef | null) => {
+    setHoveredSeries(s ? s.key : null);
+    onSpotlightChange?.(s ? s.targetView : null);
+  };
+
   const isStreamVisible = (s: SeriesDef) => {
     if (activeLayers[s.key]) return true;
     if (spotlightView && s.targetView === spotlightView) return true;
@@ -233,11 +251,11 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
 
   const hasAnySpotlight = hoveredSeries !== null || spotlightView !== null;
 
-  const W = 860;
-  const H = 336;
-  const PL = 52;
-  const PR = 52;
-  const PT = 66;
+  const W = 720;
+  const H = 342;
+  const PL = 36;
+  const PR = 38;
+  const PT = 68;
   const PB = 40;
   const cw = W - PL - PR;
   const ch = H - PT - PB;
@@ -246,16 +264,18 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
   const colW = cw / 11;
 
   const activeMilestone = hoveredMonth != null ? MILESTONES.find((ms) => ms.m === hoveredMonth) : null;
+  const activeChapterInsight =
+    spotlightView && spotlightView !== 'overview' ? CHAPTER_INSIGHTS[spotlightView] : null;
 
   return (
     <section className="bare-section bare-section-first">
-      <div className="section-bar">
+      <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
         <h2 className="block-title">
           <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
           2026 Monthly Rhythm
         </h2>
 
-        <div className="control-group">
+        <div className="control-group" style={{ gap: '0.35rem 0.85rem' }}>
           {seriesDefs.map((s) => {
             const on = isStreamVisible(s);
             const active = activeLayers[s.key];
@@ -267,16 +287,17 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
                 style={{
                   borderBottomColor: on ? s.color : undefined,
                   opacity: on ? 1 : 0.56,
+                  fontSize: '0.86rem',
                 }}
-                onMouseEnter={() => setHoveredSeries(s.key)}
-                onMouseLeave={() => setHoveredSeries(null)}
+                onMouseEnter={() => handleSeriesHover(s)}
+                onMouseLeave={() => handleSeriesHover(null)}
                 onClick={() => toggleLayer(s.key)}
                 title={`Toggle ${s.label} thread`}
               >
                 <span
                   style={{
-                    width: 7,
-                    height: 7,
+                    width: 6.5,
+                    height: 6.5,
                     transform: 'rotate(45deg)',
                     background: active ? s.color : 'transparent',
                     border: `1.4px solid ${s.color}`,
@@ -293,16 +314,16 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
 
       <div
         style={{
-          minHeight: 30,
+          minHeight: 38,
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '0.75rem',
+          gap: '0.5rem 0.85rem',
           paddingBottom: '0.6rem',
-          marginBottom: '0.5rem',
+          marginBottom: '0.45rem',
           borderBottom: '1px solid var(--border-subtle)',
-          fontSize: '0.88rem',
+          fontSize: '0.9rem',
           color: 'var(--ink-secondary)',
         }}
       >
@@ -321,7 +342,7 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
                 </button>
               )}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
               {seriesDefs
                 .filter((s) => isStreamVisible(s))
                 .map((s) => (
@@ -356,9 +377,13 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
                 ))}
             </div>
           </>
+        ) : activeChapterInsight ? (
+          <span style={{ color: 'var(--ink-primary)', fontStyle: 'italic' }}>
+            {activeChapterInsight}
+          </span>
         ) : (
           <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
-            Hover any month or chapter below to trace its rhythm · Click any thread, peak, or milestone to jump straight in
+            Hover a chapter on the left or any month below to see how the year unfolded · Click any thread or milestone to open it
           </span>
         )}
       </div>
@@ -366,12 +391,12 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
       <div style={{ width: '100%', overflowX: 'auto' }}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          style={{ width: '100%', minWidth: 640, height: 'auto', display: 'block' }}
+          style={{ width: '100%', minWidth: 520, height: 'auto', display: 'block' }}
           role="img"
           aria-label="2026 Monthly Rhythm interactive hub overlaying books, mentorship, travel, offline moments, projects, museums, photos, and media"
           onMouseLeave={() => {
             setHoveredMonth(null);
-            setHoveredSeries(null);
+            handleSeriesHover(null);
           }}
         >
           {hoveredMonth != null && (
@@ -473,16 +498,14 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
             return (
               <g
                 key={s.key}
-                opacity={isDimmed ? 0.2 : 1}
+                opacity={isDimmed ? 0.18 : 1}
                 style={{ transition: 'opacity 0.18s ease', cursor: 'pointer' }}
-                onMouseEnter={() => setHoveredSeries(s.key)}
-                onMouseLeave={() => setHoveredSeries(null)}
+                onMouseEnter={() => handleSeriesHover(s)}
+                onMouseLeave={() => handleSeriesHover(null)}
                 onClick={() => onNavigate(s.targetView, s.targetAnchor)}
               >
-                {/* Wide invisible hit path so clicking any thread feels effortless */}
                 <path d={d} fill="none" stroke="transparent" strokeWidth="14" />
 
-                {/* Delicate botanical stems anchoring peak blooms down to the stitched baseline */}
                 {pts.map(([px, py], i) => {
                   if (s.data[i] !== peakVal || peakVal <= 0) return null;
                   return (
@@ -500,7 +523,6 @@ export function YearPulseChart({ data, onNavigate, spotlightView = null }: Props
                   );
                 })}
 
-                {/* Soft double-threaded goldwork halo on gilded / spotlighted thread */}
                 {showGild && (
                   <path
                     d={d}

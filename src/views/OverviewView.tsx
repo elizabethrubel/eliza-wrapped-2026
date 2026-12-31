@@ -26,7 +26,6 @@ export function OverviewView({ data, onNavigate }: Props) {
   const daysOutDelta = data.travel.daysOutOfUk - data.travel.baseline2025.daysOutOfUk;
   const museumsCount = data.museums?.total ?? 0;
   const offlineCount = data.events.length;
-  const photosTotal = data.photos.ready ? data.photos.summary.totalMedia : 0;
   const dedicatedPct = data.photos.summary.dedicatedSharePct ?? data.photos.summary.digicamSharePct ?? 0;
   const yt = data.media.youtube.takeout;
 
@@ -42,7 +41,7 @@ export function OverviewView({ data, onNavigate }: Props) {
     view: ViewId;
     title: string;
     color: string;
-    desc: string;
+    story: string;
     stat: string;
   }[] = [
     {
@@ -50,15 +49,15 @@ export function OverviewView({ data, onNavigate }: Props) {
       view: 'moments',
       title: 'Moments',
       color: 'var(--chart-green)',
-      desc: `Life off screens — ${offlineCount} offline gatherings, ${museumsCount} museums, ${data.travel.daysOutOfUk} days abroad & ${photosTotal.toLocaleString()} camera captures (${dedicatedPct}% off-phone)`,
-      stat: `${data.travel.countriesCount} countries`,
+      story: `Quit social media in Jan; spent ${data.travel.daysOutOfUk} days abroad, visited ${museumsCount} museums & shot ${dedicatedPct}% off my phone.`,
+      stat: `${offlineCount} offline`,
     },
     {
       roman: 'II',
       view: 'projects',
       title: 'Projects',
       color: 'var(--chart-orange)',
-      desc: 'Embroidery, goldwork, upcycled garments, web apps & data visualizations built across the year',
+      story: 'More than half built by hand—Elizabethan blackwork, goldwork, sewing & silly web apps for friends.',
       stat: `${data.projects.length} builds`,
     },
     {
@@ -66,30 +65,40 @@ export function OverviewView({ data, onNavigate }: Props) {
       view: 'mentorship',
       title: 'Mentorship',
       color: 'var(--chart-gold)',
-      desc: 'ADPList cadence, global reach across 12+ countries, 3× Top 1% Mentor awards & mentee reflections',
-      stat: `${mentorshipSessions} sessions`,
+      story: `${mentorshipSessions} conversations across 12+ countries (+24% on 2025), with a quiet summer pause in between.`,
+      stat: '3× Top 1%',
     },
     {
       roman: 'IV',
       view: 'books',
       title: 'Books',
       color: 'var(--chart-blue)',
-      desc: `${data.books.totalPages.toLocaleString()} pages across ${data.books.ytdCount} books — interactive bookshelf, genre breakdown & Goodreads divergence`,
-      stat: `${data.books.ytdCount}/${data.books.goal} goal`,
+      story: `Hit ${data.books.ytdCount}/${data.books.goal} and ${data.books.totalPages.toLocaleString()} pages—a new personal record anchored by Robin Hobb.`,
+      stat: `${data.books.ytdCount} read`,
     },
     {
       roman: 'V',
       view: 'media',
       title: 'Media',
       color: 'var(--chart-ink)',
-      desc: '5-year YouTube trajectory, topic sparklines, circadian watch heatmap, creator quadrant, Spotify & gaming',
-      stat: yt ? `${yt.summary.intentionalCount.toLocaleString()} deep watches` : 'Audio & video',
+      story: yt
+        ? `Intentional YouTube deep-watches jumped +${yt.summary.yoyIntentionalDeltaPct}% YoY—mostly over 7–9 AM coffee.`
+        : 'YouTube deep watches, Spotify listening & Xbox/Switch time.',
+      stat: yt ? `${yt.summary.intentionalCount.toLocaleString()} deep` : 'Explore',
     },
   ];
 
   return (
     <div>
       <BlackworkPageHeader title="ElizaWrapped 2026" />
+
+      <p className="overview-intro">
+        On New Year’s Eve 2025, I finished <em>Careless People</em>—and the very next month, I{' '}
+        <strong>logged off social media for good</strong>. What followed was a quieter, fuller year:
+        more time in museums and on trains, more things stitched and built for friends, a thrifted
+        2007 orange point-and-shoot in my bag, and an autumn that brought <strong>Odin</strong>, a
+        new flat, and my UK citizenship application.
+      </p>
 
       <section className="kpi-strip" aria-label="2026 Chapters">
         <button
@@ -115,7 +124,7 @@ export function OverviewView({ data, onNavigate }: Props) {
         >
           <span className="kpi-label">Projects</span>
           <span className="kpi-value">{data.projects.length}</span>
-          <span className="kpi-note">Digital &amp; analog builds</span>
+          <span className="kpi-note">13 analog · 11 digital builds</span>
         </button>
 
         <button
@@ -163,53 +172,142 @@ export function OverviewView({ data, onNavigate }: Props) {
 
       <BlackworkDivider variant="floret" />
 
-      <YearPulseChart data={data} onNavigate={onNavigate} spotlightView={spotlightView} />
+      {/* DESKTOP SIDE-BY-SIDE HUB: PAGE LINKS LEFT, MONTHLY RHYTHM GRAPH RIGHT */}
+      <div className="rhythm-hub">
+        <aside className="rhythm-hub-nav" aria-label="Explore 2026 chapters">
+          <p className="rhythm-hub-kicker">Jump Into a Chapter</p>
+          <p className="rhythm-hub-hint">Hover to trace its thread · Click to open</p>
 
-      <div style={{ marginTop: '1.75rem' }}>
-        <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
-          <h2 className="block-title">
-            <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-            Explore the Year
-          </h2>
-          <p className="block-sub" style={{ margin: 0 }}>
-            Hover a chapter to illuminate its thread above · Click to open
-          </p>
-        </div>
+          <nav className="chapter-index">
+            {chapters.map((ch) => {
+              const isActive = spotlightView === ch.view;
+              const isDimmed = spotlightView !== null && !isActive;
+              return (
+                <button
+                  key={ch.view}
+                  type="button"
+                  className={`chapter-row ${isActive ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
+                  onMouseEnter={() => setSpotlightView(ch.view)}
+                  onMouseLeave={() => setSpotlightView(null)}
+                  onClick={() => onNavigate(ch.view)}
+                >
+                  <div className="chapter-row-top">
+                    <span className="chapter-title-group">
+                      <span className="chapter-num">{ch.roman}</span>
+                      <span className="chapter-title">
+                        <span
+                          style={{
+                            width: 6.5,
+                            height: 6.5,
+                            transform: 'rotate(45deg)',
+                            background: ch.color,
+                            display: 'inline-block',
+                            flexShrink: 0,
+                          }}
+                        />
+                        {ch.title}
+                      </span>
+                    </span>
+                    <span className="chapter-cta">
+                      {ch.stat} <ArrowRight size={12} />
+                    </span>
+                  </div>
+                  <span className="chapter-desc">{ch.story}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </aside>
 
-        <nav className="chapter-index" aria-label="Explore 2026 chapters">
-          {chapters.map((ch) => (
-            <button
-              key={ch.view}
-              type="button"
-              className="chapter-row"
-              onMouseEnter={() => setSpotlightView(ch.view)}
-              onMouseLeave={() => setSpotlightView(null)}
-              onClick={() => onNavigate(ch.view)}
-            >
-              <span className="chapter-num">{ch.roman}</span>
-              <span className="chapter-title">
-                <span
-                  style={{
-                    width: 6.5,
-                    height: 6.5,
-                    transform: 'rotate(45deg)',
-                    background: ch.color,
-                    display: 'inline-block',
-                    flexShrink: 0,
-                  }}
-                />
-                {ch.title}
-              </span>
-              <span className="chapter-desc">{ch.desc}</span>
-              <span className="chapter-cta">
-                {ch.stat} <ArrowRight size={13} />
-              </span>
-            </button>
-          ))}
-        </nav>
+        <YearPulseChart
+          data={data}
+          onNavigate={onNavigate}
+          spotlightView={spotlightView}
+          onSpotlightChange={setSpotlightView}
+        />
       </div>
 
       <BlackworkDivider variant="band" />
+
+      {/* CONVERSATIONAL STORY INSIGHTS */}
+      <section className="bare-section" aria-label="2026 Highlights">
+        <div className="section-bar" style={{ marginBottom: '1rem' }}>
+          <div>
+            <h2 className="block-title">
+              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+              Three Threads That Defined 2026
+            </h2>
+            <p className="block-sub">What actually stood out when I stepped back and looked at the data</p>
+          </div>
+        </div>
+
+        <div className="story-grid">
+          <article className="story-item">
+            <span className="story-kicker">01 · Attention Reclaimed</span>
+            <h3 className="story-heading">Leaving the feed gave the year back</h3>
+            <p className="story-body">
+              Quitting social media in January didn’t leave a void—it made room. Nearly half my
+              camera roll ({dedicatedPct}%) came off dedicated cameras instead of a phone, weekends
+              shifted toward {museumsCount} museums and {offlineCount} offline gatherings, and I
+              read {data.books.totalPages.toLocaleString()} pages along the way.
+            </p>
+            <div className="story-action">
+              <button
+                type="button"
+                className="bare-link"
+                style={{ background: 'none', border: 'none', padding: 0 }}
+                onClick={() => onNavigate('moments')}
+              >
+                Explore Moments <ArrowRight size={12} />
+              </button>
+            </div>
+          </article>
+
+          <article className="story-item">
+            <span className="story-kicker">02 · Needle &amp; Code</span>
+            <h3 className="story-heading">Hands-on craft caught up with code</h3>
+            <p className="story-body">
+              My favourite surprise in the numbers: more than half of my {data.projects.length}{' '}
+              projects were tactile—Elizabethan blackwork, a goldwork dragon, upcycled clothes, and
+              a Ghent murder mystery—sitting right alongside silly apps and data visualisations
+              built for friends.
+            </p>
+            <div className="story-action">
+              <button
+                type="button"
+                className="bare-link"
+                style={{ background: 'none', border: 'none', padding: 0 }}
+                onClick={() => onNavigate('projects')}
+              >
+                See all {data.projects.length} Projects <ArrowRight size={12} />
+              </button>
+            </div>
+          </article>
+
+          <article className="story-item">
+            <span className="story-kicker">03 · The Autumn Surge</span>
+            <h3 className="story-heading">Everything converged in the final quarter</h3>
+            <p className="story-body">
+              After taking a deliberate July–September pause from mentorship and spending{' '}
+              {data.travel.daysOutOfUk} days abroad, autumn hit full speed: welcoming Odin in
+              September, moving into a new flat in October, jumping back to 15 mentorship sessions,
+              and submitting UK citizenship in December.
+            </p>
+            <div className="story-action">
+              <button
+                type="button"
+                className="bare-link"
+                style={{ background: 'none', border: 'none', padding: 0 }}
+                onClick={() => onNavigate('overview', 'overview-shifts')}
+              >
+                Read the milestones <ArrowRight size={12} />
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <BlackworkDivider variant="lattice" />
 
       <section id="overview-goals" className="bare-section section-anchor">
         <div className="section-bar">
@@ -218,7 +316,7 @@ export function OverviewView({ data, onNavigate }: Props) {
               <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
               2026 Goals
             </h2>
-            <p className="block-sub">{data.goals.length} commitments tracked across the year</p>
+            <p className="block-sub">An honest tally—what landed, what’s in motion, and what’s carrying into 2027</p>
           </div>
         </div>
 
@@ -262,7 +360,7 @@ export function OverviewView({ data, onNavigate }: Props) {
         </div>
       </section>
 
-      <BlackworkDivider variant="lattice" />
+      <BlackworkDivider variant="floret" />
 
       <section id="overview-shifts" className="bare-section section-anchor">
         <div className="section-bar">
@@ -271,7 +369,7 @@ export function OverviewView({ data, onNavigate }: Props) {
               <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
               Life Shifts
             </h2>
-            <p className="block-sub">{data.lifeShifts.length} defining milestones of 2026</p>
+            <p className="block-sub">The six turning points that shaped the rest of the charts</p>
           </div>
         </div>
 
@@ -285,15 +383,20 @@ export function OverviewView({ data, onNavigate }: Props) {
               </tr>
             </thead>
             <tbody>
-              {data.lifeShifts.map((shift) => (
-                <tr key={shift.milestone}>
-                  <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>
-                    {shift.date || '2026'}
-                  </td>
-                  <td style={{ fontWeight: 600, width: '30%' }}>{shift.milestone}</td>
-                  <td style={{ color: 'var(--ink-secondary)' }}>{shift.note}</td>
-                </tr>
-              ))}
+              {data.lifeShifts.map((shift) => {
+                const cleanNote = shift.note.toLowerCase().startsWith('add ')
+                  ? 'A new chapter at work in 2026.'
+                  : shift.note;
+                return (
+                  <tr key={shift.milestone}>
+                    <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>
+                      {shift.date || '2026'}
+                    </td>
+                    <td style={{ fontWeight: 600, width: '30%' }}>{shift.milestone}</td>
+                    <td style={{ color: 'var(--ink-secondary)' }}>{cleanNote}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 /**
  * Authentic counted-thread Holbein-stitch Elizabethan blackwork ornaments.
@@ -193,17 +193,17 @@ export function BlackworkPageHeader({
 }
 
 /* ============================================================================
- * Elizabethan Blackwork Side Motifs (Tapered Shaded Holbein Quatrefoil Lattice)
+ * Dynamic Scroll-Driven Elizabethan Blackwork Side Motifs
  *
- * Constructed on a counted-thread checkerboard grid (half-pitch R = 42px)
- * where adjacent florets at (c, r) and (c±1, r±1) kiss cleanly tip-to-tip
- * while diagonal eyelet stems meet at midpoints ((c±0.5)R, (r±0.5)R).
- *
- * 4 authentic stitch densities transition organically from the outer edges:
- *   - dense:  double-stitched shaded core + 4 almond petals + 4 eyelet stems
- *   - medium: 4 almond petals + center diamond + 4 eyelet stems
- *   - sprig:  airy diagonal X-trellis arms tipped with hollow square eyelets
- *   - light:  delicate solitary floating 4-petal Holbein quatrefoil
+ * Calm, textile-native scroll choreography (respects prefers-reduced-motion):
+ *   1. Dense outer lattice glides smoothly upward at 0.16x scroll (wrapped
+ *      seamlessly over 1008px so it never runs out on long pages).
+ *   2. Transitional X-sprigs & inner florets progressively stitch & unstitch
+ *      along a gentle travelling sine wave (stroke-dashoffset + subtle bloom),
+ *      organically reshaping the embroidered silhouette as you scroll.
+ *   3. Detached floating quatrefoils drift at a slower depth parallax (0.08x),
+ *      gently turn a few degrees, and catch a soft Burnished Goldwork glint at
+ *      their center diamond as they bloom.
  * ============================================================================ */
 
 const PITCH = 42;
@@ -223,7 +223,6 @@ interface MotifNode {
 
 // Left edge organic embroidery map (c = 0 is the far left viewport edge)
 const LEFT_MOTIF_NODES: MotifNode[] = [
-  // Top wave — dense edge dissolving into upper open trellis
   { c: 0, r: 0, kind: 'dense' },
   { c: 1, r: 1, kind: 'medium' },
   { c: 2, r: 0, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
@@ -231,7 +230,6 @@ const LEFT_MOTIF_NODES: MotifNode[] = [
   { c: 0, r: 2, kind: 'dense' },
   { c: 2, r: 2, kind: 'medium' },
 
-  // Upper-mid lush cluster swelling gently inward
   { c: 1, r: 3, kind: 'dense' },
   { c: 0, r: 4, kind: 'dense' },
   { c: 2, r: 4, kind: 'dense' },
@@ -246,7 +244,6 @@ const LEFT_MOTIF_NODES: MotifNode[] = [
   { c: 0, r: 8, kind: 'dense' },
   { c: 2, r: 8, kind: 'medium' },
 
-  // Mid airy cove — open diagonal X-stems with tiny square eyelet buds
   { c: 1, r: 9, kind: 'medium' },
   { c: 3, r: 9, kind: 'sprig', arms: ['nw', 'sw', 'se'] },
   { c: 0, r: 10, kind: 'medium' },
@@ -257,7 +254,6 @@ const LEFT_MOTIF_NODES: MotifNode[] = [
   { c: 0, r: 12, kind: 'medium' },
   { c: 2, r: 12, kind: 'sprig', arms: ['nw', 'ne', 'sw'] },
 
-  // Lower-mid sculpted cluster + floating solitary florets
   { c: 1, r: 13, kind: 'dense' },
   { c: 0, r: 14, kind: 'dense' },
   { c: 2, r: 14, kind: 'medium' },
@@ -267,14 +263,13 @@ const LEFT_MOTIF_NODES: MotifNode[] = [
   { c: 2, r: 16, kind: 'medium' },
   { c: 1, r: 17, kind: 'medium' },
   { c: 0, r: 18, kind: 'dense' },
-  { c: 4, r: 18, kind: 'light' }, // floating solitary floret
+  { c: 4, r: 18, kind: 'light' },
 
-  // Bottom rhythmic taper wrapping seamlessly back to row 0
   { c: 2, r: 18, kind: 'sprig', arms: ['nw', 'sw', 'se'] },
   { c: 1, r: 19, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
   { c: 0, r: 20, kind: 'dense' },
   { c: 2, r: 20, kind: 'medium' },
-  { c: 5, r: 21, kind: 'light' }, // distant drifting floret
+  { c: 5, r: 21, kind: 'light' },
   { c: 1, r: 21, kind: 'dense' },
   { c: 0, r: 22, kind: 'dense' },
   { c: 2, r: 22, kind: 'medium' },
@@ -284,7 +279,6 @@ const LEFT_MOTIF_NODES: MotifNode[] = [
 
 // Right edge organic embroidery map (distinct asymmetric composition; c = 0 sits at right viewport edge)
 const RIGHT_MOTIF_NODES: MotifNode[] = [
-  // Top airy diagonal trellis cascading into upper florets
   { c: 0, r: 0, kind: 'dense' },
   { c: 2, r: 0, kind: 'sprig', arms: ['ne', 'se', 'sw'] },
   { c: 1, r: 1, kind: 'dense' },
@@ -299,16 +293,14 @@ const RIGHT_MOTIF_NODES: MotifNode[] = [
   { c: 0, r: 6, kind: 'dense' },
   { c: 2, r: 6, kind: 'sprig', arms: ['ne', 'nw', 'se'] },
 
-  // Open mid-upper linen pause with drifting solitary florets
   { c: 1, r: 7, kind: 'medium' },
   { c: 0, r: 8, kind: 'medium' },
-  { c: 5, r: 8, kind: 'light' }, // poetic floating quatrefoil
+  { c: 5, r: 8, kind: 'light' },
   { c: 1, r: 9, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
   { c: 3, r: 9, kind: 'light' },
   { c: 0, r: 10, kind: 'dense' },
   { c: 2, r: 10, kind: 'medium' },
 
-  // Sweeping lower-right Elizabethan flourish (rich shaded mass tapering diagonally)
   { c: 1, r: 11, kind: 'dense' },
   { c: 3, r: 11, kind: 'medium' },
   { c: 0, r: 12, kind: 'dense' },
@@ -327,7 +319,6 @@ const RIGHT_MOTIF_NODES: MotifNode[] = [
   { c: 1, r: 17, kind: 'dense' },
   { c: 3, r: 17, kind: 'medium' },
 
-  // Lower airy X-trellis taper back into row 0
   { c: 0, r: 18, kind: 'dense' },
   { c: 2, r: 18, kind: 'sprig', arms: ['nw', 'ne', 'sw', 'se'] },
   { c: 4, r: 18, kind: 'sprig', arms: ['ne', 'se', 'nw'] },
@@ -342,21 +333,16 @@ const RIGHT_MOTIF_NODES: MotifNode[] = [
   { c: 1, r: 23, kind: 'dense' },
 ];
 
-// Reusable counted-thread Holbein almond quatrefoil path (radius 41px around origin)
 const QUATREFOIL_PETALS = [
-  // Center tiny diamond
   'M 0 -7 L 7 0 L 0 7 L -7 0 Z',
-  // North almond petal (counted-thread octagonal profile)
   'M 0 -7 L -13.5 -17.5 L -13.5 -28.5 L 0 -40.5 L 13.5 -28.5 L 13.5 -17.5 Z',
-  // South almond petal
   'M 0 7 L 13.5 17.5 L 13.5 28.5 L 0 40.5 L -13.5 28.5 L -13.5 17.5 Z',
-  // West almond petal
   'M -7 0 L -17.5 -13.5 L -28.5 -13.5 L -40.5 0 L -28.5 13.5 L -17.5 13.5 Z',
-  // East almond petal
   'M 7 0 L 17.5 -13.5 L 28.5 -13.5 L 40.5 0 L 28.5 13.5 L 17.5 13.5 Z',
 ].join(' ');
 
-// Inner nested diamond + diagonal cross-lattice accents for dense Elizabethan shading
+const CENTER_DIAMOND = 'M 0 -7 L 7 0 L 0 7 L -7 0 Z';
+
 const DENSE_SHADING_PATH = [
   'M 0 -12.5 L 12.5 0 L 0 12.5 L -12.5 0 Z',
   'M 0 -4.5 L 4.5 0 L 0 4.5 L -4.5 0 Z',
@@ -371,131 +357,252 @@ const ARM_VECTORS: Record<ArmDir, { dx: number; dy: number }> = {
   se: { dx: 1, dy: 1 },
 };
 
-function renderMotifNode(node: MotifNode, side: 'left' | 'right', rowOffset = 0) {
-  const row = node.r + rowOffset;
-  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
-  const cy = row * PITCH;
-  const key = `${side}-${node.c}-${node.r}-${rowOffset}`;
-
-  const renderArm = (dir: ArmDir, startDist: number, strokeW: number) => {
+function renderArmPaths(dirs: ArmDir[], startDist: number): string {
+  const parts: string[] = [];
+  for (const dir of dirs) {
     const { dx, dy } = ARM_VECTORS[dir];
-    const ex = dx * (PITCH / 2); // ±21
+    const ex = dx * (PITCH / 2);
     const ey = dy * (PITCH / 2);
     const sx = dx * startDist;
     const sy = dy * startDist;
-    const lineEndX = dx * (PITCH / 2 - 3.2);
-    const lineEndY = dy * (PITCH / 2 - 3.2);
-    return (
-      <g key={dir}>
-        <line x1={sx} y1={sy} x2={lineEndX} y2={lineEndY} strokeWidth={strokeW} />
-        <rect x={ex - 3.2} y={ey - 3.2} width={6.4} height={6.4} strokeWidth={strokeW} />
-      </g>
-    );
-  };
+    const lx = dx * (PITCH / 2 - 3.2);
+    const ly = dy * (PITCH / 2 - 3.2);
+    parts.push(`M ${sx} ${sy} L ${lx} ${ly}`);
+    parts.push(`M ${ex - 3.2} ${ey - 3.2} h 6.4 v 6.4 h -6.4 Z`);
+  }
+  return parts.join(' ');
+}
 
-  if (node.kind === 'light') {
+function renderStaticEdgeNode(node: MotifNode, side: 'left' | 'right', tileOffset: number) {
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = node.r * PITCH + tileOffset * TILE_H;
+  const key = `${side}-base-${node.c}-${node.r}-${tileOffset}`;
+
+  if (node.kind === 'dense') {
     return (
-      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.68}>
-        <path d={QUATREFOIL_PETALS} strokeWidth={1.55} />
+      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.94}>
+        <path d={QUATREFOIL_PETALS} strokeWidth={3.6} opacity={0.14} />
+        <path d={QUATREFOIL_PETALS} strokeWidth={1.95} />
+        <path d={DENSE_SHADING_PATH} strokeWidth={1.65} stroke="var(--motif-ink-deep)" />
+        <path d="M -9 -9 L 9 9 M 9 -9 L -9 9" strokeWidth={2.7} stroke="var(--motif-ink-deep)" />
+        <path d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 5)} strokeWidth={1.65} />
       </g>
     );
   }
 
-  if (node.kind === 'sprig') {
-    const dirs = node.arms ?? (['nw', 'ne', 'sw', 'se'] as ArmDir[]);
-    return (
-      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.76}>
-        {dirs.map((d) => renderArm(d, 0, 1.55))}
-      </g>
-    );
-  }
-
-  if (node.kind === 'medium') {
-    const dirs: ArmDir[] = ['nw', 'ne', 'sw', 'se'];
-    return (
-      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.84}>
-        <path d={QUATREFOIL_PETALS} strokeWidth={1.7} />
-        {dirs.map((d) => renderArm(d, 5, 1.5))}
-      </g>
-    );
-  }
-
-  // 'dense' — double-threaded Elizabethan shaded core
-  const dirs: ArmDir[] = ['nw', 'ne', 'sw', 'se'];
+  // 'medium' node on outer/mid band
+  const phase = ((node.r * 0.42 + node.c * 0.9 + (side === 'right' ? 1.7 : 0)) % 6.28).toFixed(2);
+  const isInner = node.c >= 2;
   return (
-    <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.94}>
-      {/* Soft raised thread shadow halo mimicking twisted silk on linen */}
-      <path d={QUATREFOIL_PETALS} strokeWidth={3.6} opacity={0.14} />
-      <path d={QUATREFOIL_PETALS} strokeWidth={1.95} />
-      <path d={DENSE_SHADING_PATH} strokeWidth={1.65} stroke="var(--motif-ink-deep)" />
-      <path d="M -9 -9 L 9 9 M 9 -9 L -9 9" strokeWidth={2.7} stroke="var(--motif-ink-deep)" />
-      {dirs.map((d) => renderArm(d, 5, 1.65))}
+    <g
+      key={key}
+      transform={`translate(${cx} ${cy})`}
+      data-bw-kind={isInner ? 'fringe' : undefined}
+      data-bw-phase={isInner ? phase : undefined}
+      opacity={0.84}
+    >
+      <path d={QUATREFOIL_PETALS} strokeWidth={1.7} pathLength={1} />
+      <path d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 5)} strokeWidth={1.5} />
     </g>
   );
 }
 
-function renderWrappedNodes(nodes: MotifNode[], side: 'left' | 'right') {
-  const rendered: ReactNode[] = [];
-  for (const node of nodes) {
-    rendered.push(renderMotifNode(node, side, 0));
-    // Wrap boundary rows so the 1008px pattern repeats seamlessly without clipped petals
-    if (node.r <= 1) {
-      rendered.push(renderMotifNode(node, side, TILE_ROWS));
-    }
-    if (node.r >= TILE_ROWS - 2) {
-      rendered.push(renderMotifNode(node, side, -TILE_ROWS));
-    }
-  }
-  return rendered;
+function renderSprigNode(node: MotifNode, side: 'left' | 'right', tileOffset: number) {
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = node.r * PITCH + tileOffset * TILE_H;
+  const key = `${side}-sprig-${node.c}-${node.r}-${tileOffset}`;
+  const dirs = node.arms ?? (['nw', 'ne', 'sw', 'se'] as ArmDir[]);
+  const phase = ((node.r * 0.55 + node.c * 1.1 + (side === 'right' ? 2.1 : 0)) % 6.28).toFixed(2);
+
+  return (
+    <g
+      key={key}
+      transform={`translate(${cx} ${cy})`}
+      data-bw-kind="sprig"
+      data-bw-phase={phase}
+      opacity={0.76}
+    >
+      <path
+        d={renderArmPaths(dirs, 0)}
+        strokeWidth={1.55}
+        pathLength={1}
+        strokeDasharray="1"
+        strokeDashoffset="0"
+      />
+    </g>
+  );
+}
+
+function renderFloatingFloret(node: MotifNode, side: 'left' | 'right', tileOffset: number) {
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = node.r * PITCH + tileOffset * TILE_H;
+  const key = `${side}-float-${node.c}-${node.r}-${tileOffset}`;
+  const phase = ((node.r * 0.48 + node.c * 1.35 + (side === 'right' ? 1.4 : 0)) % 6.28).toFixed(2);
+
+  return (
+    <g key={key} transform={`translate(${cx} ${cy})`}>
+      <g
+        data-bw-kind="floret"
+        data-bw-phase={phase}
+        opacity={0.72}
+      >
+        <path
+          data-bw-petals="1"
+          d={QUATREFOIL_PETALS}
+          strokeWidth={1.55}
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset="0"
+        />
+        <path
+          data-bw-gold="1"
+          d={CENTER_DIAMOND}
+          stroke="var(--chart-gold)"
+          fill="var(--chart-gold)"
+          fillOpacity={0.18}
+          strokeWidth={1.35}
+          opacity={0}
+        />
+      </g>
+    </g>
+  );
+}
+
+function SideTapestry({
+  side,
+  nodes,
+  svgRef,
+}: {
+  side: 'left' | 'right';
+  nodes: MotifNode[];
+  svgRef: React.RefObject<SVGSVGElement | null>;
+}) {
+  const baseNodes = nodes.filter((n) => n.kind === 'dense' || n.kind === 'medium');
+  const sprigNodes = nodes.filter((n) => n.kind === 'sprig');
+  const floatNodes = nodes.filter((n) => n.kind === 'light');
+  const tileOffsets = [0, 1];
+
+  return (
+    <svg
+      ref={svgRef}
+      className="bw-side-svg"
+      viewBox={`0 0 ${TILE_W} ${TILE_H}`}
+      preserveAspectRatio={side === 'left' ? 'xMinYMin slice' : 'xMaxYMin slice'}
+    >
+      <g fill="none" stroke="var(--motif-ink)" strokeLinecap="round" strokeLinejoin="round">
+        {/* Layer 1: Dense & medium lattice gliding at calm 0.16x scroll */}
+        <g data-bw-layer="base" className="bw-scroll-layer">
+          {tileOffsets.flatMap((t) => baseNodes.map((n) => renderStaticEdgeNode(n, side, t)))}
+          {tileOffsets.flatMap((t) => sprigNodes.map((n) => renderSprigNode(n, side, t)))}
+        </g>
+
+        {/* Layer 2: Floating solitary florets drifting at slower 0.09x depth parallax */}
+        <g data-bw-layer="float" className="bw-scroll-layer">
+          {tileOffsets.flatMap((t) => floatNodes.map((n) => renderFloatingFloret(n, side, t)))}
+        </g>
+      </g>
+    </svg>
+  );
 }
 
 export function BlackworkSideMotifs() {
+  const leftSvgRef = useRef<SVGSVGElement | null>(null);
+  const rightSvgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let rafId: number | null = null;
+
+    const updateMotifs = () => {
+      rafId = null;
+      const y = window.scrollY || 0;
+      const wave = y * 0.0042;
+      const baseShift = -((y * 0.16) % TILE_H);
+      const floatShift = -((y * 0.09) % TILE_H);
+
+      const svgs = [leftSvgRef.current, rightSvgRef.current];
+      for (const svg of svgs) {
+        if (!svg) continue;
+
+        const baseLayer = svg.querySelector<SVGGElement>('[data-bw-layer="base"]');
+        const floatLayer = svg.querySelector<SVGGElement>('[data-bw-layer="float"]');
+        if (baseLayer) baseLayer.setAttribute('transform', `translate(0 ${baseShift.toFixed(1)})`);
+        if (floatLayer) floatLayer.setAttribute('transform', `translate(0 ${floatShift.toFixed(1)})`);
+
+        // Gently breathe inner medium florets so the border silhouette undulates organically
+        const fringes = svg.querySelectorAll<SVGGElement>('[data-bw-kind="fringe"]');
+        fringes.forEach((el) => {
+          const ph = Number(el.dataset.bwPhase || 0);
+          const s = (Math.sin(wave * 0.85 + ph) + 1) * 0.5; // 0..1
+          el.setAttribute('opacity', (0.58 + s * 0.34).toFixed(2));
+        });
+
+        // Progressively stitch & unstitch diagonal X-sprigs as you scroll
+        const sprigs = svg.querySelectorAll<SVGGElement>('[data-bw-kind="sprig"]');
+        sprigs.forEach((el) => {
+          const ph = Number(el.dataset.bwPhase || 0);
+          const s = (Math.sin(wave * 1.15 + ph) + 1) * 0.5; // 0..1
+          const draw = 0.25 + s * 0.75; // always at least 25% stitched, blooming to 100%
+          const path = el.querySelector<SVGPathElement>('path');
+          if (path) {
+            path.style.strokeDashoffset = (1 - draw).toFixed(3);
+          }
+          el.setAttribute('opacity', (0.38 + s * 0.46).toFixed(2));
+        });
+
+        // Floating florets: subtle bloom, slow 7° micro-turn, and Burnished Goldwork glint at peak
+        const florets = svg.querySelectorAll<SVGGElement>('[data-bw-kind="floret"]');
+        florets.forEach((el) => {
+          const ph = Number(el.dataset.bwPhase || 0);
+          const raw = Math.sin(wave * 0.95 + ph); // -1..1
+          const s = (raw + 1) * 0.5; // 0..1
+          const rot = raw * 7.5;
+          const scale = 0.9 + s * 0.14;
+          el.setAttribute('transform', `rotate(${rot.toFixed(2)}) scale(${scale.toFixed(3)})`);
+          el.setAttribute('opacity', (0.42 + s * 0.44).toFixed(2));
+
+          const petals = el.querySelector<SVGPathElement>('[data-bw-petals="1"]');
+          if (petals) {
+            const draw = 0.38 + s * 0.62;
+            petals.style.strokeDashoffset = (1 - draw).toFixed(3);
+          }
+
+          const gold = el.querySelector<SVGPathElement>('[data-bw-gold="1"]');
+          if (gold) {
+            const glint = Math.max(0, (s - 0.62) / 0.38);
+            gold.setAttribute('opacity', (glint * 0.85).toFixed(2));
+          }
+        });
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateMotifs);
+      }
+    };
+
+    updateMotifs();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <div className="bw-side-motifs" aria-hidden="true">
       <div className="bw-side-motif bw-side-left">
-        <svg className="bw-side-svg" width="100%" height="100%" preserveAspectRatio="none">
-          <defs>
-            <pattern
-              id="bw-left-embroidery"
-              patternUnits="userSpaceOnUse"
-              width={TILE_W}
-              height={TILE_H}
-            >
-              <g
-                fill="none"
-                stroke="var(--motif-ink)"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                {renderWrappedNodes(LEFT_MOTIF_NODES, 'left')}
-              </g>
-            </pattern>
-          </defs>
-          <rect x="0" y="0" width="100%" height="100%" fill="url(#bw-left-embroidery)" />
-        </svg>
+        <SideTapestry side="left" nodes={LEFT_MOTIF_NODES} svgRef={leftSvgRef} />
       </div>
 
       <div className="bw-side-motif bw-side-right">
-        <svg className="bw-side-svg" width="100%" height="100%" preserveAspectRatio="none">
-          <defs>
-            <pattern
-              id="bw-right-embroidery"
-              patternUnits="userSpaceOnUse"
-              width={TILE_W}
-              height={TILE_H}
-            >
-              <g
-                fill="none"
-                stroke="var(--motif-ink)"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                {renderWrappedNodes(RIGHT_MOTIF_NODES, 'right')}
-              </g>
-            </pattern>
-          </defs>
-          <rect x="0" y="0" width="100%" height="100%" fill="url(#bw-right-embroidery)" />
-        </svg>
+        <SideTapestry side="right" nodes={RIGHT_MOTIF_NODES} svgRef={rightSvgRef} />
       </div>
     </div>
   );
