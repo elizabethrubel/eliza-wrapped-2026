@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Calendar, ExternalLink, Globe2, Landmark, Plane, Sparkles, Ticket } from 'lucide-react';
 import type { MuseumVisit, Wrapped2026Data } from '../types';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface Props {
   data: Wrapped2026Data;
@@ -493,7 +494,7 @@ export function TravelEventsView({ data }: Props) {
                       }}
                     >
                       <img
-                        src={visit.image}
+                        src={resolveAssetUrl(visit.image)}
                         alt={visit.hasExhibit ? `${visit.museum} — ${visit.exhibit}` : visit.museum}
                         loading="lazy"
                         style={{

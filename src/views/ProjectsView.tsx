@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Camera, ChevronLeft, ChevronRight, Code2, ExternalLink, Images, Scissors, Sparkles, X } from 'lucide-react';
 import type { ProjectItem, Wrapped2026Data } from '../types';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface Props {
   data: Wrapped2026Data;
@@ -60,7 +61,8 @@ function ProjectArtFrame({
 }) {
   const analog = isAnalogProject(proj);
   const hasGallery = Boolean(proj.gallery && proj.gallery.photos.length > 0);
-  const coverSrc = proj.gallery?.cover || proj.image;
+  const rawCoverSrc = proj.gallery?.cover || proj.image;
+  const coverSrc = rawCoverSrc ? resolveAssetUrl(rawCoverSrc) : undefined;
 
   if (coverSrc) {
     return (
@@ -207,12 +209,17 @@ export function ProjectsView({ data }: Props) {
 
   const activePhotos = useMemo(() => {
     if (!activeGalleryProj) return [];
-    if (activeGalleryProj.gallery?.photos?.length) return activeGalleryProj.gallery.photos;
+    if (activeGalleryProj.gallery?.photos?.length) {
+      return activeGalleryProj.gallery.photos.map((photo) => ({
+        ...photo,
+        src: resolveAssetUrl(photo.src),
+      }));
+    }
     if (activeGalleryProj.image) {
       return [
         {
           step: 1,
-          src: activeGalleryProj.image,
+          src: resolveAssetUrl(activeGalleryProj.image),
           takenAt: '',
           dateShort: activeGalleryProj.date,
           dateLabel: activeGalleryProj.date,
