@@ -75,7 +75,7 @@ export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) 
       view: 'books',
       title: 'Books',
       color: 'var(--chart-blue)',
-      story: `Hit ${data.books.ytdCount}/${data.books.goal} and ${data.books.totalPages.toLocaleString()} pages—a new personal record anchored by Robin Hobb.`,
+      story: `Finished ${data.books.ytdCount} books (${data.books.totalPages.toLocaleString()} pages)—reading 364 of 365 days and setting a 6-year page record.`,
       stat: `${data.books.ytdCount} read`,
     },
     {

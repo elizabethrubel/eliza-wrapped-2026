@@ -86,23 +86,40 @@ def parse_goodreads_csv(csv_path: Path, year: int = 2026) -> list[dict[str, Any]
 
 
 def parse_books_tab(rows: list[list[Any]]) -> list[dict[str, Any]]:
+    header = [str(c).strip().lower() for c in (rows[4] if len(rows) > 4 else [])]
+    has_started = any("started" in h for h in header)
     books: list[dict[str, Any]] = []
     for row in rows[5:]:
         title = str(cell(row, 0)).strip()
         if not title:
             continue
-        books.append({
-            "title": title,
-            "author": str(cell(row, 1)).strip(),
-            "myRating": to_num(cell(row, 2)),
-            "avgRating": to_num(cell(row, 3)) or 0,
-            "dateRead": str(cell(row, 4)).strip(),
-            "pages": int(to_num(cell(row, 5)) or 0),
-            "type": str(cell(row, 6)).strip() or "Fiction",
-            "genre": str(cell(row, 7)).strip() or "General",
-            "series": str(cell(row, 8)).strip().lower() in ("yes", "true", "1"),
-            "publishedYear": int(to_num(cell(row, 9)) or 0),
-        })
+        if has_started:
+            books.append({
+                "title": title,
+                "author": str(cell(row, 1)).strip(),
+                "myRating": to_num(cell(row, 2)),
+                "avgRating": to_num(cell(row, 3)) or 0,
+                "dateStarted": str(cell(row, 4)).strip(),
+                "dateRead": str(cell(row, 5)).strip(),
+                "pages": int(to_num(cell(row, 6)) or 0),
+                "type": str(cell(row, 7)).strip() or "Fiction",
+                "genre": str(cell(row, 8)).strip() or "General",
+                "series": str(cell(row, 9)).strip().lower() in ("yes", "true", "1"),
+                "publishedYear": int(to_num(cell(row, 10)) or 0),
+            })
+        else:
+            books.append({
+                "title": title,
+                "author": str(cell(row, 1)).strip(),
+                "myRating": to_num(cell(row, 2)),
+                "avgRating": to_num(cell(row, 3)) or 0,
+                "dateRead": str(cell(row, 4)).strip(),
+                "pages": int(to_num(cell(row, 5)) or 0),
+                "type": str(cell(row, 6)).strip() or "Fiction",
+                "genre": str(cell(row, 7)).strip() or "General",
+                "series": str(cell(row, 8)).strip().lower() in ("yes", "true", "1"),
+                "publishedYear": int(to_num(cell(row, 9)) or 0),
+            })
     return books
 
 

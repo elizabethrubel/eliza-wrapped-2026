@@ -19,6 +19,7 @@ export interface BookItem {
   author: string;
   myRating: number | null;
   avgRating: number;
+  dateStarted?: string;
   dateRead: string;
   pages: number;
   type: string;
@@ -130,7 +131,7 @@ export interface Wrapped2026Data {
     ytdCount: number;
     csvLoaded: boolean;
     totalPages: number;
-    yearlyComparison: { year: number; books: number; pages: number; inProgress?: boolean }[];
+    yearlyComparison: { year: number; books: number; pages: number; avgPages?: number; inProgress?: boolean }[];
     carelessPeopleBridge: {
       title: string;
       author: string;

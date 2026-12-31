@@ -42,7 +42,7 @@ const CHAPTER_INSIGHTS: Record<Exclude<ViewId, 'overview'>, string> = {
   moments: 'Summer peaked with Ghent in June and 16 days abroad in August, while 33 offline moments filled the year in between.',
   projects: 'Making came in creative bursts—spring web apps & the Belgium murder mystery, then autumn embroidery & Odin’s cape.',
   mentorship: '89 sessions across the year—peaking at 15 in May and 15 in October around a deliberate Jul–Sep summer pause.',
-  books: 'Steady all year and peaking at 7 books in June—finishing 50/50 and beating 2025’s page record by over 2,100 pages.',
+  books: 'Finished 53 books (24,635 pages) with a book open 364 of 365 days—peaking at 7 books in June and ~90 pages/day in July.',
   media: 'Intentional deep-watches climbed through autumn, spiking with dog-training & home searches once Odin arrived.',
 };
 
