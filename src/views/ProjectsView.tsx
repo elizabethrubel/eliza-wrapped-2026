@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
+import {
+  BlackworkDivider,
+  BlackworkFrameCorners,
+  BlackworkPageHeader,
+  BlackworkStar,
+} from '../components/BlackworkOrnaments';
 import type { ProjectItem, Wrapped2026Data } from '../types';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
@@ -132,42 +138,43 @@ export function ProjectsView({ data }: Props) {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Projects &amp; Crafts</h1>
-        <p className="page-meta">
-          {data.projects.length} total · {analogCount} analog · {digitalCount} digital
-        </p>
-      </div>
+      <BlackworkPageHeader
+        title="Projects & Crafts"
+        meta={`${data.projects.length} total · ${analogCount} analog · ${digitalCount} digital`}
+      />
 
       <section className="bare-section bare-section-first">
         <div className="section-bar">
           <div>
-            <h2 className="block-title">2026 Making Timeline</h2>
+            <h2 className="block-title">
+              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+              2026 Making Timeline
+            </h2>
             <p className="block-sub">
               {hoveredObj
                 ? `${hoveredObj.proj.name} (${hoveredObj.proj.gallery?.dateRangeLabel ?? hoveredObj.proj.date})`
                 : 'Hover a dot to inspect · Click to view gallery'}
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '1rem', fontSize: '0.76rem', color: 'var(--ink-secondary)' }}>
-            <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#1d6fd6', marginRight: 5 }} />Digital ({digitalCount})</span>
-            <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#e05a2b', marginRight: 5 }} />Analog ({analogCount})</span>
+          <div style={{ display: 'flex', gap: '1rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+            <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--chart-blue)', marginRight: 5 }} />Digital ({digitalCount})</span>
+            <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--chart-orange)', marginRight: 5 }} />Analog ({analogCount})</span>
           </div>
         </div>
 
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <svg viewBox="0 0 760 206" style={{ width: '100%', height: 'auto', minWidth: 540, display: 'block' }} role="img" aria-label="2026 Digital vs Analog making timeline">
-            <line x1={82} x2={736} y1={78} y2={78} stroke="#1d6fd6" strokeOpacity="0.35" strokeWidth="1.8" />
-            <line x1={82} x2={736} y1={148} y2={148} stroke="#e05a2b" strokeOpacity="0.35" strokeWidth="1.8" />
-            <text x={72} y={82} textAnchor="end" fontSize="11.5" fontWeight="700" fill="#000000">Digital</text>
-            <text x={72} y={152} textAnchor="end" fontSize="11.5" fontWeight="700" fill="#000000">Analog</text>
+            <line x1={82} x2={736} y1={78} y2={78} stroke="var(--chart-blue)" strokeOpacity="0.35" strokeWidth="1.8" />
+            <line x1={82} x2={736} y1={148} y2={148} stroke="var(--chart-orange)" strokeOpacity="0.35" strokeWidth="1.8" />
+            <text x={72} y={82} textAnchor="end" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">Digital</text>
+            <text x={72} y={152} textAnchor="end" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">Analog</text>
 
             {MONTHS.map((m, idx) => {
               const x = 96 + (idx / 11) * 628;
               return (
                 <g key={m}>
-                  <line x1={x} x2={x} y1={22} y2={176} stroke="#e5e5e5" strokeDasharray="2 4" />
-                  <text x={x} y={194} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#767676">{m}</text>
+                  <line x1={x} x2={x} y1={22} y2={176} stroke="var(--grid-line)" strokeDasharray="2 4" />
+                  <text x={x} y={194} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink-muted)">{m}</text>
                 </g>
               );
             })}
@@ -177,7 +184,7 @@ export function ProjectsView({ data }: Props) {
               const baseY = analog ? 148 : 78;
               const cy = baseY - stack * 18;
               const isHov = hoveredTimeline === proj.name;
-              const col = analog ? '#e05a2b' : '#1d6fd6';
+              const col = analog ? 'var(--chart-orange)' : 'var(--chart-blue)';
               return (
                 <g
                   key={proj.name}
@@ -186,7 +193,7 @@ export function ProjectsView({ data }: Props) {
                   onMouseLeave={() => setHoveredTimeline(null)}
                   onClick={() => (proj.gallery || proj.image) && openGallery(proj)}
                 >
-                  <circle cx={x} cy={cy} r={isHov ? 9 : 6.5} fill={col} stroke="#ffffff" strokeWidth="1.8" />
+                  <circle cx={x} cy={cy} r={isHov ? 9 : 6.5} fill={col} stroke="var(--chart-halo)" strokeWidth="1.8" />
                 </g>
               );
             })}
@@ -194,9 +201,14 @@ export function ProjectsView({ data }: Props) {
         </div>
       </section>
 
+      <BlackworkDivider variant="band" />
+
       <section className="bare-section">
         <div className="section-bar">
-          <h2 className="block-title">Index ({filtered.length})</h2>
+          <h2 className="block-title">
+            <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+            Index ({filtered.length})
+          </h2>
           <div className="control-group">
             <button className={`toggle-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>
               All ({data.projects.length})
@@ -221,7 +233,7 @@ export function ProjectsView({ data }: Props) {
             const rawCoverSrc = proj.gallery?.cover || proj.image;
             const coverSrc = rawCoverSrc ? resolveAssetUrl(rawCoverSrc) : undefined;
             return (
-              <article key={proj.name} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', paddingBottom: '1.25rem', borderBottom: '1px solid var(--border-subtle)' }}>
+              <article key={proj.name} style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', paddingBottom: '1.25rem', borderBottom: '1px solid var(--border-subtle)' }}>
                 {coverSrc && (
                   <div
                     role="button"
@@ -237,7 +249,7 @@ export function ProjectsView({ data }: Props) {
                       aspectRatio: '1 / 1',
                       overflow: 'hidden',
                       border: '1px solid var(--border-subtle)',
-                      background: '#f4f4f4',
+                      background: 'var(--bg-subtle)',
                       cursor: 'pointer',
                     }}
                   >
@@ -250,13 +262,13 @@ export function ProjectsView({ data }: Props) {
                   </div>
                 )}
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-                  <span>{proj.category}{proj.status.toUpperCase() === 'WIP' ? ' · WIP' : ''}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                  <span style={{ fontStyle: 'italic' }}>{proj.category}{proj.status.toUpperCase() === 'WIP' ? ' · WIP' : ''}</span>
                   <span className="mono">{proj.gallery?.dateRangeLabel ?? proj.date}</span>
                 </div>
 
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: 0, lineHeight: 1.25 }}>{proj.name}</h3>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>{proj.notes}</p>
+                <h3 style={{ fontSize: '1.12rem', fontWeight: 700, margin: 0, lineHeight: 1.2 }}>{proj.name}</h3>
+                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--ink-secondary)' }}>{proj.notes}</p>
 
                 <div style={{ marginTop: 'auto', paddingTop: '0.35rem', display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
                   {proj.gallery && (
@@ -283,10 +295,11 @@ export function ProjectsView({ data }: Props) {
       {activeGalleryProj && currentPhoto && (
         <div className="modal-backdrop" onClick={closeGallery} style={{ zIndex: 80 }}>
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <BlackworkFrameCorners />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '0.75rem' }}>
               <div>
-                <h2 style={{ fontSize: '1.1rem', margin: 0 }}>{activeGalleryProj.name}</h2>
-                <p style={{ margin: '0.15rem 0 0', fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                <h2 style={{ fontSize: '1.25rem', margin: 0 }}>{activeGalleryProj.name}</h2>
+                <p style={{ margin: '0.15rem 0 0', fontSize: '0.86rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
                   {currentPhoto.dateLabel} · {stepIdx + 1} / {activePhotos.length}
                 </p>
               </div>
@@ -298,7 +311,7 @@ export function ProjectsView({ data }: Props) {
             <div
               style={{
                 position: 'relative',
-                background: '#f4f4f4',
+                background: 'var(--bg-subtle)',
                 border: '1px solid var(--border-subtle)',
                 display: 'flex',
                 alignItems: 'center',
@@ -329,7 +342,7 @@ export function ProjectsView({ data }: Props) {
                   onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
                   aria-label="Previous photo"
                   className="toggle-btn"
-                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', padding: '0.45rem' }}
+                  style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', padding: '0.45rem', background: 'var(--bg-paper)' }}
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -339,7 +352,7 @@ export function ProjectsView({ data }: Props) {
                   onClick={() => setStepIdx((i) => Math.min(activePhotos.length - 1, i + 1))}
                   aria-label="Next photo"
                   className="toggle-btn"
-                  style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', padding: '0.45rem' }}
+                  style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', padding: '0.45rem', background: 'var(--bg-paper)' }}
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -356,12 +369,12 @@ export function ProjectsView({ data }: Props) {
                       onClick={() => setStepIdx(idx)}
                       style={{
                         padding: 0,
-                        border: isCur ? '2px solid #000000' : '1px solid var(--border-subtle)',
+                        border: isCur ? '2px solid var(--embroidery)' : '1px solid var(--border-subtle)',
                         flexShrink: 0,
                         width: 60,
                         height: 60,
                         opacity: isCur ? 1 : 0.55,
-                        background: '#f4f4f4',
+                        background: 'var(--bg-subtle)',
                       }}
                       title={ph.dateLabel}
                     >

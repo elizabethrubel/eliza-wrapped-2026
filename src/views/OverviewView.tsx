@@ -1,3 +1,4 @@
+import { BlackworkDivider, BlackworkPageHeader } from '../components/BlackworkOrnaments';
 import { YearPulseChart } from '../components/YearPulseChart';
 import type { ViewId, Wrapped2026Data } from '../types';
 
@@ -18,10 +19,7 @@ export function OverviewView({ data, onNavigate }: Props) {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">{data.meta.theme}</h1>
-        <p className="page-meta">2026</p>
-      </div>
+      <BlackworkPageHeader title={data.meta.theme} meta="2026" />
 
       <section className="kpi-strip" aria-label="2026 Key Numbers">
         <button id="tile-mentorship" className="kpi-cell" onClick={() => onNavigate('mentorship')}>
@@ -76,6 +74,8 @@ export function OverviewView({ data, onNavigate }: Props) {
           </span>
         </button>
       </section>
+
+      <BlackworkDivider variant="floret" />
 
       <YearPulseChart data={data} />
     </div>

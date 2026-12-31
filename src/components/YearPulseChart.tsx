@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BlackworkStar } from './BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
 interface Props {
@@ -86,7 +87,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Books',
         data: booksByMonth,
         max: Math.max(...booksByMonth, 8),
-        color: '#1d6fd6',
+        color: 'var(--chart-blue)',
         format: (v) => `${v}`,
       },
       {
@@ -94,7 +95,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Mentorship',
         data: MENTORSHIP_MONTHLY,
         max: Math.max(...MENTORSHIP_MONTHLY, 18),
-        color: '#d99200',
+        color: 'var(--chart-amber)',
         format: (v) => `${v}`,
       },
       {
@@ -102,7 +103,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Travel Days',
         data: travelByMonth,
         max: Math.max(...travelByMonth, 16),
-        color: '#119c6b',
+        color: 'var(--chart-green)',
         format: (v) => `${v}d`,
       },
       {
@@ -110,7 +111,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Offline',
         data: eventsByMonth,
         max: Math.max(...eventsByMonth, 8),
-        color: '#7c3aed',
+        color: 'var(--chart-violet)',
         format: (v) => `${v}`,
       },
     ];
@@ -121,7 +122,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Museums',
         data: museumsByMonth,
         max: Math.max(...museumsByMonth, 8),
-        color: '#d6336c',
+        color: 'var(--chart-rose)',
         format: (v) => `${v}`,
       });
     }
@@ -132,7 +133,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Photos',
         data: photosByMonth,
         max: Math.max(...photosByMonth, 950),
-        color: '#e05a2b',
+        color: 'var(--chart-orange)',
         format: (v) => v.toLocaleString(),
       });
     }
@@ -143,7 +144,7 @@ export function YearPulseChart({ data }: Props) {
         label: 'Steps/day',
         data: stepsByMonth,
         max: Math.max(...stepsByMonth, 9500),
-        color: '#0d9488',
+        color: 'var(--chart-teal)',
         format: (v) => (v > 0 ? v.toLocaleString() : '—'),
       });
     }
@@ -156,10 +157,10 @@ export function YearPulseChart({ data }: Props) {
   };
 
   const W = 860;
-  const H = 328;
+  const H = 332;
   const PL = 52;
   const PR = 52;
-  const PT = 62;
+  const PT = 64;
   const PB = 38;
   const cw = W - PL - PR;
   const ch = H - PT - PB;
@@ -171,7 +172,10 @@ export function YearPulseChart({ data }: Props) {
   return (
     <section className="bare-section bare-section-first">
       <div className="section-bar">
-        <h2 className="block-title">2026 Monthly Rhythm</h2>
+        <h2 className="block-title">
+          <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+          2026 Monthly Rhythm
+        </h2>
 
         <div className="control-group">
           {seriesDefs.map((s) => {
@@ -208,19 +212,19 @@ export function YearPulseChart({ data }: Props) {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '0.75rem',
-          paddingBottom: '0.65rem',
+          paddingBottom: '0.6rem',
           marginBottom: '0.5rem',
           borderBottom: '1px solid var(--border-subtle)',
-          fontSize: '0.78rem',
+          fontSize: '0.88rem',
           color: 'var(--ink-secondary)',
         }}
       >
         {hoveredMonth != null ? (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-              <strong style={{ color: '#000000' }}>{MONTHS[hoveredMonth]} 2026</strong>
+              <strong style={{ color: 'var(--ink-primary)' }}>{MONTHS[hoveredMonth]} 2026</strong>
               {activeMilestone && (
-                <span>
+                <span style={{ fontStyle: 'italic' }}>
                   {activeMilestone.label} — {activeMilestone.sub}
                 </span>
               )}
@@ -232,13 +236,13 @@ export function YearPulseChart({ data }: Props) {
                   <span key={s.key} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                     <span style={{ width: 7, height: 7, borderRadius: '50%', background: s.color }} />
                     <span>{s.label}:</span>
-                    <strong style={{ color: '#000000' }}>{s.format(s.data[hoveredMonth])}</strong>
+                    <strong style={{ color: 'var(--ink-primary)' }}>{s.format(s.data[hoveredMonth])}</strong>
                   </span>
                 ))}
             </div>
           </>
         ) : (
-          <span style={{ color: 'var(--ink-muted)' }}>
+          <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
             Hover any month to inspect exact counts across active streams.
           </span>
         )}
@@ -258,7 +262,7 @@ export function YearPulseChart({ data }: Props) {
               y={PT - 6}
               width={colW}
               height={ch + 12}
-              fill="#f4f4f4"
+              fill="var(--bg-subtle)"
             />
           )}
 
@@ -272,16 +276,16 @@ export function YearPulseChart({ data }: Props) {
                   y1={PT}
                   x2={x}
                   y2={H - PB}
-                  stroke={isHov ? '#000000' : '#e5e5e5'}
+                  stroke={isHov ? 'var(--axis-line)' : 'var(--grid-line)'}
                   strokeDasharray={isHov ? undefined : '2 4'}
                 />
                 <text
                   x={x}
                   y={H - 12}
                   textAnchor="middle"
-                  fill={isHov ? '#000000' : '#767676'}
-                  fontSize="11.5"
-                  fontWeight={isHov ? '800' : '600'}
+                  fill={isHov ? 'var(--ink-primary)' : 'var(--ink-muted)'}
+                  fontSize="13"
+                  fontWeight={isHov ? '700' : '500'}
                 >
                   {m}
                 </text>
@@ -289,17 +293,22 @@ export function YearPulseChart({ data }: Props) {
             );
           })}
 
-          <line x1={PL} y1={H - PB} x2={W - PR} y2={H - PB} stroke="#000000" strokeWidth="1" />
+          <line x1={PL} y1={H - PB} x2={W - PR} y2={H - PB} stroke="var(--axis-line)" strokeWidth="1" />
 
           {MILESTONES.map((ms) => {
             const x = xAt(ms.m);
-            const dotY = ms.tier === 1 ? PT - 30 : PT - 11;
+            const dotY = ms.tier === 1 ? PT - 32 : PT - 12;
             const textY = dotY - 9;
             return (
               <g key={ms.label} style={{ cursor: 'pointer' }} onMouseEnter={() => setHoveredMonth(ms.m)}>
-                <line x1={x} y1={dotY + 4} x2={x} y2={H - PB} stroke="#000000" strokeWidth="1" opacity="0.22" />
-                <circle cx={x} cy={dotY} r="3.5" fill="#000000" />
-                <text x={x} y={textY} textAnchor="middle" fill="#000000" fontSize="11" fontWeight="700">
+                <line x1={x} y1={dotY + 4} x2={x} y2={H - PB} stroke="var(--embroidery)" strokeWidth="1" opacity="0.24" />
+                <path
+                  d={`M ${x} ${dotY - 3.5} L ${x + 3.5} ${dotY} L ${x} ${dotY + 3.5} L ${x - 3.5} ${dotY} Z`}
+                  fill="var(--bg-paper)"
+                  stroke="var(--embroidery)"
+                  strokeWidth="1.2"
+                />
+                <text x={x} y={textY} textAnchor="middle" fill="var(--ink-primary)" fontSize="12.5" fontWeight="600">
                   {ms.label}
                 </text>
               </g>
@@ -318,7 +327,7 @@ export function YearPulseChart({ data }: Props) {
             }
             return (
               <g key={s.key}>
-                <path d={d} fill="none" stroke={s.color} strokeWidth="2.5" strokeLinecap="round" />
+                <path d={d} fill="none" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" />
                 {pts.map(([px, py], i) => (
                   <circle
                     key={`${s.key}-${i}`}
@@ -326,7 +335,7 @@ export function YearPulseChart({ data }: Props) {
                     cy={py}
                     r={hoveredMonth === i ? 5.5 : 3.8}
                     fill={s.color}
-                    stroke="#ffffff"
+                    stroke="var(--chart-halo)"
                     strokeWidth="1.8"
                   />
                 ))}
@@ -338,9 +347,9 @@ export function YearPulseChart({ data }: Props) {
             <rect
               key={`hz-${m}`}
               x={xAt(i) - colW / 2}
-              y={PT - 40}
+              y={PT - 42}
               width={colW}
-              height={ch + 50}
+              height={ch + 52}
               fill="transparent"
               style={{ cursor: 'pointer' }}
               onMouseEnter={() => setHoveredMonth(i)}

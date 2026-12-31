@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react';
+import { BlackworkFloret, BlackworkFrameCorners } from './components/BlackworkOrnaments';
 import rawData from './data/wrapped2026.json';
 import type { ViewId, Wrapped2026Data } from './types';
 import { BooksView } from './views/BooksView';
@@ -33,8 +34,30 @@ const TABS: TabItem[] = [
   { id: 'media', label: 'Media' },
 ];
 
+type ThemeMode = 'light' | 'dark';
+
+function getInitialTheme(): ThemeMode {
+  try {
+    const saved = window.localStorage.getItem('elizawrapped-theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'light';
+}
+
 export default function App() {
   const [activeView, setActiveView] = useState<ViewId>('overview');
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('elizawrapped-theme', theme);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [theme]);
 
   const currentIdx = TABS.findIndex((t) => t.id === activeView);
   const goTo = (view: ViewId) => {
@@ -42,41 +65,62 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
+
   return (
     <div className="app-shell">
       <header className="masthead">
         <div className="masthead-inner">
           <button id="brand-home" className="brand-btn" onClick={() => goTo('overview')}>
+            <span className="bw-inline-mark">
+              <BlackworkFloret size={17} />
+            </span>
             <span className="brand-title">Elizawrapped</span>
             <span className="brand-year">2026</span>
           </button>
 
-          <nav className="nav-strip" aria-label="Sections">
-            {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                id={`nav-${tab.id}`}
-                className={`nav-tab ${activeView === tab.id ? 'active' : ''}`}
-                onClick={() => goTo(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </nav>
+          <div className="masthead-right">
+            <nav className="nav-strip" aria-label="Sections">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  id={`nav-${tab.id}`}
+                  className={`nav-tab ${activeView === tab.id ? 'active' : ''}`}
+                  onClick={() => goTo(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+
+            <button
+              id="theme-toggle"
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            >
+              {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
+              <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+            </button>
+          </div>
         </div>
       </header>
 
       <main className="main-content">
-        {activeView === 'overview' && <OverviewView data={data} onNavigate={goTo} />}
-        {activeView === 'goals' && <GoalsView data={data} />}
-        {activeView === 'projects' && <ProjectsView data={data} />}
-        {activeView === 'travel' && <TravelEventsView data={data} />}
-        {activeView === 'mentorship' && <MentorshipView data={data} />}
-        {activeView === 'books' && <BooksView data={data} />}
-        {activeView === 'health' && <HealthView data={data} />}
-        {activeView === 'photos' && <PhotosView data={data} />}
-        {activeView === 'youtube' && <YouTubeView data={data} />}
-        {activeView === 'media' && <MediaView data={data} />}
+        <div className="embroidered-frame">
+          <BlackworkFrameCorners />
+          {activeView === 'overview' && <OverviewView data={data} onNavigate={goTo} />}
+          {activeView === 'goals' && <GoalsView data={data} />}
+          {activeView === 'projects' && <ProjectsView data={data} />}
+          {activeView === 'travel' && <TravelEventsView data={data} />}
+          {activeView === 'mentorship' && <MentorshipView data={data} />}
+          {activeView === 'books' && <BooksView data={data} />}
+          {activeView === 'health' && <HealthView data={data} />}
+          {activeView === 'photos' && <PhotosView data={data} />}
+          {activeView === 'youtube' && <YouTubeView data={data} />}
+          {activeView === 'media' && <MediaView data={data} />}
+        </div>
       </main>
 
       <div className="mobile-bar" aria-label="Section navigation">
@@ -88,7 +132,7 @@ export default function App() {
         >
           <ChevronLeft size={16} />
         </button>
-        <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+        <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>
           {TABS[currentIdx]?.label}
         </span>
         <button

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
 interface Props {
@@ -21,11 +22,11 @@ function rosettePath(cx: number, cy: number, rOuter: number, rInner: number, lob
 }
 
 const AWARDS = [
-  { x: 90, val: '50', title: 'Top 50', date: 'Mar 2026', fill: '#1d6fd6', halo: false, outline: true },
-  { x: 225, val: '1%', title: 'Top 1%', date: 'Apr 2026', fill: '#e05a2b', halo: true, outline: false },
-  { x: 365, val: '1%', title: 'Top 1%', date: 'May 2026', fill: '#e05a2b', halo: true, outline: false },
-  { x: 500, val: '10', title: 'Top 10', date: 'Jun 2026', fill: '#d99200', halo: false, outline: false },
-  { x: 775, val: '1%', title: 'Top 1%', date: 'Oct 2026', fill: '#e05a2b', halo: true, outline: false },
+  { x: 90, val: '50', title: 'Top 50', date: 'Mar 2026', fill: 'var(--chart-blue)', halo: false, outline: true },
+  { x: 225, val: '1%', title: 'Top 1%', date: 'Apr 2026', fill: 'var(--chart-orange)', halo: true, outline: false },
+  { x: 365, val: '1%', title: 'Top 1%', date: 'May 2026', fill: 'var(--chart-orange)', halo: true, outline: false },
+  { x: 500, val: '10', title: 'Top 10', date: 'Jun 2026', fill: 'var(--chart-amber)', halo: false, outline: false },
+  { x: 775, val: '1%', title: 'Top 1%', date: 'Oct 2026', fill: 'var(--chart-orange)', halo: true, outline: false },
 ];
 
 const CADENCE = [
@@ -43,12 +44,12 @@ const CADENCE = [
 ];
 
 const REGIONS = [
-  { id: 'uk', name: 'United Kingdom', sub: 'UK-wide', menteePct: 32, mentees: 11, sessPct: 20, sessions: 16, spot: false },
-  { id: 'in', name: 'India', sub: 'Multi-session', menteePct: 26, mentees: 9, sessPct: 52, sessions: 43, spot: true },
-  { id: 'eu', name: 'Europe (ex-UK)', sub: 'DK·DE·NL·PL·CH·AZ', menteePct: 18, mentees: 6, sessPct: 8, sessions: 7, spot: false },
-  { id: 'us', name: 'United States', sub: 'East & West', menteePct: 15, mentees: 5, sessPct: 6, sessions: 5, spot: false },
-  { id: 'mea', name: 'Middle East & Africa', sub: 'EG · TZ', menteePct: 6, mentees: 2, sessPct: 2, sessions: 2, spot: false },
-  { id: 'ap', name: 'Asia-Pacific', sub: 'Australia', menteePct: 3, mentees: 1, sessPct: 1, sessions: 1, spot: false },
+  { id: 'uk', name: 'United Kingdom', sub: 'UK-wide', menteePct: 32, mentees: 11, sessPct: 20, sessions: 16 },
+  { id: 'in', name: 'India', sub: 'Multi-session', menteePct: 26, mentees: 9, sessPct: 52, sessions: 43 },
+  { id: 'eu', name: 'Europe (ex-UK)', sub: 'DK·DE·NL·PL·CH·AZ', menteePct: 18, mentees: 6, sessPct: 8, sessions: 7 },
+  { id: 'us', name: 'United States', sub: 'East & West', menteePct: 15, mentees: 5, sessPct: 6, sessions: 5 },
+  { id: 'mea', name: 'Middle East & Africa', sub: 'EG · TZ', menteePct: 6, mentees: 2, sessPct: 2, sessions: 2 },
+  { id: 'ap', name: 'Asia-Pacific', sub: 'Australia', menteePct: 3, mentees: 1, sessPct: 1, sessions: 1 },
 ];
 
 export function MentorshipView({ data }: Props) {
@@ -59,7 +60,7 @@ export function MentorshipView({ data }: Props) {
   const currentRev = m.reviews[reviewIdx % Math.max(1, m.reviews.length)];
 
   const CW = 860;
-  const CH = 260;
+  const CH = 264;
   const CPL = 48;
   const CPR = 32;
   const CPT = 36;
@@ -83,15 +84,12 @@ export function MentorshipView({ data }: Props) {
 
   const h1Path = smoothSeg([0, 1, 2, 3, 4, 5]);
   const h2Path = smoothSeg([9, 10]);
-  const spLeft = cxAt(6) - 34;
-  const spRight = cxAt(8) + 34;
+  const spLeft = cxAt(6) - 32;
+  const spRight = cxAt(8) + 32;
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Mentorship</h1>
-        <p className="page-meta">ADPList · 2026</p>
-      </div>
+      <BlackworkPageHeader title="Mentorship" meta="ADPList · 2026" />
 
       <section className="kpi-strip">
         <div className="kpi-cell">
@@ -116,10 +114,15 @@ export function MentorshipView({ data }: Props) {
         </div>
       </section>
 
-      <section className="bare-section bare-section-first">
+      <BlackworkDivider variant="floret" />
+
+      <section className="bare-section">
         <div className="section-bar">
           <div>
-            <h2 className="block-title">Monthly Session Cadence</h2>
+            <h2 className="block-title">
+              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+              Monthly Session Cadence
+            </h2>
             <p className="block-sub">H1: 59 sessions · Summer pause Jul–Sep · H2: 23 sessions</p>
           </div>
         </div>
@@ -130,35 +133,35 @@ export function MentorshipView({ data }: Props) {
               const y = cyAt(tick);
               return (
                 <g key={tick}>
-                  <line x1={CPL} y1={y} x2={CW - CPR} y2={y} stroke={tick === 0 ? '#000000' : '#e5e5e5'} strokeDasharray={tick === 0 ? undefined : '2 4'} />
-                  <text x={CPL - 10} y={y + 4} textAnchor="end" fill="#767676" fontSize={11.5} fontWeight={600}>{tick}</text>
+                  <line x1={CPL} y1={y} x2={CW - CPR} y2={y} stroke={tick === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={tick === 0 ? undefined : '2 4'} />
+                  <text x={CPL - 10} y={y + 4} textAnchor="end" fill="var(--ink-muted)" fontSize={12.5} fontWeight={600}>{tick}</text>
                 </g>
               );
             })}
-            <rect x={spLeft} y={CPT - 8} width={spRight - spLeft} height={cch + 8} fill="#f7f7f7" stroke="#e5e5e5" />
-            <text x={(spLeft + spRight) / 2} y={CPT + 78} textAnchor="middle" fill="#000000" fontSize={11.5} fontWeight={700}>SUMMER PAUSE</text>
-            <text x={(spLeft + spRight) / 2} y={CPT + 96} textAnchor="middle" fill="#767676" fontSize={11}>Jul – Sep</text>
+            <rect x={spLeft} y={CPT - 8} width={spRight - spLeft} height={cch + 8} fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+            <text x={(spLeft + spRight) / 2} y={CPT + 78} textAnchor="middle" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>SUMMER PAUSE</text>
+            <text x={(spLeft + spRight) / 2} y={CPT + 96} textAnchor="middle" fill="var(--ink-muted)" fontSize={12}>Jul – Sep</text>
 
-            <path d={h1Path} fill="none" stroke="#d99200" strokeWidth={2.4} strokeLinecap="round" />
-            <path d={h2Path} fill="none" stroke="#d99200" strokeWidth={2.4} strokeLinecap="round" />
+            <path d={h1Path} fill="none" stroke="var(--chart-amber)" strokeWidth={2.4} strokeLinecap="round" />
+            <path d={h2Path} fill="none" stroke="var(--chart-amber)" strokeWidth={2.4} strokeLinecap="round" />
 
             {CADENCE.map((c, i) => {
               const x = cxAt(i);
               const y = cyAt(c.v);
               const r = 13 + c.v * 0.9;
-              const fill = c.peak ? '#e05a2b' : '#d99200';
+              const fill = c.peak ? 'var(--chart-orange)' : 'var(--chart-amber)';
               return (
                 <g key={c.m}>
-                  <text x={x} y={CH - 12} textAnchor="middle" fill={c.pause ? '#8c8c8c' : '#000000'} fontSize={11.5} fontWeight={c.pause ? 500 : 700}>
+                  <text x={x} y={CH - 12} textAnchor="middle" fill={c.pause ? 'var(--ink-muted)' : 'var(--ink-primary)'} fontSize={12.5} fontWeight={c.pause ? 500 : 700}>
                     {c.m}
                   </text>
                   {c.pause ? (
-                    <circle cx={x} cy={cyAt(0)} r={4} fill="#ffffff" stroke="#a3a3a3" strokeWidth={1.5} />
+                    <circle cx={x} cy={cyAt(0)} r={4} fill="var(--bg-paper)" stroke="var(--ink-muted)" strokeWidth={1.5} />
                   ) : (
                     <>
                       {c.peak && <circle cx={x} cy={y} r={r + 6} fill="none" stroke={fill} strokeDasharray="3 3" strokeWidth={1.4} />}
-                      <circle cx={x} cy={y} r={r} fill={fill} stroke="#ffffff" strokeWidth={2} />
-                      <text x={x} y={y + 4.5} textAnchor="middle" fill="#ffffff" fontSize={12.5} fontWeight={800}>{c.v}</text>
+                      <circle cx={x} cy={y} r={r} fill={fill} stroke="var(--chart-halo)" strokeWidth={2} />
+                      <text x={x} y={y + 4.5} textAnchor="middle" fill="#ffffff" fontSize={13} fontWeight={700}>{c.v}</text>
                     </>
                   )}
                 </g>
@@ -168,10 +171,15 @@ export function MentorshipView({ data }: Props) {
         </div>
       </section>
 
+      <BlackworkDivider variant="band" />
+
       <section className="bare-section">
         <div className="section-bar">
           <div>
-            <h2 className="block-title">Global Reach — Mentees vs. Sessions</h2>
+            <h2 className="block-title">
+              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+              Global Reach — Mentees vs. Sessions
+            </h2>
             <p className="block-sub">Click a region to spotlight</p>
           </div>
           {regionHighlight && (
@@ -183,11 +191,11 @@ export function MentorshipView({ data }: Props) {
 
         <div style={{ overflowX: 'auto' }}>
           <svg viewBox="0 0 840 284" style={{ width: '100%', minWidth: 620, height: 'auto', display: 'block' }}>
-            <text x={300} y={18} textAnchor="end" fill="#000000" fontSize={11.5} fontWeight={700}>MENTEES (n = 34)</text>
-            <text x={420} y={18} textAnchor="middle" fill="#767676" fontSize={11} fontWeight={600}>REGION</text>
-            <text x={540} y={18} textAnchor="start" fill="#000000" fontSize={11.5} fontWeight={700}>SESSIONS (n = 82)</text>
-            <line x1={300} y1={28} x2={300} y2={266} stroke="#000000" strokeWidth={1} />
-            <line x1={540} y1={28} x2={540} y2={266} stroke="#000000" strokeWidth={1} />
+            <text x={300} y={18} textAnchor="end" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>MENTEES (n = 34)</text>
+            <text x={420} y={18} textAnchor="middle" fill="var(--ink-muted)" fontSize={11.5} fontWeight={600}>REGION</text>
+            <text x={540} y={18} textAnchor="start" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>SESSIONS (n = 82)</text>
+            <line x1={300} y1={28} x2={300} y2={266} stroke="var(--axis-line)" strokeWidth={1} />
+            <line x1={540} y1={28} x2={540} y2={266} stroke="var(--axis-line)" strokeWidth={1} />
 
             {REGIONS.map((reg, i) => {
               const y = 38 + i * 38;
@@ -203,18 +211,18 @@ export function MentorshipView({ data }: Props) {
                   opacity={dim ? 0.25 : 1}
                   onClick={() => setRegionHighlight(isHot ? null : reg.id)}
                 >
-                  {isHot && <rect x={16} y={y + 2} width={808} height={34} fill="#f4f4f4" />}
-                  <rect x={300 - lw} y={cy - 8} width={lw} height={16} fill="#119c6b" />
-                  <text x={300 - lw - 8} y={cy + 4} textAnchor="end" fill="#000000" fontSize={11.5} fontWeight={700}>
-                    {reg.menteePct}% <tspan fill="#767676" fontWeight={500}>({reg.mentees})</tspan>
+                  {isHot && <rect x={16} y={y + 2} width={808} height={34} fill="var(--bg-subtle)" />}
+                  <rect x={300 - lw} y={cy - 8} width={lw} height={16} fill="var(--chart-green)" />
+                  <text x={300 - lw - 8} y={cy + 4} textAnchor="end" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
+                    {reg.menteePct}% <tspan fill="var(--ink-muted)" fontWeight={500}>({reg.mentees})</tspan>
                   </text>
 
-                  <text x={420} y={cy - 1} textAnchor="middle" fill="#000000" fontSize={12.5} fontWeight={700}>{reg.name}</text>
-                  <text x={420} y={cy + 13} textAnchor="middle" fill="#767676" fontSize={11}>{reg.sub}</text>
+                  <text x={420} y={cy - 1} textAnchor="middle" fill="var(--ink-primary)" fontSize={13.5} fontWeight={700}>{reg.name}</text>
+                  <text x={420} y={cy + 13} textAnchor="middle" fill="var(--ink-muted)" fontSize={11.5}>{reg.sub}</text>
 
-                  <rect x={540} y={cy - 8} width={rw} height={16} fill="#e05a2b" />
-                  <text x={540 + rw + 8} y={cy + 4} textAnchor="start" fill="#000000" fontSize={11.5} fontWeight={700}>
-                    {reg.sessPct}% <tspan fill="#767676" fontWeight={500}>({reg.sessions})</tspan>
+                  <rect x={540} y={cy - 8} width={rw} height={16} fill="var(--chart-orange)" />
+                  <text x={540 + rw + 8} y={cy + 4} textAnchor="start" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
+                    {reg.sessPct}% <tspan fill="var(--ink-muted)" fontWeight={500}>({reg.sessions})</tspan>
                   </text>
                 </g>
               );
@@ -223,17 +231,22 @@ export function MentorshipView({ data }: Props) {
         </div>
       </section>
 
+      <BlackworkDivider variant="lattice" />
+
       <section className="bare-section">
         <div className="section-bar">
-          <h2 className="block-title">ADPList Recognition Timeline</h2>
+          <h2 className="block-title">
+            <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+            ADPList Recognition Timeline
+          </h2>
         </div>
 
         <div style={{ overflowX: 'auto' }}>
           <svg viewBox="0 0 860 185" style={{ width: '100%', minWidth: 620, height: 'auto', display: 'block' }}>
-            <line x1={48} y1={84} x2={812} y2={84} stroke="#d4d4d4" strokeWidth={1.5} />
-            <rect x={572} y={24} width={124} height={120} fill="#f7f7f7" stroke="#e5e5e5" />
-            <text x={634} y={80} textAnchor="middle" fill="#000000" fontSize={12} fontWeight={700}>Summer pause</text>
-            <text x={634} y={98} textAnchor="middle" fill="#767676" fontSize={11}>Jul – Sep</text>
+            <line x1={48} y1={84} x2={812} y2={84} stroke="var(--border-subtle)" strokeWidth={1.5} />
+            <rect x={572} y={24} width={124} height={120} fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+            <text x={634} y={80} textAnchor="middle" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>Summer pause</text>
+            <text x={634} y={98} textAnchor="middle" fill="var(--ink-muted)" fontSize={12}>Jul – Sep</text>
             {AWARDS.map((a) => {
               const rOut = a.halo ? 38 : 33;
               const rIn = a.halo ? 33 : 29;
@@ -244,15 +257,15 @@ export function MentorshipView({ data }: Props) {
                   )}
                   <path
                     d={rosettePath(a.x, 84, rOut, rIn, 14)}
-                    fill={a.outline ? '#ffffff' : a.fill}
-                    stroke={a.outline ? a.fill : '#ffffff'}
+                    fill={a.outline ? 'var(--bg-paper)' : a.fill}
+                    stroke={a.outline ? a.fill : 'var(--chart-halo)'}
                     strokeWidth={a.outline ? 2.2 : 1.5}
                   />
-                  <text x={a.x} y={91} textAnchor="middle" fill={a.outline ? '#000000' : '#ffffff'} fontSize={a.halo ? 19 : 17} fontWeight={800}>
+                  <text x={a.x} y={91} textAnchor="middle" fill={a.outline ? 'var(--ink-primary)' : '#ffffff'} fontSize={a.halo ? 20 : 18} fontWeight={700}>
                     {a.val}
                   </text>
-                  <text x={a.x} y={156} textAnchor="middle" fill="#000000" fontSize={11.5} fontWeight={700}>{a.title}</text>
-                  <text x={a.x} y={173} textAnchor="middle" fill="#767676" fontSize={11}>{a.date}</text>
+                  <text x={a.x} y={156} textAnchor="middle" fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>{a.title}</text>
+                  <text x={a.x} y={173} textAnchor="middle" fill="var(--ink-muted)" fontSize={12}>{a.date}</text>
                 </g>
               );
             })}
@@ -261,36 +274,42 @@ export function MentorshipView({ data }: Props) {
       </section>
 
       {currentRev && (
-        <section className="bare-section">
-          <div className="section-bar">
-            <h2 className="block-title">Reviews ({m.reviews.length})</h2>
-            <div className="control-group" style={{ alignItems: 'center' }}>
-              <button
-                className="toggle-btn"
-                onClick={() => setReviewIdx((i) => (i - 1 + m.reviews.length) % m.reviews.length)}
-              >
-                <ChevronLeft size={14} /> Prev
-              </button>
-              <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', padding: '0 0.25rem' }}>
-                {(reviewIdx % m.reviews.length) + 1} / {m.reviews.length}
-              </span>
-              <button
-                className="toggle-btn"
-                onClick={() => setReviewIdx((i) => (i + 1) % m.reviews.length)}
-              >
-                Next <ChevronRight size={14} />
-              </button>
+        <>
+          <BlackworkDivider variant="floret" />
+          <section className="bare-section">
+            <div className="section-bar">
+              <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                Reviews ({m.reviews.length})
+              </h2>
+              <div className="control-group" style={{ alignItems: 'center' }}>
+                <button
+                  className="toggle-btn"
+                  onClick={() => setReviewIdx((i) => (i - 1 + m.reviews.length) % m.reviews.length)}
+                >
+                  <ChevronLeft size={14} /> Prev
+                </button>
+                <span style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', padding: '0 0.25rem' }}>
+                  {(reviewIdx % m.reviews.length) + 1} / {m.reviews.length}
+                </span>
+                <button
+                  className="toggle-btn"
+                  onClick={() => setReviewIdx((i) => (i + 1) % m.reviews.length)}
+                >
+                  Next <ChevronRight size={14} />
+                </button>
+              </div>
             </div>
-          </div>
 
-          <blockquote style={{ margin: 0, maxWidth: '72ch', fontSize: '0.96rem', lineHeight: 1.65, color: '#000000' }}>
-            “{currentRev.quote}”
-          </blockquote>
-          <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-            <strong style={{ color: '#000000' }}>{currentRev.author}</strong>
-            {currentRev.role ? ` · ${currentRev.role}` : ''} · {currentRev.date}
-          </p>
-        </section>
+            <blockquote style={{ margin: 0, maxWidth: '72ch', fontSize: '1.12rem', fontStyle: 'italic', lineHeight: 1.65, color: 'var(--ink-primary)' }}>
+              “{currentRev.quote}”
+            </blockquote>
+            <p style={{ margin: '0.75rem 0 0', fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
+              <strong style={{ color: 'var(--ink-primary)' }}>{currentRev.author}</strong>
+              {currentRev.role ? ` · ${currentRev.role}` : ''} · {currentRev.date}
+            </p>
+          </section>
+        </>
       )}
     </div>
   );

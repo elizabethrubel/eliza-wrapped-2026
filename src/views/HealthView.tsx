@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
 interface Props {
@@ -25,12 +26,7 @@ export function HealthView({ data }: Props) {
   const [monthlyMode, setMonthlyMode] = useState<'steps' | 'sleep'>('steps');
 
   if (!h?.ready || !h.summary) {
-    return (
-      <div className="page-header">
-        <h1 className="page-title">Movement &amp; Sleep</h1>
-        <p className="page-meta">No data loaded</p>
-      </div>
-    );
+    return <BlackworkPageHeader title="Movement & Sleep" meta="No data loaded" />;
   }
 
   const s = h.summary;
@@ -41,10 +37,10 @@ export function HealthView({ data }: Props) {
   const topWorkouts = h.topWorkouts ?? [];
 
   const W = 760;
-  const H = 260;
+  const H = 264;
   const padL = 46;
   const padR = 20;
-  const padT = 24;
+  const padT = 26;
   const padB = 34;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
@@ -72,10 +68,7 @@ export function HealthView({ data }: Props) {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Movement &amp; Sleep</h1>
-        <p className="page-meta">{s.daysTracked} days tracked</p>
-      </div>
+      <BlackworkPageHeader title="Movement & Sleep" meta={`${s.daysTracked} days tracked`} />
 
       <section className="kpi-strip">
         <div className="kpi-cell">
@@ -111,17 +104,22 @@ export function HealthView({ data }: Props) {
         </div>
       </section>
 
-      <section className="bare-section bare-section-first">
+      <BlackworkDivider variant="floret" />
+
+      <section className="bare-section">
         <div className="section-bar">
-          <h2 className="block-title">Weekly Daily-Step Average</h2>
-          <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+          <h2 className="block-title">
+            <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+            Weekly Daily-Step Average
+          </h2>
+          <div style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
             {activeWeek ? (
               <span>
-                Week of <strong style={{ color: '#000000' }}>{fmtDateShort(activeWeek.weekStart)}</strong>:{' '}
-                <strong style={{ color: '#000000' }}>{activeWeek.avgSteps.toLocaleString()}/d</strong> ({activeWeek.totalSteps.toLocaleString()} total)
+                Week of <strong style={{ color: 'var(--ink-primary)' }}>{fmtDateShort(activeWeek.weekStart)}</strong>:{' '}
+                <strong style={{ color: 'var(--ink-primary)' }}>{activeWeek.avgSteps.toLocaleString()}/d</strong> ({activeWeek.totalSteps.toLocaleString()} total)
               </span>
             ) : (
-              <span style={{ color: 'var(--ink-muted)' }}>Hover week to inspect</span>
+              <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>Hover week to inspect</span>
             )}
           </div>
         </div>
@@ -130,29 +128,29 @@ export function HealthView({ data }: Props) {
           <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', minWidth: 560, display: 'block' }} role="img" aria-label="Weekly average steps across 2026">
             {[0, 4000, 8000, 12000].filter((v) => v <= yMax).map((val) => (
               <g key={val}>
-                <line x1={padL} x2={W - padR} y1={yPos(val)} y2={yPos(val)} stroke={val === 0 ? '#000000' : '#e5e5e5'} strokeDasharray={val === 0 ? undefined : '2 4'} />
-                <text x={padL - 8} y={yPos(val) + 4} textAnchor="end" fontSize="11" fill="#767676">
+                <line x1={padL} x2={W - padR} y1={yPos(val)} y2={yPos(val)} stroke={val === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={val === 0 ? undefined : '2 4'} />
+                <text x={padL - 8} y={yPos(val) + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">
                   {val === 0 ? '0' : `${val / 1000}k`}
                 </text>
               </g>
             ))}
 
-            {areaPath && <path d={areaPath} fill="rgba(17, 156, 107, 0.12)" />}
+            {areaPath && <path d={areaPath} fill="var(--chart-green)" fillOpacity="0.12" />}
 
             <line
               x1={padL}
               x2={W - padR}
               y1={yPos(s.avgDailySteps)}
               y2={yPos(s.avgDailySteps)}
-              stroke="#119c6b"
+              stroke="var(--chart-green)"
               strokeWidth="1.5"
               strokeDasharray="4 4"
             />
-            <text x={W - padR} y={14} textAnchor="end" fontSize="11" fontWeight="700" fill="#000000">
+            <text x={W - padR} y={14} textAnchor="end" fontSize="12" fontWeight="600" fill="var(--ink-primary)">
               --- 2026 avg: {s.avgDailySteps.toLocaleString()}/d{b ? ` (2025: ${b.avgDailySteps.toLocaleString()})` : ''}
             </text>
 
-            <path d={linePath} fill="none" stroke="#119c6b" strokeWidth="2.2" strokeLinejoin="round" />
+            <path d={linePath} fill="none" stroke="var(--chart-green)" strokeWidth="2.2" strokeLinejoin="round" />
 
             {weekly.map((w, i) => {
               const cx = xPos(i);
@@ -160,7 +158,7 @@ export function HealthView({ data }: Props) {
               const isHov = hoveredWeek === i;
               return (
                 <g key={w.weekStart} onMouseEnter={() => setHoveredWeek(i)} onMouseLeave={() => setHoveredWeek(null)} style={{ cursor: 'pointer' }}>
-                  <circle cx={cx} cy={cy} r={isHov ? 5.5 : 3.2} fill={w.avgSteps >= 8000 ? '#e05a2b' : '#119c6b'} stroke="#ffffff" strokeWidth="1.4" />
+                  <circle cx={cx} cy={cy} r={isHov ? 5.5 : 3.2} fill={w.avgSteps >= 8000 ? 'var(--chart-orange)' : 'var(--chart-green)'} stroke="var(--chart-halo)" strokeWidth="1.4" />
                   <rect x={cx - 7} y={padT} width={14} height={innerH} fill="transparent" />
                 </g>
               );
@@ -169,7 +167,7 @@ export function HealthView({ data }: Props) {
             {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((label, idx) => {
               const approxIdx = Math.min(weekly.length - 1, Math.round((idx / 10.6) * (weekly.length - 1)));
               return (
-                <text key={label} x={xPos(approxIdx)} y={H - 10} textAnchor="middle" fontSize="11" fill="#767676">
+                <text key={label} x={xPos(approxIdx)} y={H - 10} textAnchor="middle" fontSize="12" fill="var(--ink-muted)">
                   {label}
                 </text>
               );
@@ -178,11 +176,14 @@ export function HealthView({ data }: Props) {
         </div>
       </section>
 
+      <BlackworkDivider variant="lattice" />
+
       <section className="bare-section">
         <div className="two-col">
           <div>
             <div className="section-bar">
               <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
                 {monthlyMode === 'steps' ? 'Monthly Steps' : 'Monthly Sleep'}
               </h2>
               <div className="control-group">
@@ -199,7 +200,7 @@ export function HealthView({ data }: Props) {
               {monthly.map((m) => {
                 if (monthlyMode === 'steps') {
                   return (
-                    <div key={m.month} className="bar-row" style={{ gridTemplateColumns: '48px 1fr 110px' }}>
+                    <div key={m.month} className="bar-row" style={{ gridTemplateColumns: '48px 1fr 115px' }}>
                       <span style={{ fontWeight: 600 }}>{m.month.slice(0, 3)}</span>
                       <div className="bar-track">
                         <div
@@ -210,7 +211,7 @@ export function HealthView({ data }: Props) {
                           }}
                         />
                       </div>
-                      <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)', fontSize: '0.78rem' }}>
+                      <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)', fontSize: '0.86rem' }}>
                         {m.avgSteps.toLocaleString()}/d · {m.days10k}×
                       </span>
                     </div>
@@ -219,7 +220,7 @@ export function HealthView({ data }: Props) {
                 const sleepVal = m.avgSleepHrs ?? 0;
                 const pct = Math.max(10, Math.min(100, ((sleepVal - 6.5) / 2.5) * 100));
                 return (
-                  <div key={m.month} className="bar-row" style={{ gridTemplateColumns: '48px 1fr 96px' }}>
+                  <div key={m.month} className="bar-row" style={{ gridTemplateColumns: '48px 1fr 100px' }}>
                     <span style={{ fontWeight: 600 }}>{m.month.slice(0, 3)}</span>
                     <div className="bar-track">
                       <div
@@ -230,7 +231,7 @@ export function HealthView({ data }: Props) {
                         }}
                       />
                     </div>
-                    <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)', fontSize: '0.78rem' }}>
+                    <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)', fontSize: '0.86rem' }}>
                       {sleepVal.toFixed(2)}h · {m.avgSleepScore ?? '—'}
                     </span>
                   </div>
@@ -242,11 +243,14 @@ export function HealthView({ data }: Props) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>
               <div className="section-bar">
-                <h2 className="block-title">Workouts ({s.totalWorkoutHours ?? 0}h)</h2>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  Workouts ({s.totalWorkoutHours ?? 0}h)
+                </h2>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {topWorkouts.slice(0, 6).map((w) => (
-                  <div key={w.activity} className="bar-row" style={{ gridTemplateColumns: '115px 1fr 90px' }}>
+                  <div key={w.activity} className="bar-row" style={{ gridTemplateColumns: '115px 1fr 94px' }}>
                     <span style={{ fontWeight: 600 }}>{w.activity}</span>
                     <div className="bar-track">
                       <div
@@ -257,7 +261,7 @@ export function HealthView({ data }: Props) {
                         }}
                       />
                     </div>
-                    <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)', fontSize: '0.78rem' }}>
+                    <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)', fontSize: '0.86rem' }}>
                       {w.count}× · {(w.totalMins / 60).toFixed(1)}h
                     </span>
                   </div>
@@ -267,7 +271,10 @@ export function HealthView({ data }: Props) {
 
             <div>
               <div className="section-bar">
-                <h2 className="block-title">Top 5 Step Days</h2>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  Top 5 Step Days
+                </h2>
               </div>
               <table className="data-table">
                 <thead>

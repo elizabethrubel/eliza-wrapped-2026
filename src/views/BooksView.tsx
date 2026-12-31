@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { BookItem, Wrapped2026Data } from '../types';
 
 interface Props {
@@ -8,20 +9,20 @@ interface Props {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function getSeriesEra(b: BookItem) {
-  if (b.author === 'Robin Hobb') return { id: 'hobb', label: 'Robin Hobb', color: '#e05a2b' };
-  if (b.author === 'Raven Kennedy') return { id: 'plated', label: 'Plated Prisoner', color: '#d6336c' };
-  if (b.author === 'S.A. Chakraborty') return { id: 'daevabad', label: 'Daevabad', color: '#d99200' };
-  if (b.series) return { id: 'other-series', label: 'Other Series', color: '#1d6fd6' };
-  return { id: 'standalone', label: 'Standalone', color: '#119c6b' };
+  if (b.author === 'Robin Hobb') return { id: 'hobb', label: 'Robin Hobb', color: 'var(--chart-orange)' };
+  if (b.author === 'Raven Kennedy') return { id: 'plated', label: 'Plated Prisoner', color: 'var(--chart-rose)' };
+  if (b.author === 'S.A. Chakraborty') return { id: 'daevabad', label: 'Daevabad', color: 'var(--chart-amber)' };
+  if (b.series) return { id: 'other-series', label: 'Other Series', color: 'var(--chart-blue)' };
+  return { id: 'standalone', label: 'Standalone', color: 'var(--chart-green)' };
 }
 
 function getGenreColor(g: string) {
-  if (g === 'Fantasy') return '#e05a2b';
-  if (g === 'History' || g === 'Historical Fiction') return '#d99200';
-  if (g === 'Thriller' || g === 'Mystery' || g === 'Horror' || g === 'True Crime') return '#1d6fd6';
-  if (g === 'Contemporary' || g === 'Literary Fiction' || g === 'Romance') return '#d6336c';
-  if (g === 'Science' || g === 'Science Fiction') return '#119c6b';
-  return '#7c3aed';
+  if (g === 'Fantasy') return 'var(--chart-orange)';
+  if (g === 'History' || g === 'Historical Fiction') return 'var(--chart-amber)';
+  if (g === 'Thriller' || g === 'Mystery' || g === 'Horror' || g === 'True Crime') return 'var(--chart-blue)';
+  if (g === 'Contemporary' || g === 'Literary Fiction' || g === 'Romance') return 'var(--chart-rose)';
+  if (g === 'Science' || g === 'Science Fiction') return 'var(--chart-green)';
+  return 'var(--chart-violet)';
 }
 
 function polar(cx: number, cy: number, r: number, deg: number): [number, number] {
@@ -57,9 +58,9 @@ export function BooksView({ data }: Props) {
     if (colorBy === 'series') return getSeriesEra(b).color;
     if (colorBy === 'genre') return getGenreColor(b.genre);
     const delta = (b.myRating ?? 0) - b.avgRating;
-    if (delta >= 0.35) return '#119c6b';
-    if (delta <= -0.35) return '#dc2626';
-    return '#a3a3a3';
+    if (delta >= 0.35) return 'var(--chart-green)';
+    if (delta <= -0.35) return 'var(--chart-red)';
+    return 'var(--chart-neutral)';
   };
 
   const matchesFilter = (b: BookItem) => {
@@ -138,8 +139,8 @@ export function BooksView({ data }: Props) {
     const CY = 115;
     const total = Math.max(1, books.items.length);
     const groups = [
-      { type: 'Fiction', list: books.items.filter((b) => b.type === 'Fiction'), color: '#e05a2b' },
-      { type: 'Non-fiction', list: books.items.filter((b) => b.type !== 'Fiction'), color: '#1d6fd6' },
+      { type: 'Fiction', list: books.items.filter((b) => b.type === 'Fiction'), color: 'var(--chart-orange)' },
+      { type: 'Non-fiction', list: books.items.filter((b) => b.type !== 'Fiction'), color: 'var(--chart-blue)' },
     ];
     let start = 0;
     const inner: { type: string; count: number; color: string; d: string }[] = [];
@@ -199,18 +200,19 @@ export function BooksView({ data }: Props) {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Books</h1>
-        <p className="page-meta">
-          {books.ytdCount}/{books.goal} · {books.totalPages.toLocaleString()} pages · {avgPages} avg/book
-        </p>
-      </div>
+      <BlackworkPageHeader
+        title="Books"
+        meta={`${books.ytdCount}/${books.goal} · ${books.totalPages.toLocaleString()} pages · ${avgPages} avg/book`}
+      />
 
       {books.csvLoaded && selectedBook && (
         <section className="bare-section bare-section-first">
           <div className="section-bar">
             <div>
-              <h2 className="block-title">2026 Bookshelf</h2>
+              <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                2026 Bookshelf
+              </h2>
               <p className="block-sub">Width = pages · Height = rating · Click spine to inspect</p>
             </div>
             <div className="control-group">
@@ -253,7 +255,7 @@ export function BooksView({ data }: Props) {
                     {book.myRating === 5 && inFilter && (
                       <path
                         d={`M ${x + w / 2 - 4} ${y - 11} L ${x + w / 2 + 4} ${y - 11} L ${x + w / 2 + 4} ${y + 2} L ${x + w / 2} ${y - 3} L ${x + w / 2 - 4} ${y + 2} Z`}
-                        fill="#d99200"
+                        fill="var(--chart-amber)"
                       />
                     )}
                     <rect
@@ -263,17 +265,17 @@ export function BooksView({ data }: Props) {
                       height={h}
                       rx={1.5}
                       fill={fill}
-                      stroke={isSel ? '#000000' : '#ffffff'}
+                      stroke={isSel ? 'var(--ink-primary)' : 'var(--chart-halo)'}
                       strokeWidth={isSel ? 2.2 : 0.8}
                     />
                   </g>
                 );
               })}
-              <line x1={shelf.BSPL - 4} y1={shelf.SHELF_Y} x2={shelf.BSPL + shelf.usableW + 4} y2={shelf.SHELF_Y} stroke="#000000" strokeWidth={1.5} />
+              <line x1={shelf.BSPL - 4} y1={shelf.SHELF_Y} x2={shelf.BSPL + shelf.usableW + 4} y2={shelf.SHELF_Y} stroke="var(--axis-line)" strokeWidth={1.3} />
               {Object.entries(shelf.monthRanges).map(([mi, rng]) => (
                 <g key={mi}>
-                  <line x1={rng.start} y1={shelf.SHELF_Y} x2={rng.start} y2={shelf.SHELF_Y + 8} stroke="#a3a3a3" />
-                  <text x={(rng.start + rng.end) / 2} y={shelf.SHELF_Y + 24} textAnchor="middle" fill="#767676" fontSize={11.5} fontWeight={600}>
+                  <line x1={rng.start} y1={shelf.SHELF_Y} x2={rng.start} y2={shelf.SHELF_Y + 8} stroke="var(--embroidery-muted)" />
+                  <text x={(rng.start + rng.end) / 2} y={shelf.SHELF_Y + 24} textAnchor="middle" fill="var(--ink-muted)" fontSize={12.5} fontWeight={600}>
                     {MONTHS[Number(mi)]}
                   </text>
                 </g>
@@ -291,12 +293,12 @@ export function BooksView({ data }: Props) {
               alignItems: 'baseline',
               flexWrap: 'wrap',
               gap: '0.75rem',
-              fontSize: '0.84rem',
+              fontSize: '0.94rem',
             }}
           >
             <div>
               <strong>{selectedBook.title}</strong> · {selectedBook.author}
-              <span style={{ color: 'var(--ink-muted)' }}>
+              <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
                 {' '}— {selectedBook.dateRead} · {selectedBook.genre}
               </span>
             </div>
@@ -308,186 +310,204 @@ export function BooksView({ data }: Props) {
       )}
 
       {books.csvLoaded && (
-        <section className="bare-section">
-          <div className="two-col">
-            <div>
-              <div className="section-bar">
-                <div>
-                  <h2 className="block-title">Cumulative Pages</h2>
-                  <p className="block-sub">2024: 19,406p · 2025: 21,227p</p>
+        <>
+          <BlackworkDivider variant="floret" />
+          <section className="bare-section">
+            <div className="two-col">
+              <div>
+                <div className="section-bar">
+                  <div>
+                    <h2 className="block-title">
+                      <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                      Cumulative Pages
+                    </h2>
+                    <p className="block-sub">2024: 19,406p · 2025: 21,227p</p>
+                  </div>
                 </div>
-              </div>
-              <div style={{ overflowX: 'auto' }}>
-                <svg viewBox={`0 0 ${mountain.MW} ${mountain.MH}`} style={{ width: '100%', minWidth: 380, height: 'auto', display: 'block' }}>
-                  <defs>
-                    <linearGradient id="reactPageGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#e05a2b" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="#e05a2b" stopOpacity="0.01" />
-                    </linearGradient>
-                  </defs>
-                  {[0, 5000, 10000, 15000, 20000].map((p) => {
-                    const y = mountain.my(p);
-                    return (
-                      <g key={p}>
-                        <line x1={mountain.MPL} y1={y} x2={mountain.MW - mountain.MPR} y2={y} stroke={p === 0 ? '#000000' : '#e5e5e5'} strokeDasharray={p === 0 ? undefined : '2 4'} />
-                        <text x={mountain.MPL - 8} y={y + 4} textAnchor="end" fill="#767676" fontSize={11} fontWeight={600}>
-                          {p === 0 ? '0' : `${p / 1000}k`}
-                        </text>
-                      </g>
-                    );
-                  })}
-                  {MONTHS.map((m, i) => (
-                    <text key={m} x={mountain.mx(i)} y={mountain.MH - 10} textAnchor="middle" fill="#767676" fontSize={11} fontWeight={600}>
-                      {m.slice(0, 1)}
-                    </text>
-                  ))}
-                  <line x1={mountain.MPL} y1={mountain.my(19406)} x2={mountain.MW - mountain.MPR} y2={mountain.my(19406)} stroke="#a3a3a3" strokeDasharray="4 4" />
-                  <text x={mountain.MPL + 6} y={mountain.my(19406) + 13} fill="#767676" fontSize={10.5} fontWeight={600}>2024: 19,406p</text>
-                  <line x1={mountain.MPL} y1={mountain.my(21227)} x2={mountain.MW - mountain.MPR} y2={mountain.my(21227)} stroke="#119c6b" strokeWidth={1.4} strokeDasharray="4 4" />
-                  <text x={mountain.MPL + 6} y={mountain.my(21227) - 5} fill="#000000" fontSize={10.5} fontWeight={700}>2025: 21,227p</text>
-                  <path d={mountain.area} fill="url(#reactPageGrad)" />
-                  <path d={mountain.line} fill="none" stroke="#e05a2b" strokeWidth={2.5} strokeLinecap="round" />
-                  {mountain.pts.map(([x, y], i) => (
-                    <circle key={i} cx={x} cy={y} r={i === 10 ? 5 : 3.6} fill={i === 10 ? '#119c6b' : '#e05a2b'} stroke="#ffffff" strokeWidth={1.8} />
-                  ))}
-                </svg>
-              </div>
-            </div>
-
-            <div>
-              <div className="section-bar">
-                <div>
-                  <h2 className="block-title">Genre Breakdown</h2>
-                  <p className="block-sub">Click arc to filter shelf &amp; table</p>
-                </div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
-                <svg viewBox="0 0 230 230" style={{ width: 200, height: 200, flexShrink: 0 }}>
-                  {sunburst.inner.map((arc) => {
-                    const active = !sbFilter || (sbFilter.kind === 'type' && sbFilter.value === arc.type);
-                    return (
-                      <path
-                        key={arc.type}
-                        d={arc.d}
-                        fill={arc.color}
-                        opacity={active ? 0.92 : 0.18}
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => setSbFilter(sbFilter?.kind === 'type' && sbFilter.value === arc.type ? null : { kind: 'type', value: arc.type })}
-                      />
-                    );
-                  })}
-                  {sunburst.outer.map((arc) => {
-                    const active =
-                      !sbFilter ||
-                      (sbFilter.kind === 'type' && sbFilter.value === arc.type) ||
-                      (sbFilter.kind === 'genre' && sbFilter.value === arc.genre);
-                    return (
-                      <path
-                        key={`${arc.type}-${arc.genre}`}
-                        d={arc.d}
-                        fill={arc.color}
-                        opacity={active ? 0.9 : 0.15}
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => setSbFilter(sbFilter?.kind === 'genre' && sbFilter.value === arc.genre ? null : { kind: 'genre', value: arc.genre })}
-                      />
-                    );
-                  })}
-                  <text x={sunburst.CX} y={sunburst.CY - 2} textAnchor="middle" fill="#000000" fontSize={22} fontWeight={800}>
-                    {books.items.filter(matchesFilter).length}
-                  </text>
-                  <text x={sunburst.CX} y={sunburst.CY + 16} textAnchor="middle" fill="#767676" fontSize={11.5} fontWeight={600}>
-                    {sbFilter ? sbFilter.value : 'All Books'}
-                  </text>
-                </svg>
-                <div style={{ flex: '1 1 160px', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                  {sunburst.outer.slice(0, 8).map((o) => (
-                    <button
-                      key={`${o.type}-${o.genre}`}
-                      onClick={() => setSbFilter(sbFilter?.kind === 'genre' && sbFilter.value === o.genre ? null : { kind: 'genre', value: o.genre })}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        padding: '0.28rem 0.4rem',
-                        border: 'none',
-                        borderBottom: '1px solid var(--border-subtle)',
-                        background: sbFilter?.value === o.genre ? '#f4f4f4' : 'transparent',
-                        fontSize: '0.8rem',
-                        fontWeight: sbFilter?.value === o.genre ? 700 : 500,
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: o.color, display: 'inline-block' }} />
-                        {o.genre}
-                      </span>
-                      <span style={{ color: 'var(--ink-muted)' }}>{o.count}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {books.csvLoaded && (
-        <section className="bare-section">
-          <div className="section-bar">
-            <h2 className="block-title">Rating Divergence vs. Goodreads</h2>
-            <div className="control-group">
-              <button className={`toggle-btn ${divScope === 'top' ? 'active' : ''}`} onClick={() => setDivScope('top')}>
-                Top 14
-              </button>
-              <button className={`toggle-btn ${divScope === 'all' ? 'active' : ''}`} onClick={() => setDivScope('all')}>
-                All {books.items.length}
-              </button>
-            </div>
-          </div>
-
-          <div style={{ overflowX: 'auto' }}>
-            <svg viewBox={`0 0 840 ${26 + divBooks.length * 26 + 12}`} style={{ width: '100%', minWidth: 580, height: 'auto', display: 'block' }}>
-              {(() => {
-                const DPL = 248;
-                const DPR = 64;
-                const dcw = 840 - DPL - DPR;
-                const dx = (v: number) => DPL + ((v + 2.0) / 3.6) * dcw;
-                const zeroX = dx(0);
-                return (
-                  <>
-                    <line x1={zeroX} y1={20} x2={zeroX} y2={26 + divBooks.length * 26} stroke="#000000" strokeWidth={1.2} />
-                    <text x={dx(-1.3)} y={14} textAnchor="middle" fill="#767676" fontSize={11} fontWeight={600}>← Lower than GR</text>
-                    <text x={zeroX} y={14} textAnchor="middle" fill="#000000" fontSize={11} fontWeight={700}>0</text>
-                    <text x={dx(0.85)} y={14} textAnchor="middle" fill="#767676" fontSize={11} fontWeight={600}>Higher than GR →</text>
-                    {divBooks.map((b, idx) => {
-                      const y = 26 + idx * 26 + 13;
-                      const xEnd = dx(b.delta);
-                      const col = b.delta >= 0 ? '#119c6b' : '#dc2626';
-                      const isSel = selectedBook?.title === b.title;
-                      const label = b.title.length > 31 ? `${b.title.slice(0, 30)}…` : b.title;
+                <div style={{ overflowX: 'auto' }}>
+                  <svg viewBox={`0 0 ${mountain.MW} ${mountain.MH}`} style={{ width: '100%', minWidth: 380, height: 'auto', display: 'block' }}>
+                    <defs>
+                      <linearGradient id="reactPageGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--chart-orange)" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="var(--chart-orange)" stopOpacity="0.01" />
+                      </linearGradient>
+                    </defs>
+                    {[0, 5000, 10000, 15000, 20000].map((p) => {
+                      const y = mountain.my(p);
                       return (
-                        <g key={`${b.title}-${idx}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedTitle(b.title)}>
-                          {isSel && <rect x={4} y={y - 12} width={832} height={24} fill="#f4f4f4" />}
-                          <text x={DPL - 12} y={y + 4} textAnchor="end" fill={isSel ? '#000000' : '#4a4a4a'} fontSize={11.5} fontWeight={isSel ? 700 : 500}>
-                            {label}
-                          </text>
-                          <line x1={zeroX} y1={y} x2={xEnd} y2={y} stroke={col} strokeWidth={isSel ? 3 : 2.1} strokeLinecap="round" />
-                          <circle cx={xEnd} cy={y} r={isSel ? 5.5 : 4.4} fill={col} stroke="#ffffff" strokeWidth={1.4} />
-                          <text x={b.delta >= 0 ? xEnd + 9 : xEnd - 9} y={y + 4} textAnchor={b.delta >= 0 ? 'start' : 'end'} fill="#000000" fontSize={11.5} fontWeight={700}>
-                            {b.delta >= 0 ? '+' : ''}{b.delta.toFixed(2)}
+                        <g key={p}>
+                          <line x1={mountain.MPL} y1={y} x2={mountain.MW - mountain.MPR} y2={y} stroke={p === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={p === 0 ? undefined : '2 4'} />
+                          <text x={mountain.MPL - 8} y={y + 4} textAnchor="end" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>
+                            {p === 0 ? '0' : `${p / 1000}k`}
                           </text>
                         </g>
                       );
                     })}
-                  </>
-                );
-              })()}
-            </svg>
-          </div>
-        </section>
+                    {MONTHS.map((m, i) => (
+                      <text key={m} x={mountain.mx(i)} y={mountain.MH - 10} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>
+                        {m.slice(0, 1)}
+                      </text>
+                    ))}
+                    <line x1={mountain.MPL} y1={mountain.my(19406)} x2={mountain.MW - mountain.MPR} y2={mountain.my(19406)} stroke="var(--ink-muted)" strokeDasharray="4 4" />
+                    <text x={mountain.MPL + 6} y={mountain.my(19406) + 14} fill="var(--ink-muted)" fontSize={11.5} fontWeight={600}>2024: 19,406p</text>
+                    <line x1={mountain.MPL} y1={mountain.my(21227)} x2={mountain.MW - mountain.MPR} y2={mountain.my(21227)} stroke="var(--chart-green)" strokeWidth={1.4} strokeDasharray="4 4" />
+                    <text x={mountain.MPL + 6} y={mountain.my(21227) - 5} fill="var(--ink-primary)" fontSize={11.5} fontWeight={700}>2025: 21,227p</text>
+                    <path d={mountain.area} fill="url(#reactPageGrad)" />
+                    <path d={mountain.line} fill="none" stroke="var(--chart-orange)" strokeWidth={2.5} strokeLinecap="round" />
+                    {mountain.pts.map(([x, y], i) => (
+                      <circle key={i} cx={x} cy={y} r={i === 10 ? 5 : 3.6} fill={i === 10 ? 'var(--chart-green)' : 'var(--chart-orange)'} stroke="var(--chart-halo)" strokeWidth={1.8} />
+                    ))}
+                  </svg>
+                </div>
+              </div>
+
+              <div>
+                <div className="section-bar">
+                  <div>
+                    <h2 className="block-title">
+                      <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                      Genre Breakdown
+                    </h2>
+                    <p className="block-sub">Click arc to filter shelf &amp; table</p>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+                  <svg viewBox="0 0 230 230" style={{ width: 200, height: 200, flexShrink: 0 }}>
+                    {sunburst.inner.map((arc) => {
+                      const active = !sbFilter || (sbFilter.kind === 'type' && sbFilter.value === arc.type);
+                      return (
+                        <path
+                          key={arc.type}
+                          d={arc.d}
+                          fill={arc.color}
+                          opacity={active ? 0.92 : 0.18}
+                          style={{ cursor: 'pointer' }}
+                          onClick={() => setSbFilter(sbFilter?.kind === 'type' && sbFilter.value === arc.type ? null : { kind: 'type', value: arc.type })}
+                        />
+                      );
+                    })}
+                    {sunburst.outer.map((arc) => {
+                      const active =
+                        !sbFilter ||
+                        (sbFilter.kind === 'type' && sbFilter.value === arc.type) ||
+                        (sbFilter.kind === 'genre' && sbFilter.value === arc.genre);
+                      return (
+                        <path
+                          key={`${arc.type}-${arc.genre}`}
+                          d={arc.d}
+                          fill={arc.color}
+                          opacity={active ? 0.9 : 0.15}
+                          style={{ cursor: 'pointer' }}
+                          onClick={() => setSbFilter(sbFilter?.kind === 'genre' && sbFilter.value === arc.genre ? null : { kind: 'genre', value: arc.genre })}
+                        />
+                      );
+                    })}
+                    <text x={sunburst.CX} y={sunburst.CY - 2} textAnchor="middle" fill="var(--ink-primary)" fontSize={24} fontWeight={700}>
+                      {books.items.filter(matchesFilter).length}
+                    </text>
+                    <text x={sunburst.CX} y={sunburst.CY + 16} textAnchor="middle" fill="var(--ink-muted)" fontSize={12.5} fontWeight={500}>
+                      {sbFilter ? sbFilter.value : 'All Books'}
+                    </text>
+                  </svg>
+                  <div style={{ flex: '1 1 160px', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                    {sunburst.outer.slice(0, 8).map((o) => (
+                      <button
+                        key={`${o.type}-${o.genre}`}
+                        onClick={() => setSbFilter(sbFilter?.kind === 'genre' && sbFilter.value === o.genre ? null : { kind: 'genre', value: o.genre })}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          padding: '0.28rem 0.4rem',
+                          border: 'none',
+                          borderBottom: '1px solid var(--border-subtle)',
+                          background: sbFilter?.value === o.genre ? 'var(--bg-subtle)' : 'transparent',
+                          fontSize: '0.9rem',
+                          fontWeight: sbFilter?.value === o.genre ? 700 : 500,
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                          <span style={{ width: 8, height: 8, borderRadius: '50%', background: o.color, display: 'inline-block' }} />
+                          {o.genre}
+                        </span>
+                        <span style={{ color: 'var(--ink-muted)' }}>{o.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
       )}
+
+      {books.csvLoaded && (
+        <>
+          <BlackworkDivider variant="band" />
+          <section className="bare-section">
+            <div className="section-bar">
+              <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                Rating Divergence vs. Goodreads
+              </h2>
+              <div className="control-group">
+                <button className={`toggle-btn ${divScope === 'top' ? 'active' : ''}`} onClick={() => setDivScope('top')}>
+                  Top 14
+                </button>
+                <button className={`toggle-btn ${divScope === 'all' ? 'active' : ''}`} onClick={() => setDivScope('all')}>
+                  All {books.items.length}
+                </button>
+              </div>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <svg viewBox={`0 0 840 ${26 + divBooks.length * 26 + 12}`} style={{ width: '100%', minWidth: 580, height: 'auto', display: 'block' }}>
+                {(() => {
+                  const DPL = 248;
+                  const DPR = 64;
+                  const dcw = 840 - DPL - DPR;
+                  const dx = (v: number) => DPL + ((v + 2.0) / 3.6) * dcw;
+                  const zeroX = dx(0);
+                  return (
+                    <>
+                      <line x1={zeroX} y1={20} x2={zeroX} y2={26 + divBooks.length * 26} stroke="var(--axis-line)" strokeWidth={1.1} />
+                      <text x={dx(-1.3)} y={14} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>← Lower than GR</text>
+                      <text x={zeroX} y={14} textAnchor="middle" fill="var(--ink-primary)" fontSize={12} fontWeight={700}>0</text>
+                      <text x={dx(0.85)} y={14} textAnchor="middle" fill="var(--ink-muted)" fontSize={12} fontWeight={600}>Higher than GR →</text>
+                      {divBooks.map((b, idx) => {
+                        const y = 26 + idx * 26 + 13;
+                        const xEnd = dx(b.delta);
+                        const col = b.delta >= 0 ? 'var(--chart-green)' : 'var(--chart-red)';
+                        const isSel = selectedBook?.title === b.title;
+                        const label = b.title.length > 31 ? `${b.title.slice(0, 30)}…` : b.title;
+                        return (
+                          <g key={`${b.title}-${idx}`} style={{ cursor: 'pointer' }} onClick={() => setSelectedTitle(b.title)}>
+                            {isSel && <rect x={4} y={y - 12} width={832} height={24} fill="var(--bg-subtle)" />}
+                            <text x={DPL - 12} y={y + 4} textAnchor="end" fill={isSel ? 'var(--ink-primary)' : 'var(--ink-secondary)'} fontSize={12.5} fontWeight={isSel ? 700 : 500}>
+                              {label}
+                            </text>
+                            <line x1={zeroX} y1={y} x2={xEnd} y2={y} stroke={col} strokeWidth={isSel ? 3 : 2.1} strokeLinecap="round" />
+                            <circle cx={xEnd} cy={y} r={isSel ? 5.5 : 4.4} fill={col} stroke="var(--chart-halo)" strokeWidth={1.4} />
+                            <text x={b.delta >= 0 ? xEnd + 9 : xEnd - 9} y={y + 4} textAnchor={b.delta >= 0 ? 'start' : 'end'} fill="var(--ink-primary)" fontSize={12.5} fontWeight={700}>
+                              {b.delta >= 0 ? '+' : ''}{b.delta.toFixed(2)}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </>
+                  );
+                })()}
+              </svg>
+            </div>
+          </section>
+        </>
+      )}
+
+      <BlackworkDivider variant="lattice" />
 
       <section className="bare-section">
         <div className="section-bar">
           <h2 className="block-title">
+            <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
             All Books ({filteredTable.length})
           </h2>
           <input

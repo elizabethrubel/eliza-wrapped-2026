@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { Wrapped2026Data } from '../types';
 
 interface Props {
@@ -24,10 +25,7 @@ export function PhotosView({ data }: Props) {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Camera Roll</h1>
-        <p className="page-meta">2026 EXIF Breakdown</p>
-      </div>
+      <BlackworkPageHeader title="Camera Roll" meta="2026 EXIF Breakdown" />
 
       <section className="kpi-strip">
         <div className="kpi-cell">
@@ -61,10 +59,15 @@ export function PhotosView({ data }: Props) {
 
       {p.ready && (
         <>
-          <section className="bare-section bare-section-first">
+          <BlackworkDivider variant="floret" />
+
+          <section className="bare-section">
             <div className="section-bar">
               <div>
-                <h2 className="block-title">Monthly Shutter Cadence</h2>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  Monthly Shutter Cadence
+                </h2>
                 <p className="block-sub">
                   {activeMonth
                     ? `${activeMonth.month}: ${activeMonth.total.toLocaleString()} total · ${activeMonth.phone.toLocaleString()} phone${hasSony ? ` · ${(activeMonth.sony ?? 0).toLocaleString()} Sony` : ''} · ${activeMonth.digicam.toLocaleString()} FinePix`
@@ -91,8 +94,8 @@ export function PhotosView({ data }: Props) {
                   const val = Math.round(maxMonth * frac);
                   return (
                     <g key={frac}>
-                      <line x1={48} x2={740} y1={y} y2={y} stroke={frac === 0 ? '#000000' : '#e5e5e5'} strokeDasharray={frac === 0 ? undefined : '2 4'} />
-                      <text x={40} y={y + 4} textAnchor="end" fontSize="11" fill="#767676">
+                      <line x1={48} x2={740} y1={y} y2={y} stroke={frac === 0 ? 'var(--axis-line)' : 'var(--grid-line)'} strokeDasharray={frac === 0 ? undefined : '2 4'} />
+                      <text x={40} y={y + 4} textAnchor="end" fontSize="12" fill="var(--ink-muted)">
                         {val}
                       </text>
                     </g>
@@ -123,17 +126,17 @@ export function PhotosView({ data }: Props) {
                       onMouseLeave={() => setHoveredMonth(null)}
                       style={{ cursor: 'pointer' }}
                     >
-                      {isHov && <rect x={x - 5} y={24} width={colW + 10} height={182} fill="#f4f4f4" />}
-                      {phoneH > 0 && <rect x={x} y={yBase - phoneH} width={colW} height={phoneH} fill="#1d6fd6" />}
-                      {sonyH > 0 && <rect x={x} y={yBase - phoneH - sonyH} width={colW} height={sonyH} fill="#119c6b" />}
-                      {otherH > 0 && <rect x={x} y={yBase - phoneH - sonyH - otherH} width={colW} height={otherH} fill="#c8c8c8" />}
+                      {isHov && <rect x={x - 5} y={24} width={colW + 10} height={182} fill="var(--bg-subtle)" />}
+                      {phoneH > 0 && <rect x={x} y={yBase - phoneH} width={colW} height={phoneH} fill="var(--chart-blue)" />}
+                      {sonyH > 0 && <rect x={x} y={yBase - phoneH - sonyH} width={colW} height={sonyH} fill="var(--chart-green)" />}
+                      {otherH > 0 && <rect x={x} y={yBase - phoneH - sonyH - otherH} width={colW} height={otherH} fill="var(--chart-neutral)" />}
                       {digiH > 0 && (
                         <rect
                           x={x}
                           y={yBase - phoneH - sonyH - otherH - digiH}
                           width={colW}
                           height={Math.max(3, digiH)}
-                          fill="#e05a2b"
+                          fill="var(--chart-orange)"
                         />
                       )}
 
@@ -142,19 +145,19 @@ export function PhotosView({ data }: Props) {
                           x={x + colW / 2}
                           y={yBase - totalBarH - 6}
                           textAnchor="middle"
-                          fontSize="11"
+                          fontSize="12"
                           fontWeight="700"
-                          fill="#000000"
+                          fill="var(--ink-primary)"
                         >
                           {v}
                         </text>
                       )}
 
-                      <text x={x + colW / 2} y={224} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#4a4a4a">
+                      <text x={x + colW / 2} y={224} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink-secondary)">
                         {m.month.slice(0, 3)}
                       </text>
                       {m.monthIndex === 9 && (
-                        <text x={x + colW / 2} y={240} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#000000">
+                        <text x={x + colW / 2} y={241} textAnchor="middle" fontSize="11.5" fontStyle="italic" fontWeight="600" fill="var(--ink-primary)">
                           Odin
                         </text>
                       )}
@@ -164,24 +167,29 @@ export function PhotosView({ data }: Props) {
               </svg>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.75rem', fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.75rem', fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: '#1d6fd6', marginRight: 5 }} />Pixel Phone</span>
+                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-blue)', marginRight: 5 }} />Pixel Phone</span>
                 {hasSony && (
-                  <span><span style={{ display: 'inline-block', width: 9, height: 9, background: '#119c6b', marginRight: 5 }} />Sony RX100 VII / a6700</span>
+                  <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-green)', marginRight: 5 }} />Sony RX100 VII / a6700</span>
                 )}
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: '#e05a2b', marginRight: 5 }} />2007 FinePix Z10fd</span>
-                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: '#c8c8c8', marginRight: 5 }} />Other</span>
+                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-orange)', marginRight: 5 }} />2007 FinePix Z10fd</span>
+                <span><span style={{ display: 'inline-block', width: 9, height: 9, background: 'var(--chart-neutral)', marginRight: 5 }} />Other</span>
               </div>
-              <span style={{ color: 'var(--ink-muted)' }}>
+              <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
                 Note: 2007 FinePix clock resets to Jan 1 on battery removal.
               </span>
             </div>
           </section>
 
+          <BlackworkDivider variant="lattice" />
+
           <section className="bare-section">
             <div className="section-bar">
-              <h2 className="block-title">EXIF Camera Models</h2>
+              <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                EXIF Camera Models
+              </h2>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', maxWidth: 680 }}>
@@ -203,7 +211,7 @@ export function PhotosView({ data }: Props) {
                             : isSony
                               ? 'var(--chart-green)'
                               : c.camera.includes('Unknown') || c.camera.includes('Web')
-                                ? '#c8c8c8'
+                                ? 'var(--chart-neutral)'
                                 : 'var(--chart-blue)',
                         }}
                       />

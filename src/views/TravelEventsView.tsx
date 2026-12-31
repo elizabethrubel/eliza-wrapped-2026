@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
 import type { MuseumVisit, Wrapped2026Data } from '../types';
 
 interface Props {
@@ -9,19 +10,19 @@ interface Props {
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const MONTH_FULL = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const CATEGORY_COLORS = [
-  '#e05a2b',
-  '#119c6b',
-  '#1d6fd6',
-  '#d99200',
-  '#d6336c',
-  '#7c3aed',
-  '#0d9488',
+  'var(--chart-orange)',
+  'var(--chart-green)',
+  'var(--chart-blue)',
+  'var(--chart-amber)',
+  'var(--chart-rose)',
+  'var(--chart-violet)',
+  'var(--chart-teal)',
 ];
 
 const CITY_COLORS: Record<string, string> = {
-  London: '#e05a2b',
-  Prague: '#1d6fd6',
-  Ghent: '#119c6b',
+  London: 'var(--chart-orange)',
+  Prague: 'var(--chart-blue)',
+  Ghent: 'var(--chart-green)',
 };
 
 function normalizeCategory(raw: string): string {
@@ -107,12 +108,10 @@ export function TravelEventsView({ data }: Props) {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Travel &amp; Culture</h1>
-        <p className="page-meta">
-          {data.travel.daysOutOfUk} days abroad · {museums?.total ?? 0} museums · {totalOffline} offline moments
-        </p>
-      </div>
+      <BlackworkPageHeader
+        title="Travel & Culture"
+        meta={`${data.travel.daysOutOfUk} days abroad · ${museums?.total ?? 0} museums · ${totalOffline} offline moments`}
+      />
 
       <section className="kpi-strip">
         <div className="kpi-cell">
@@ -136,11 +135,16 @@ export function TravelEventsView({ data }: Props) {
         </div>
       </section>
 
-      <section className="bare-section bare-section-first">
+      <BlackworkDivider variant="floret" />
+
+      <section className="bare-section">
         <div className="two-col" style={{ alignItems: 'start' }}>
           <div>
             <div className="section-bar">
-              <h2 className="block-title">Days by Country</h2>
+              <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                Days by Country
+              </h2>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               {countryDays.map(([country, days]) => (
@@ -162,7 +166,10 @@ export function TravelEventsView({ data }: Props) {
 
           <div style={{ overflowX: 'auto' }}>
             <div className="section-bar">
-              <h2 className="block-title">Trips ({data.travel.trips.length})</h2>
+              <h2 className="block-title">
+                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                Trips ({data.travel.trips.length})
+              </h2>
             </div>
             <table className="data-table">
               <thead>
@@ -178,7 +185,7 @@ export function TravelEventsView({ data }: Props) {
                   <tr key={`${t.country}-${t.dateLeft}-${i}`}>
                     <td style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{t.country}</td>
                     <td style={{ color: 'var(--ink-secondary)' }}>{t.cityOccasion}</td>
-                    <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)', fontSize: '0.78rem' }}>
+                    <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>
                       {t.dateLeft} → {t.dateBack.slice(5)}
                     </td>
                     <td className="mono" style={{ textAlign: 'right', fontWeight: 600 }}>{t.daysOut}</td>
@@ -191,148 +198,159 @@ export function TravelEventsView({ data }: Props) {
       </section>
 
       {museums && museums.total > 0 && (
-        <section className="bare-section">
-          <div className="section-bar">
-            <div>
-              <h2 className="block-title">Museum Visits by Month ({museums.total})</h2>
-              <p className="block-sub">Click a month or filter below</p>
-            </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.85rem', fontSize: '0.76rem', color: 'var(--ink-secondary)' }}>
-              {museums.cities.map((c) => (
-                <span key={c.city} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                  <span style={{ width: 8, height: 8, background: CITY_COLORS[c.city] ?? '#7c3aed', display: 'inline-block' }} />
-                  {c.city} ({c.count})
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(12, minmax(0, 1fr))',
-              gap: '0.3rem',
-              alignItems: 'end',
-              minHeight: 112,
-              paddingBottom: '0.75rem',
-              borderBottom: '1px solid var(--border-subtle)',
-              marginBottom: '1.25rem',
-            }}
-          >
-            {museumByMonth.map((visits, idx) => {
-              const monthNum = idx + 1;
-              const isSelected = activeMuseumMonth === monthNum;
-              const hasVisits = visits.length > 0;
-              return (
-                <button
-                  key={MONTH_FULL[idx]}
-                  type="button"
-                  disabled={!hasVisits}
-                  onClick={() => setActiveMuseumMonth(isSelected ? null : monthNum)}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'flex-end',
-                    gap: '0.25rem',
-                    padding: '0.25rem 0.1rem',
-                    border: isSelected ? '1px solid #000000' : '1px solid transparent',
-                    background: isSelected ? '#f4f4f4' : 'transparent',
-                    cursor: hasVisits ? 'pointer' : 'default',
-                    opacity: activeMuseumMonth !== null && !isSelected ? 0.3 : 1,
-                  }}
-                >
-                  <span className="mono" style={{ fontSize: '0.72rem', fontWeight: 700, color: hasVisits ? '#000000' : 'transparent' }}>
-                    {visits.length || '0'}
+        <>
+          <BlackworkDivider variant="band" />
+          <section className="bare-section">
+            <div className="section-bar">
+              <div>
+                <h2 className="block-title">
+                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                  Museum Visits by Month ({museums.total})
+                </h2>
+                <p className="block-sub">Click a month or filter below</p>
+              </div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.85rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                {museums.cities.map((c) => (
+                  <span key={c.city} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <span style={{ width: 8, height: 8, background: CITY_COLORS[c.city] ?? 'var(--chart-violet)', display: 'inline-block' }} />
+                    {c.city} ({c.count})
                   </span>
-                  <div style={{ display: 'flex', flexDirection: 'column-reverse', gap: 3, minHeight: 62, justifyContent: 'flex-start', alignItems: 'center', width: '100%' }}>
-                    {visits.length === 0 ? (
-                      <span style={{ width: '64%', height: 2, background: '#e5e5e5' }} />
-                    ) : (
-                      visits.map((v, vi) => (
-                        <span
-                          key={`${v.museum}-${vi}`}
-                          style={{
-                            width: '72%',
-                            height: 7,
-                            background: CITY_COLORS[v.city] ?? '#7c3aed',
-                          }}
-                        />
-                      ))
-                    )}
-                  </div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: isSelected ? 800 : 500, color: hasVisits ? '#000000' : 'var(--ink-muted)' }}>
-                    {MONTH_FULL[idx].slice(0, 3)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="section-bar">
-            <div className="control-group">
-              <button className={`toggle-btn ${museumFilter === 'all' ? 'active' : ''}`} onClick={() => setMuseumFilter('all')}>
-                All ({museums.total})
-              </button>
-              {museums.cities.map((c) => (
-                <button key={c.city} className={`toggle-btn ${museumFilter === c.city ? 'active' : ''}`} onClick={() => setMuseumFilter(c.city)}>
-                  {c.city} ({c.count})
-                </button>
-              ))}
-              <button className={`toggle-btn ${museumFilter === 'exhibits' ? 'active' : ''}`} onClick={() => setMuseumFilter('exhibits')}>
-                Exhibitions ({museums.specialExhibitsCount})
-              </button>
-              {(museumFilter !== 'all' || activeMuseumMonth !== null) && (
-                <button
-                  className="toggle-btn"
-                  onClick={() => {
-                    setMuseumFilter('all');
-                    setActiveMuseumMonth(null);
-                  }}
-                >
-                  Reset
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div style={{ overflowX: 'auto' }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Museum</th>
-                  <th>Exhibition</th>
-                  <th>City</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredMuseums.map((visit) => (
-                  <tr key={`${visit.dateIso}-${visit.museum}`}>
-                    <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>{formatMuseumDate(visit)}</td>
-                    <td style={{ fontWeight: 600 }}>{visit.museum}</td>
-                    <td style={{ color: 'var(--ink-secondary)' }}>{visit.hasExhibit ? visit.exhibit : 'Permanent collection'}</td>
-                    <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-secondary)' }}>{visit.city}</td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      {visit.link && (
-                        <a href={visit.link} target="_blank" rel="noreferrer" className="bare-link">
-                          Link <ExternalLink size={11} />
-                        </a>
-                      )}
-                    </td>
-                  </tr>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(12, minmax(0, 1fr))',
+                gap: '0.3rem',
+                alignItems: 'end',
+                minHeight: 112,
+                paddingBottom: '0.75rem',
+                borderBottom: '1px solid var(--border-subtle)',
+                marginBottom: '1.25rem',
+              }}
+            >
+              {museumByMonth.map((visits, idx) => {
+                const monthNum = idx + 1;
+                const isSelected = activeMuseumMonth === monthNum;
+                const hasVisits = visits.length > 0;
+                return (
+                  <button
+                    key={MONTH_FULL[idx]}
+                    type="button"
+                    disabled={!hasVisits}
+                    onClick={() => setActiveMuseumMonth(isSelected ? null : monthNum)}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'flex-end',
+                      gap: '0.25rem',
+                      padding: '0.25rem 0.1rem',
+                      border: isSelected ? '1px solid var(--embroidery)' : '1px solid transparent',
+                      background: isSelected ? 'var(--bg-subtle)' : 'transparent',
+                      cursor: hasVisits ? 'pointer' : 'default',
+                      opacity: activeMuseumMonth !== null && !isSelected ? 0.3 : 1,
+                    }}
+                  >
+                    <span className="mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: hasVisits ? 'var(--ink-primary)' : 'transparent' }}>
+                      {visits.length || '0'}
+                    </span>
+                    <div style={{ display: 'flex', flexDirection: 'column-reverse', gap: 3, minHeight: 62, justifyContent: 'flex-start', alignItems: 'center', width: '100%' }}>
+                      {visits.length === 0 ? (
+                        <span style={{ width: '64%', height: 2, background: 'var(--border-subtle)' }} />
+                      ) : (
+                        visits.map((v, vi) => (
+                          <span
+                            key={`${v.museum}-${vi}`}
+                            style={{
+                              width: '72%',
+                              height: 7,
+                              background: CITY_COLORS[v.city] ?? 'var(--chart-violet)',
+                            }}
+                          />
+                        ))
+                      )}
+                    </div>
+                    <span style={{ fontSize: '0.82rem', fontWeight: isSelected ? 700 : 500, color: hasVisits ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
+                      {MONTH_FULL[idx].slice(0, 3)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="section-bar">
+              <div className="control-group">
+                <button className={`toggle-btn ${museumFilter === 'all' ? 'active' : ''}`} onClick={() => setMuseumFilter('all')}>
+                  All ({museums.total})
+                </button>
+                {museums.cities.map((c) => (
+                  <button key={c.city} className={`toggle-btn ${museumFilter === c.city ? 'active' : ''}`} onClick={() => setMuseumFilter(c.city)}>
+                    {c.city} ({c.count})
+                  </button>
+                ))}
+                <button className={`toggle-btn ${museumFilter === 'exhibits' ? 'active' : ''}`} onClick={() => setMuseumFilter('exhibits')}>
+                  Exhibitions ({museums.specialExhibitsCount})
+                </button>
+                {(museumFilter !== 'all' || activeMuseumMonth !== null) && (
+                  <button
+                    className="toggle-btn"
+                    onClick={() => {
+                      setMuseumFilter('all');
+                      setActiveMuseumMonth(null);
+                    }}
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Museum</th>
+                    <th>Exhibition</th>
+                    <th>City</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredMuseums.map((visit) => (
+                    <tr key={`${visit.dateIso}-${visit.museum}`}>
+                      <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink-muted)' }}>{formatMuseumDate(visit)}</td>
+                      <td style={{ fontWeight: 600 }}>{visit.museum}</td>
+                      <td style={{ color: 'var(--ink-secondary)' }}>{visit.hasExhibit ? visit.exhibit : 'Permanent collection'}</td>
+                      <td style={{ whiteSpace: 'nowrap', color: 'var(--ink-secondary)' }}>{visit.city}</td>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        {visit.link && (
+                          <a href={visit.link} target="_blank" rel="noreferrer" className="bare-link">
+                            Link <ExternalLink size={11} />
+                          </a>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
       )}
+
+      <BlackworkDivider variant="lattice" />
 
       <section className="bare-section">
         <div className="section-bar">
           <div>
-            <h2 className="block-title">Offline Moments ({totalOffline})</h2>
+            <h2 className="block-title">
+              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+              Offline Moments ({totalOffline})
+            </h2>
             <p className="block-sub">
               {focused
                 ? `${focused.label}: ${focused.total} (${Math.round((focused.total / totalOffline) * 100)}%)`
@@ -382,10 +400,10 @@ export function TravelEventsView({ data }: Props) {
                       padding: '0.35rem 0.4rem',
                       border: 'none',
                       borderBottom: '1px solid var(--border-subtle)',
-                      background: isSelected ? '#f4f4f4' : 'transparent',
+                      background: isSelected ? 'var(--bg-subtle)' : 'transparent',
                       fontWeight: isSelected ? 700 : 500,
-                      fontSize: '0.82rem',
-                      color: '#000000',
+                      fontSize: '0.92rem',
+                      color: 'var(--ink-primary)',
                     }}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -404,7 +422,7 @@ export function TravelEventsView({ data }: Props) {
           <div style={{ overflowX: 'auto' }}>
             <svg viewBox="0 0 540 245" style={{ width: '100%', minWidth: 420, height: 'auto', display: 'block' }}>
               {MONTHS.map((m, mi) => (
-                <text key={`${m}-${mi}`} x={155 + (mi + 0.5) * 31} y={18} textAnchor="middle" fill="#767676" fontSize={11.5} fontWeight={600}>
+                <text key={`${m}-${mi}`} x={155 + (mi + 0.5) * 31} y={18} textAnchor="middle" fill="var(--ink-muted)" fontSize={12.5} fontWeight={600}>
                   {m}
                 </text>
               ))}
@@ -417,8 +435,8 @@ export function TravelEventsView({ data }: Props) {
                       x={146}
                       y={cy + 4}
                       textAnchor="end"
-                      fill={dimmed ? '#a3a3a3' : '#000000'}
-                      fontSize={11.5}
+                      fill={dimmed ? 'var(--ink-muted)' : 'var(--ink-primary)'}
+                      fontSize={12.5}
                       fontWeight={600}
                       style={{ cursor: 'pointer' }}
                       onClick={() => setActiveCat(activeCat === cat.label ? null : cat.label)}
@@ -434,11 +452,11 @@ export function TravelEventsView({ data }: Props) {
                             cx={cx}
                             cy={cy}
                             r={r}
-                            fill={val === 0 ? '#e5e5e5' : cat.color}
+                            fill={val === 0 ? 'var(--chart-empty)' : cat.color}
                             opacity={dimmed ? 0.14 : 0.94}
                           />
                           {val >= 2 && (
-                            <text x={cx} y={cy + 3.8} textAnchor="middle" fill="#ffffff" fontSize={10.5} fontWeight={700}>
+                            <text x={cx} y={cy + 4} textAnchor="middle" fill="#ffffff" fontSize={11} fontWeight={700}>
                               {val}
                             </text>
                           )}
