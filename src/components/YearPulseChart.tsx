@@ -11,12 +11,12 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const MENTORSHIP_MONTHLY = [9, 12, 9, 10, 15, 4, 0, 0, 0, 15, 8, 0];
 
 const MILESTONES: { m: number; label: string; sub: string; tier: 0 | 1 }[] = [
-  { m: 0, label: 'Off Social Media', sub: 'Right after Careless People (Dec 31)', tier: 0 },
+  { m: 0, label: 'Off Social', sub: 'Disabled social media', tier: 0 },
   { m: 4, label: '2007 Digicam', sub: 'Thrifted orange point & shoot', tier: 1 },
-  { m: 5, label: 'Ghent Mystery', sub: 'Peak reading (7 books) & 949 photos', tier: 0 },
-  { m: 8, label: 'Odin Arrives', sub: 'New dog joins the family!', tier: 1 },
-  { m: 9, label: 'New Flat', sub: 'Moved Oct 16–17 · 15 mentorships', tier: 0 },
-  { m: 11, label: 'UK Citizenship', sub: 'Application submitted Dec 3', tier: 0 },
+  { m: 5, label: 'Ghent', sub: '7 books · 949 photos', tier: 0 },
+  { m: 8, label: 'Odin', sub: 'Adopted dog', tier: 1 },
+  { m: 9, label: 'New Flat', sub: 'Moved Oct 16–17', tier: 0 },
+  { m: 11, label: 'UK Citizenship', sub: 'Submitted Dec 3', tier: 0 },
 ];
 
 type LayerKey = 'books' | 'mentorship' | 'travel' | 'events' | 'museums' | 'photos' | 'steps';
@@ -61,9 +61,10 @@ export function YearPulseChart({ data }: Props) {
       if (m >= 1 && m <= 12) eventsByMonth[m - 1] += 1;
     }
 
-    const museumsByMonth = data.museums?.monthly?.length === 12
-      ? data.museums.monthly
-      : (Array(12).fill(0) as number[]);
+    const museumsByMonth =
+      data.museums?.monthly?.length === 12
+        ? data.museums.monthly
+        : (Array(12).fill(0) as number[]);
 
     const photosByMonth = Array(12).fill(0) as number[];
     for (const pm of data.photos.monthly ?? []) {
@@ -82,18 +83,18 @@ export function YearPulseChart({ data }: Props) {
     const list: SeriesDef[] = [
       {
         key: 'books',
-        label: 'Books Finished',
+        label: 'Books',
         data: booksByMonth,
         max: Math.max(...booksByMonth, 8),
-        color: '#60a5fa',
+        color: '#1d6fd6',
         format: (v) => `${v}`,
       },
       {
         key: 'mentorship',
-        label: 'Mentorship Sessions',
+        label: 'Mentorship',
         data: MENTORSHIP_MONTHLY,
         max: Math.max(...MENTORSHIP_MONTHLY, 18),
-        color: '#f5b82e',
+        color: '#d99200',
         format: (v) => `${v}`,
       },
       {
@@ -101,15 +102,15 @@ export function YearPulseChart({ data }: Props) {
         label: 'Travel Days',
         data: travelByMonth,
         max: Math.max(...travelByMonth, 16),
-        color: '#34d399',
+        color: '#119c6b',
         format: (v) => `${v}d`,
       },
       {
         key: 'events',
-        label: 'Offline Moments',
+        label: 'Offline',
         data: eventsByMonth,
         max: Math.max(...eventsByMonth, 8),
-        color: '#c084fc',
+        color: '#7c3aed',
         format: (v) => `${v}`,
       },
     ];
@@ -117,10 +118,10 @@ export function YearPulseChart({ data }: Props) {
     if (data.museums && data.museums.total > 0) {
       list.push({
         key: 'museums',
-        label: 'Museum Visits',
+        label: 'Museums',
         data: museumsByMonth,
         max: Math.max(...museumsByMonth, 8),
-        color: '#fb7185',
+        color: '#d6336c',
         format: (v) => `${v}`,
       });
     }
@@ -128,10 +129,10 @@ export function YearPulseChart({ data }: Props) {
     if (data.photos.ready) {
       list.push({
         key: 'photos',
-        label: 'Photos Taken',
+        label: 'Photos',
         data: photosByMonth,
         max: Math.max(...photosByMonth, 950),
-        color: '#f97316',
+        color: '#e05a2b',
         format: (v) => v.toLocaleString(),
       });
     }
@@ -139,11 +140,11 @@ export function YearPulseChart({ data }: Props) {
     if (data.health?.ready) {
       list.push({
         key: 'steps',
-        label: 'Daily Steps Avg',
+        label: 'Steps/day',
         data: stepsByMonth,
         max: Math.max(...stepsByMonth, 9500),
-        color: '#2dd4bf',
-        format: (v) => (v > 0 ? `${v.toLocaleString()}/d` : '—'),
+        color: '#0d9488',
+        format: (v) => (v > 0 ? v.toLocaleString() : '—'),
       });
     }
 
@@ -155,11 +156,11 @@ export function YearPulseChart({ data }: Props) {
   };
 
   const W = 860;
-  const H = 336;
-  const PL = 64;
-  const PR = 66;
-  const PT = 66;
-  const PB = 42;
+  const H = 328;
+  const PL = 52;
+  const PR = 52;
+  const PT = 62;
+  const PB = 38;
   const cw = W - PL - PR;
   const ch = H - PT - PB;
   const xAt = (i: number) => PL + (i / 11) * cw;
@@ -168,54 +169,30 @@ export function YearPulseChart({ data }: Props) {
   const activeMilestone = hoveredMonth != null ? MILESTONES.find((ms) => ms.m === hoveredMonth) : null;
 
   return (
-    <section
-      style={{
-        background: 'var(--bg-card)',
-        color: '#f6f1e7',
-        borderRadius: 'var(--radius-md)',
-        padding: '1.45rem 1.5rem',
-        border: '1px solid var(--border-subtle)',
-        marginBottom: '2rem',
-        boxShadow: 'var(--shadow-card)',
-      }}
-    >
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.85rem', marginBottom: '0.85rem' }}>
-        <div>
-          <p className="eyebrow" style={{ color: '#f3a683', marginBottom: '0.2rem' }}>
-            Multi-Stream Year Pulse · Normalized Monthly Overlay
-          </p>
-          <h2 style={{ fontSize: '1.35rem', margin: 0, color: '#fffdf8', fontWeight: 800 }}>
-            2026 Monthly Rhythm — All Data Streams Overlaid
-          </h2>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: '#bdb5a8' }}>
-            Toggle streams on/off and hover any month to compare books, mentorship, travel, offline life, museums, photos &amp; steps against 2026 milestones.
-          </p>
-        </div>
+    <section className="bare-section bare-section-first">
+      <div className="section-bar">
+        <h2 className="block-title">2026 Monthly Rhythm</h2>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+        <div className="control-group">
           {seriesDefs.map((s) => {
             const on = activeLayers[s.key];
             return (
               <button
                 key={s.key}
                 type="button"
+                className={`toggle-btn ${on ? 'active' : ''}`}
                 onClick={() => toggleLayer(s.key)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  padding: '0.32rem 0.7rem',
-                  borderRadius: 999,
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  border: `1px solid ${on ? 'rgba(246,241,231,0.28)' : 'rgba(246,241,231,0.12)'}`,
-                  background: on ? 'rgba(255,253,248,0.1)' : 'transparent',
-                  color: on ? '#fffdf8' : '#8d8579',
-                  opacity: on ? 1 : 0.55,
-                  transition: 'all 0.15s ease',
-                }}
               >
-                <span style={{ width: 9, height: 9, borderRadius: '50%', background: s.color, display: 'inline-block' }} />
+                <span
+                  style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: '50%',
+                    background: s.color,
+                    display: 'inline-block',
+                    opacity: on ? 1 : 0.45,
+                  }}
+                />
                 {s.label}
               </button>
             );
@@ -223,53 +200,50 @@ export function YearPulseChart({ data }: Props) {
         </div>
       </div>
 
-      {/* Live Month Readout Strip */}
       <div
         style={{
-          minHeight: 38,
+          minHeight: 28,
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '0.6rem',
-          padding: '0.48rem 0.85rem',
-          borderRadius: 'var(--radius-sm)',
-          background: 'rgba(255,253,248,0.06)',
-          border: '1px solid rgba(255,253,248,0.09)',
-          marginBottom: '0.85rem',
-          fontSize: '0.8rem',
+          gap: '0.75rem',
+          paddingBottom: '0.65rem',
+          marginBottom: '0.5rem',
+          borderBottom: '1px solid var(--border-subtle)',
+          fontSize: '0.78rem',
+          color: 'var(--ink-secondary)',
         }}
       >
         {hoveredMonth != null ? (
           <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <strong style={{ color: '#fffdf8' }}>{MONTHS[hoveredMonth]} 2026</strong>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+              <strong style={{ color: '#000000' }}>{MONTHS[hoveredMonth]} 2026</strong>
               {activeMilestone && (
-                <span style={{ color: '#f5b82e', fontWeight: 700 }}>
-                  ★ {activeMilestone.label} — {activeMilestone.sub}
+                <span>
+                  {activeMilestone.label} — {activeMilestone.sub}
                 </span>
               )}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
               {seriesDefs
                 .filter((s) => activeLayers[s.key])
                 .map((s) => (
-                  <span key={s.key} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.32rem', color: '#e8e0d2' }}>
-                    <span style={{ width: 8, height: 8, borderRadius: '50%', background: s.color }} />
-                    <span>{s.label.split(' ')[0]}:</span>
-                    <strong style={{ color: '#fffdf8' }}>{s.format(s.data[hoveredMonth])}</strong>
+                  <span key={s.key} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: s.color }} />
+                    <span>{s.label}:</span>
+                    <strong style={{ color: '#000000' }}>{s.format(s.data[hoveredMonth])}</strong>
                   </span>
                 ))}
             </div>
           </>
         ) : (
-          <span style={{ color: '#a89f92' }}>
-            Hover any month column below to inspect exact counts across all enabled data streams — try enabling <strong>Museum Visits</strong>, <strong>Photos Taken</strong>, or <strong>Daily Steps</strong> too!
+          <span style={{ color: 'var(--ink-muted)' }}>
+            Hover any month to inspect exact counts across active streams.
           </span>
         )}
       </div>
 
-      {/* Smooth Multi-Layer Spline SVG */}
       <div style={{ width: '100%', overflowX: 'auto' }}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -278,19 +252,16 @@ export function YearPulseChart({ data }: Props) {
           aria-label="2026 Monthly Rhythm overlaying books, mentorship, travel, offline moments, museums, photos, and steps"
           onMouseLeave={() => setHoveredMonth(null)}
         >
-          {/* Hovered month spotlight column */}
           {hoveredMonth != null && (
             <rect
               x={xAt(hoveredMonth) - colW / 2}
               y={PT - 6}
               width={colW}
               height={ch + 12}
-              rx={8}
-              fill="rgba(255,253,248,0.07)"
+              fill="#f4f4f4"
             />
           )}
 
-          {/* Month vertical gridlines + labels */}
           {MONTHS.map((m, i) => {
             const x = xAt(i);
             const isHov = hoveredMonth === i;
@@ -301,15 +272,15 @@ export function YearPulseChart({ data }: Props) {
                   y1={PT}
                   x2={x}
                   y2={H - PB}
-                  stroke={isHov ? 'rgba(255,253,248,0.28)' : 'rgba(255,253,248,0.1)'}
-                  strokeDasharray="3 4"
+                  stroke={isHov ? '#000000' : '#e5e5e5'}
+                  strokeDasharray={isHov ? undefined : '2 4'}
                 />
                 <text
                   x={x}
-                  y={H - 14}
+                  y={H - 12}
                   textAnchor="middle"
-                  fill={isHov ? '#fffdf8' : '#a89f92'}
-                  fontSize="12"
+                  fill={isHov ? '#000000' : '#767676'}
+                  fontSize="11.5"
                   fontWeight={isHov ? '800' : '600'}
                 >
                   {m}
@@ -318,23 +289,23 @@ export function YearPulseChart({ data }: Props) {
             );
           })}
 
-          {/* Staggered 2026 Milestone Pins (zero overlap / clipping) */}
+          <line x1={PL} y1={H - PB} x2={W - PR} y2={H - PB} stroke="#000000" strokeWidth="1" />
+
           {MILESTONES.map((ms) => {
             const x = xAt(ms.m);
-            const dotY = ms.tier === 1 ? PT - 32 : PT - 12;
-            const textY = dotY - 11;
+            const dotY = ms.tier === 1 ? PT - 30 : PT - 11;
+            const textY = dotY - 9;
             return (
               <g key={ms.label} style={{ cursor: 'pointer' }} onMouseEnter={() => setHoveredMonth(ms.m)}>
-                <line x1={x} y1={dotY + 5} x2={x} y2={H - PB} stroke="#f5b82e" strokeWidth="1.25" opacity="0.45" />
-                <circle cx={x} cy={dotY} r="4.8" fill="#f5b82e" />
-                <text x={x} y={textY} textAnchor="middle" fill="#fffdf8" fontSize="12" fontWeight="700">
+                <line x1={x} y1={dotY + 4} x2={x} y2={H - PB} stroke="#000000" strokeWidth="1" opacity="0.22" />
+                <circle cx={x} cy={dotY} r="3.5" fill="#000000" />
+                <text x={x} y={textY} textAnchor="middle" fill="#000000" fontSize="11" fontWeight="700">
                   {ms.label}
                 </text>
               </g>
             );
           })}
 
-          {/* Smooth Cubic Bezier Wave Paths */}
           {seriesDefs.map((s) => {
             if (!activeLayers[s.key]) return null;
             const pts = s.data.map((v, i) => [xAt(i), PT + ch - (v / s.max) * ch] as const);
@@ -347,30 +318,29 @@ export function YearPulseChart({ data }: Props) {
             }
             return (
               <g key={s.key}>
-                <path d={d} fill="none" stroke={s.color} strokeWidth="2.8" strokeLinecap="round" opacity="0.95" />
+                <path d={d} fill="none" stroke={s.color} strokeWidth="2.5" strokeLinecap="round" />
                 {pts.map(([px, py], i) => (
                   <circle
                     key={`${s.key}-${i}`}
                     cx={px}
                     cy={py}
-                    r={hoveredMonth === i ? 6 : 4.2}
+                    r={hoveredMonth === i ? 5.5 : 3.8}
                     fill={s.color}
-                    stroke="#1d1b19"
-                    strokeWidth="2"
+                    stroke="#ffffff"
+                    strokeWidth="1.8"
                   />
                 ))}
               </g>
             );
           })}
 
-          {/* Full-column invisible hover targets */}
           {MONTHS.map((m, i) => (
             <rect
               key={`hz-${m}`}
               x={xAt(i) - colW / 2}
-              y={PT - 42}
+              y={PT - 40}
               width={colW}
-              height={ch + 52}
+              height={ch + 50}
               fill="transparent"
               style={{ cursor: 'pointer' }}
               onMouseEnter={() => setHoveredMonth(i)}
@@ -378,10 +348,6 @@ export function YearPulseChart({ data }: Props) {
           ))}
         </svg>
       </div>
-
-      <p style={{ margin: '0.6rem 0 0', fontSize: '0.78rem', color: '#a89f92' }}>
-        Clear year arc: heavy reading &amp; mentorship in H1 → March culture burst (8 museums) → summer travel &amp; Ghent mystery peak (949 photos) → Odin &amp; flat move (Sep–Oct) → October mentorship comeback &amp; November vibe-coding sprint.
-      </p>
     </section>
   );
 }
