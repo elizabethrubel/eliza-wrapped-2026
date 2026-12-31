@@ -195,17 +195,25 @@ export function BlackworkPageHeader({
 }
 
 /* ============================================================================
- * Dynamic Scroll-Driven Elizabethan Blackwork Side Motifs
+ * Dynamic 4-Layer Parallax Elizabethan Blackwork Side Motifs
  *
- * Calm, textile-native scroll choreography (respects prefers-reduced-motion):
- *   1. Dense outer lattice glides smoothly upward at 0.16x scroll (wrapped
- *      seamlessly over 1008px so it never runs out on long pages).
- *   2. Transitional X-sprigs & inner florets progressively stitch & unstitch
- *      along a gentle travelling sine wave (stroke-dashoffset + subtle bloom),
- *      organically reshaping the embroidered silhouette as you scroll.
- *   3. Detached floating quatrefoils drift at a slower depth parallax (0.08x),
- *      gently turn a few degrees, and catch a soft Burnished Goldwork glint at
- *      their center diamond as they bloom.
+ * Strictly zero rotation — every stitch stays locked to the authentic
+ * orthogonal + 45° Holbein counted-thread linen grid while dynamically
+ * changing size and geometry as you scroll:
+ *
+ *   Layer 1 (0.05× scroll) — Deep Ground Trellis:
+ *     Faint large-scale diamond loom lattice resting behind the motifs.
+ *   Layer 2 (0.12× scroll) — Outer Dense Blackwork Band:
+ *     Heavy shaded edge florets whose inner lozenges & cross-hatches gently
+ *     expand and contract in density as you scroll.
+ *   Layer 3 (0.22× scroll) — Mid-Band Morphing Florets & Extending Sprigs:
+ *     Medium florets whose cardinal petals bloom outward while nested inner
+ *     diamonds morph into 8-point stars, plus diagonal X-sprigs that physically
+ *     extend/retract and stitch/unstitch along the 45° grid.
+ *   Layer 4 (0.34× scroll) — Foreground Solitary Florets & Eyelets:
+ *     Detached inner motifs gliding fastest across the 3 slower planes,
+ *     morphing cleanly from compact diamond seeds → blooming quatrefoils with
+ *     extending eyelet stems and a scaling Burnished Goldwork center jewel.
  * ============================================================================ */
 
 const PITCH = 42;
@@ -335,6 +343,25 @@ const RIGHT_MOTIF_NODES: MotifNode[] = [
   { c: 1, r: 23, kind: 'dense' },
 ];
 
+// Deep Layer 1: sparse architectural Holbein ground diamonds (subtle slow background loom)
+const GROUND_LOOM_NODES: { c: number; r: number; size: number }[] = [
+  { c: 1.5, r: 1.5, size: 54 },
+  { c: 3.5, r: 4.5, size: 42 },
+  { c: 1.5, r: 8.5, size: 58 },
+  { c: 4.2, r: 11.5, size: 38 },
+  { c: 2.0, r: 15.5, size: 56 },
+  { c: 4.5, r: 18.5, size: 40 },
+  { c: 1.8, r: 21.8, size: 50 },
+];
+
+// Foreground Layer 4 extra delicate diamond eyelets to amplify depth motion
+const FOREGROUND_EYELETS: { c: number; r: number }[] = [
+  { c: 4.5, r: 2.5 },
+  { c: 5.2, r: 9.5 },
+  { c: 4.8, r: 14.2 },
+  { c: 5.4, r: 19.5 },
+];
+
 const QUATREFOIL_PETALS = [
   'M 0 -7 L 7 0 L 0 7 L -7 0 Z',
   'M 0 -7 L -13.5 -17.5 L -13.5 -28.5 L 0 -40.5 L 13.5 -28.5 L 13.5 -17.5 Z',
@@ -343,7 +370,14 @@ const QUATREFOIL_PETALS = [
   'M 7 0 L 17.5 -13.5 L 28.5 -13.5 L 40.5 0 L 28.5 13.5 L 17.5 13.5 Z',
 ].join(' ');
 
+// Individual cardinal petals so they can expand/contract radially along N/S/E/W without rotating
+const PETAL_N = 'M 0 -7 L -13.5 -17.5 L -13.5 -28.5 L 0 -40.5 L 13.5 -28.5 L 13.5 -17.5 Z';
+const PETAL_S = 'M 0 7 L 13.5 17.5 L 13.5 28.5 L 0 40.5 L -13.5 28.5 L -13.5 17.5 Z';
+const PETAL_W = 'M -7 0 L -17.5 -13.5 L -28.5 -13.5 L -40.5 0 L -28.5 13.5 L -17.5 13.5 Z';
+const PETAL_E = 'M 7 0 L 17.5 -13.5 L 28.5 -13.5 L 40.5 0 L 28.5 13.5 L 17.5 13.5 Z';
+
 const CENTER_DIAMOND = 'M 0 -7 L 7 0 L 0 7 L -7 0 Z';
+const OUTER_LOZENGE = 'M 0 -18 L 18 0 L 0 18 L -18 0 Z';
 
 const DENSE_SHADING_PATH = [
   'M 0 -12.5 L 12.5 0 L 0 12.5 L -12.5 0 Z',
@@ -375,36 +409,76 @@ function renderArmPaths(dirs: ArmDir[], startDist: number): string {
   return parts.join(' ');
 }
 
-function renderStaticEdgeNode(node: MotifNode, side: 'left' | 'right', tileOffset: number) {
+function renderGroundLoomNode(
+  node: { c: number; r: number; size: number },
+  side: 'left' | 'right',
+  tileOffset: number,
+) {
   const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
   const cy = node.r * PITCH + tileOffset * TILE_H;
-  const key = `${side}-base-${node.c}-${node.r}-${tileOffset}`;
+  const s = node.size;
+  const h = s * 0.52;
+  const phase = ((node.r * 0.31 + node.c * 0.7 + (side === 'right' ? 1.9 : 0)) % 6.28).toFixed(2);
+  const key = `${side}-ground-${node.c}-${node.r}-${tileOffset}`;
 
-  if (node.kind === 'dense') {
-    return (
-      <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.94}>
-        <path d={QUATREFOIL_PETALS} strokeWidth={3.6} opacity={0.14} />
-        <path d={QUATREFOIL_PETALS} strokeWidth={1.95} />
-        <path d={DENSE_SHADING_PATH} strokeWidth={1.65} stroke="var(--motif-ink-deep)" />
-        <path d="M -9 -9 L 9 9 M 9 -9 L -9 9" strokeWidth={2.7} stroke="var(--motif-ink-deep)" />
-        <path d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 5)} strokeWidth={1.65} />
-      </g>
-    );
-  }
-
-  // 'medium' node on outer/mid band
-  const phase = ((node.r * 0.42 + node.c * 0.9 + (side === 'right' ? 1.7 : 0)) % 6.28).toFixed(2);
-  const isInner = node.c >= 2;
   return (
-    <g
-      key={key}
-      transform={`translate(${cx} ${cy})`}
-      data-bw-kind={isInner ? 'fringe' : undefined}
-      data-bw-phase={isInner ? phase : undefined}
-      opacity={0.84}
-    >
-      <path d={QUATREFOIL_PETALS} strokeWidth={1.7} pathLength={1} />
-      <path d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 5)} strokeWidth={1.5} />
+    <g key={key} transform={`translate(${cx} ${cy})`}>
+      <g data-bw-kind="ground-cell" data-bw-phase={phase} opacity={0.22}>
+        {/* Outer architectural Holbein diamond */}
+        <path
+          d={`M 0 ${-s} L ${s} 0 L 0 ${s} L ${-s} 0 Z`}
+          strokeWidth={0.95}
+          strokeDasharray="4 4"
+        />
+        {/* Inner nested lozenge + orthogonal crosshairs */}
+        <path
+          data-bw-inner="1"
+          d={`M 0 ${-h} L ${h} 0 L 0 ${h} L ${-h} 0 Z M 0 ${-s * 0.82} L 0 ${s * 0.82} M ${-s * 0.82} 0 L ${s * 0.82} 0`}
+          strokeWidth={0.85}
+          opacity={0.7}
+        />
+      </g>
+    </g>
+  );
+}
+
+function renderDenseNode(node: MotifNode, side: 'left' | 'right', tileOffset: number) {
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = node.r * PITCH + tileOffset * TILE_H;
+  const key = `${side}-dense-${node.c}-${node.r}-${tileOffset}`;
+  const phase = ((node.r * 0.36 + node.c * 0.85 + (side === 'right' ? 1.3 : 0)) % 6.28).toFixed(2);
+
+  return (
+    <g key={key} transform={`translate(${cx} ${cy})`} opacity={0.94}>
+      <path d={QUATREFOIL_PETALS} strokeWidth={3.4} opacity={0.13} />
+      <path d={QUATREFOIL_PETALS} strokeWidth={1.9} />
+      {/* Inner shading geometry subtly scales & breathes without rotating */}
+      <g data-bw-kind="dense-core" data-bw-phase={phase}>
+        <path d={DENSE_SHADING_PATH} strokeWidth={1.6} stroke="var(--motif-ink-deep)" />
+        <path d="M -9 -9 L 9 9 M 9 -9 L -9 9" strokeWidth={2.5} stroke="var(--motif-ink-deep)" />
+      </g>
+      <path d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 5)} strokeWidth={1.6} />
+    </g>
+  );
+}
+
+function renderMediumMorphNode(node: MotifNode, side: 'left' | 'right', tileOffset: number) {
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = node.r * PITCH + tileOffset * TILE_H;
+  const key = `${side}-mid-${node.c}-${node.r}-${tileOffset}`;
+  const phase = ((node.r * 0.44 + node.c * 0.95 + (side === 'right' ? 1.8 : 0)) % 6.28).toFixed(2);
+
+  return (
+    <g key={key} transform={`translate(${cx} ${cy})`}>
+      <g data-bw-kind="mid-morph" data-bw-phase={phase} opacity={0.82}>
+        {/* Outer quatrefoil scales cleanly on-grid */}
+        <path data-bw-petals="1" d={QUATREFOIL_PETALS} strokeWidth={1.65} />
+        {/* Nested Holbein lozenge & diagonal arms morph independently in size */}
+        <g data-bw-inner="1">
+          <path d={OUTER_LOZENGE} strokeWidth={1.25} stroke="var(--motif-ink-deep)" opacity={0.75} />
+          <path d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 6)} strokeWidth={1.45} />
+        </g>
+      </g>
     </g>
   );
 }
@@ -414,23 +488,15 @@ function renderSprigNode(node: MotifNode, side: 'left' | 'right', tileOffset: nu
   const cy = node.r * PITCH + tileOffset * TILE_H;
   const key = `${side}-sprig-${node.c}-${node.r}-${tileOffset}`;
   const dirs = node.arms ?? (['nw', 'ne', 'sw', 'se'] as ArmDir[]);
-  const phase = ((node.r * 0.55 + node.c * 1.1 + (side === 'right' ? 2.1 : 0)) % 6.28).toFixed(2);
+  const phase = ((node.r * 0.55 + node.c * 1.15 + (side === 'right' ? 2.1 : 0)) % 6.28).toFixed(2);
 
   return (
-    <g
-      key={key}
-      transform={`translate(${cx} ${cy})`}
-      data-bw-kind="sprig"
-      data-bw-phase={phase}
-      opacity={0.76}
-    >
-      <path
-        d={renderArmPaths(dirs, 0)}
-        strokeWidth={1.55}
-        pathLength={1}
-        strokeDasharray="1"
-        strokeDashoffset="0"
-      />
+    <g key={key} transform={`translate(${cx} ${cy})`}>
+      <g data-bw-kind="sprig" data-bw-phase={phase} opacity={0.76}>
+        {/* Center seed diamond counter-scales while all arms grow symmetrically outward */}
+        <path data-bw-seed="1" d="M 0 -5 L 5 0 L 0 5 L -5 0 Z" strokeWidth={1.35} />
+        <path data-bw-arms="1" d={renderArmPaths(dirs, 4)} strokeWidth={1.5} />
+      </g>
     </g>
   );
 }
@@ -443,28 +509,52 @@ function renderFloatingFloret(node: MotifNode, side: 'left' | 'right', tileOffse
 
   return (
     <g key={key} transform={`translate(${cx} ${cy})`}>
-      <g
-        data-bw-kind="floret"
-        data-bw-phase={phase}
-        opacity={0.72}
-      >
+      <g data-bw-kind="floret" data-bw-phase={phase} opacity={0.76}>
+        {/* Cardinal petals expand symmetrically along N/S/E/W axes (zero rotation, intact paths) */}
+        <path data-bw-petal="n" d={PETAL_N} strokeWidth={1.45} />
+        <path data-bw-petal="s" d={PETAL_S} strokeWidth={1.45} />
+        <path data-bw-petal="w" d={PETAL_W} strokeWidth={1.45} />
+        <path data-bw-petal="e" d={PETAL_E} strokeWidth={1.45} />
+        {/* Diagonal eyelet stems that extend symmetrically as the floret opens */}
         <path
-          data-bw-petals="1"
-          d={QUATREFOIL_PETALS}
-          strokeWidth={1.55}
-          pathLength={1}
-          strokeDasharray="1"
-          strokeDashoffset="0"
+          data-bw-stems="1"
+          d={renderArmPaths(['nw', 'ne', 'sw', 'se'], 7)}
+          strokeWidth={1.15}
+          opacity={0.45}
         />
+        {/* Outer diamond frame that counter-scales to morph silhouette geometry */}
+        <path data-bw-frame="1" d={OUTER_LOZENGE} strokeWidth={1.15} opacity={0.4} />
+        {/* Center jewel + Burnished Goldwork glint */}
+        <path d={CENTER_DIAMOND} strokeWidth={1.45} />
         <path
           data-bw-gold="1"
           d={CENTER_DIAMOND}
           stroke="var(--chart-gold)"
           fill="var(--chart-gold)"
-          fillOpacity={0.18}
+          fillOpacity={0.22}
           strokeWidth={1.35}
           opacity={0}
         />
+      </g>
+    </g>
+  );
+}
+
+function renderForegroundEyelet(
+  node: { c: number; r: number },
+  side: 'left' | 'right',
+  tileOffset: number,
+) {
+  const cx = side === 'left' ? node.c * PITCH : TILE_W - node.c * PITCH;
+  const cy = node.r * PITCH + tileOffset * TILE_H;
+  const key = `${side}-eyelet-${node.c}-${node.r}-${tileOffset}`;
+  const phase = ((node.r * 0.62 + node.c * 1.4 + (side === 'right' ? 2.6 : 0)) % 6.28).toFixed(2);
+
+  return (
+    <g key={key} transform={`translate(${cx} ${cy})`}>
+      <g data-bw-kind="eyelet" data-bw-phase={phase} opacity={0.55}>
+        <path data-bw-outer="1" d="M 0 -13 L 13 0 L 0 13 L -13 0 Z" strokeWidth={1.15} />
+        <path data-bw-core="1" d="M 0 -5.5 L 5.5 0 L 0 5.5 L -5.5 0 Z" stroke="var(--chart-gold)" strokeWidth={1.25} />
       </g>
     </g>
   );
@@ -479,10 +569,12 @@ function SideTapestry({
   nodes: MotifNode[];
   svgRef: React.RefObject<SVGSVGElement | null>;
 }) {
-  const baseNodes = nodes.filter((n) => n.kind === 'dense' || n.kind === 'medium');
+  const denseNodes = nodes.filter((n) => n.kind === 'dense');
+  const mediumNodes = nodes.filter((n) => n.kind === 'medium');
   const sprigNodes = nodes.filter((n) => n.kind === 'sprig');
   const floatNodes = nodes.filter((n) => n.kind === 'light');
-  const tileOffsets = [0, 1];
+  // Three vertical tiles ensure seamless wrap even on tall 1440p/4K viewports
+  const tileOffsets = [0, 1, 2];
 
   return (
     <svg
@@ -492,19 +584,53 @@ function SideTapestry({
       preserveAspectRatio={side === 'left' ? 'xMinYMin slice' : 'xMaxYMin slice'}
     >
       <g fill="none" stroke="var(--motif-ink)" strokeLinecap="round" strokeLinejoin="round">
-        {/* Layer 1: Dense & medium lattice gliding at calm 0.16x scroll */}
-        <g data-bw-layer="base" className="bw-scroll-layer">
-          {tileOffsets.flatMap((t) => baseNodes.map((n) => renderStaticEdgeNode(n, side, t)))}
+        {/* Layer 1 (0.05×): Deep architectural ground loom */}
+        <g data-bw-layer="ground" className="bw-scroll-layer">
+          {tileOffsets.flatMap((t) => GROUND_LOOM_NODES.map((n) => renderGroundLoomNode(n, side, t)))}
+        </g>
+
+        {/* Layer 2 (0.12×): Dense edge blackwork lattice */}
+        <g data-bw-layer="dense" className="bw-scroll-layer">
+          {tileOffsets.flatMap((t) => denseNodes.map((n) => renderDenseNode(n, side, t)))}
+        </g>
+
+        {/* Layer 3 (0.22×): Mid-band morphing florets & extending sprigs */}
+        <g data-bw-layer="mid" className="bw-scroll-layer">
+          {tileOffsets.flatMap((t) => mediumNodes.map((n) => renderMediumMorphNode(n, side, t)))}
           {tileOffsets.flatMap((t) => sprigNodes.map((n) => renderSprigNode(n, side, t)))}
         </g>
 
-        {/* Layer 2: Floating solitary florets drifting at slower 0.09x depth parallax */}
-        <g data-bw-layer="float" className="bw-scroll-layer">
+        {/* Layer 4 (0.34×): Foreground blooming florets & diamond eyelets */}
+        <g data-bw-layer="front" className="bw-scroll-layer">
           {tileOffsets.flatMap((t) => floatNodes.map((n) => renderFloatingFloret(n, side, t)))}
+          {tileOffsets.flatMap((t) => FOREGROUND_EYELETS.map((n) => renderForegroundEyelet(n, side, t)))}
         </g>
       </g>
     </svg>
   );
+}
+
+interface CachedTapestry {
+  groundLayer: SVGGElement | null;
+  denseLayer: SVGGElement | null;
+  midLayer: SVGGElement | null;
+  frontLayer: SVGGElement | null;
+  groundCells: { el: SVGGElement; inner: SVGPathElement | null; phase: number }[];
+  denseCores: { el: SVGGElement; phase: number }[];
+  midMorphs: { el: SVGGElement; petals: SVGPathElement | null; inner: SVGGElement | null; phase: number }[];
+  sprigs: { el: SVGGElement; seed: SVGPathElement | null; arms: SVGPathElement | null; phase: number }[];
+  florets: {
+    el: SVGGElement;
+    pN: SVGPathElement | null;
+    pS: SVGPathElement | null;
+    pW: SVGPathElement | null;
+    pE: SVGPathElement | null;
+    stems: SVGPathElement | null;
+    frame: SVGPathElement | null;
+    gold: SVGPathElement | null;
+    phase: number;
+  }[];
+  eyelets: { el: SVGGElement; outer: SVGPathElement | null; core: SVGPathElement | null; phase: number }[];
 }
 
 export function BlackworkSideMotifs() {
@@ -516,68 +642,174 @@ export function BlackworkSideMotifs() {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
+    // Cache DOM references once so scroll rAF stays silky 60fps with zero per-frame queries
+    const cached: CachedTapestry[] = [leftSvgRef.current, rightSvgRef.current]
+      .filter((svg): svg is SVGSVGElement => Boolean(svg))
+      .map((svg) => ({
+        groundLayer: svg.querySelector<SVGGElement>('[data-bw-layer="ground"]'),
+        denseLayer: svg.querySelector<SVGGElement>('[data-bw-layer="dense"]'),
+        midLayer: svg.querySelector<SVGGElement>('[data-bw-layer="mid"]'),
+        frontLayer: svg.querySelector<SVGGElement>('[data-bw-layer="front"]'),
+        groundCells: Array.from(svg.querySelectorAll<SVGGElement>('[data-bw-kind="ground-cell"]')).map((el) => ({
+          el,
+          inner: el.querySelector<SVGPathElement>('[data-bw-inner="1"]'),
+          phase: Number(el.dataset.bwPhase || 0),
+        })),
+        denseCores: Array.from(svg.querySelectorAll<SVGGElement>('[data-bw-kind="dense-core"]')).map((el) => ({
+          el,
+          phase: Number(el.dataset.bwPhase || 0),
+        })),
+        midMorphs: Array.from(svg.querySelectorAll<SVGGElement>('[data-bw-kind="mid-morph"]')).map((el) => ({
+          el,
+          petals: el.querySelector<SVGPathElement>('[data-bw-petals="1"]'),
+          inner: el.querySelector<SVGGElement>('[data-bw-inner="1"]'),
+          phase: Number(el.dataset.bwPhase || 0),
+        })),
+        sprigs: Array.from(svg.querySelectorAll<SVGGElement>('[data-bw-kind="sprig"]')).map((el) => ({
+          el,
+          seed: el.querySelector<SVGPathElement>('[data-bw-seed="1"]'),
+          arms: el.querySelector<SVGPathElement>('[data-bw-arms="1"]'),
+          phase: Number(el.dataset.bwPhase || 0),
+        })),
+        florets: Array.from(svg.querySelectorAll<SVGGElement>('[data-bw-kind="floret"]')).map((el) => ({
+          el,
+          pN: el.querySelector<SVGPathElement>('[data-bw-petal="n"]'),
+          pS: el.querySelector<SVGPathElement>('[data-bw-petal="s"]'),
+          pW: el.querySelector<SVGPathElement>('[data-bw-petal="w"]'),
+          pE: el.querySelector<SVGPathElement>('[data-bw-petal="e"]'),
+          stems: el.querySelector<SVGPathElement>('[data-bw-stems="1"]'),
+          frame: el.querySelector<SVGPathElement>('[data-bw-frame="1"]'),
+          gold: el.querySelector<SVGPathElement>('[data-bw-gold="1"]'),
+          phase: Number(el.dataset.bwPhase || 0),
+        })),
+        eyelets: Array.from(svg.querySelectorAll<SVGGElement>('[data-bw-kind="eyelet"]')).map((el) => ({
+          el,
+          outer: el.querySelector<SVGPathElement>('[data-bw-outer="1"]'),
+          core: el.querySelector<SVGPathElement>('[data-bw-core="1"]'),
+          phase: Number(el.dataset.bwPhase || 0),
+        })),
+      }));
+
     let rafId: number | null = null;
 
     const updateMotifs = () => {
       rafId = null;
       const y = window.scrollY || 0;
-      const wave = y * 0.0042;
-      const baseShift = -((y * 0.16) % TILE_H);
-      const floatShift = -((y * 0.09) % TILE_H);
+      const wave = y * 0.0048;
 
-      const svgs = [leftSvgRef.current, rightSvgRef.current];
-      for (const svg of svgs) {
-        if (!svg) continue;
+      // Four distinct parallax speeds for genuine multi-plane silk depth
+      const groundShift = -((y * 0.05) % TILE_H);
+      const denseShift = -((y * 0.12) % TILE_H);
+      const midShift = -((y * 0.22) % TILE_H);
+      const frontShift = -((y * 0.34) % TILE_H);
 
-        const baseLayer = svg.querySelector<SVGGElement>('[data-bw-layer="base"]');
-        const floatLayer = svg.querySelector<SVGGElement>('[data-bw-layer="float"]');
-        if (baseLayer) baseLayer.setAttribute('transform', `translate(0 ${baseShift.toFixed(1)})`);
-        if (floatLayer) floatLayer.setAttribute('transform', `translate(0 ${floatShift.toFixed(1)})`);
+      for (const tap of cached) {
+        if (tap.groundLayer) tap.groundLayer.setAttribute('transform', `translate(0 ${groundShift.toFixed(1)})`);
+        if (tap.denseLayer) tap.denseLayer.setAttribute('transform', `translate(0 ${denseShift.toFixed(1)})`);
+        if (tap.midLayer) tap.midLayer.setAttribute('transform', `translate(0 ${midShift.toFixed(1)})`);
+        if (tap.frontLayer) tap.frontLayer.setAttribute('transform', `translate(0 ${frontShift.toFixed(1)})`);
 
-        // Gently breathe inner medium florets so the border silhouette undulates organically
-        const fringes = svg.querySelectorAll<SVGGElement>('[data-bw-kind="fringe"]');
-        fringes.forEach((el) => {
-          const ph = Number(el.dataset.bwPhase || 0);
-          const s = (Math.sin(wave * 0.85 + ph) + 1) * 0.5; // 0..1
-          el.setAttribute('opacity', (0.58 + s * 0.34).toFixed(2));
-        });
-
-        // Progressively stitch & unstitch diagonal X-sprigs as you scroll
-        const sprigs = svg.querySelectorAll<SVGGElement>('[data-bw-kind="sprig"]');
-        sprigs.forEach((el) => {
-          const ph = Number(el.dataset.bwPhase || 0);
-          const s = (Math.sin(wave * 1.15 + ph) + 1) * 0.5; // 0..1
-          const draw = 0.25 + s * 0.75; // always at least 25% stitched, blooming to 100%
-          const path = el.querySelector<SVGPathElement>('path');
-          if (path) {
-            path.style.strokeDashoffset = (1 - draw).toFixed(3);
+        // Layer 1: Deep ground diamonds slowly expand/contract in scale
+        for (const c of tap.groundCells) {
+          const s = (Math.sin(wave * 0.65 + c.phase) + 1) * 0.5;
+          const sc = 0.88 + s * 0.24;
+          c.el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+          c.el.setAttribute('opacity', (0.14 + s * 0.14).toFixed(2));
+          if (c.inner) {
+            const innerSc = 1.14 - s * 0.38;
+            c.inner.setAttribute('transform', `scale(${innerSc.toFixed(3)})`);
           }
-          el.setAttribute('opacity', (0.38 + s * 0.46).toFixed(2));
-        });
+        }
 
-        // Floating florets: subtle bloom, slow 7° micro-turn, and Burnished Goldwork glint at peak
-        const florets = svg.querySelectorAll<SVGGElement>('[data-bw-kind="floret"]');
-        florets.forEach((el) => {
-          const ph = Number(el.dataset.bwPhase || 0);
-          const raw = Math.sin(wave * 0.95 + ph); // -1..1
-          const s = (raw + 1) * 0.5; // 0..1
-          const rot = raw * 7.5;
-          const scale = 0.9 + s * 0.14;
-          el.setAttribute('transform', `rotate(${rot.toFixed(2)}) scale(${scale.toFixed(3)})`);
-          el.setAttribute('opacity', (0.42 + s * 0.44).toFixed(2));
+        // Layer 2: Dense edge core shading breathes geometrically
+        for (const d of tap.denseCores) {
+          const s = (Math.sin(wave * 0.85 + d.phase) + 1) * 0.5;
+          const sc = 0.84 + s * 0.24;
+          d.el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+        }
 
-          const petals = el.querySelector<SVGPathElement>('[data-bw-petals="1"]');
-          if (petals) {
-            const draw = 0.38 + s * 0.62;
-            petals.style.strokeDashoffset = (1 - draw).toFixed(3);
+        // Layer 3a: Mid-band florets morph between open diamond & full-bloom quatrefoil
+        for (const m of tap.midMorphs) {
+          const s = (Math.sin(wave * 1.05 + m.phase) + 1) * 0.5;
+          const outerSc = 0.78 + s * 0.3;
+          const innerSc = 0.55 + (1 - s) * 0.62;
+          if (m.petals) m.petals.setAttribute('transform', `scale(${outerSc.toFixed(3)})`);
+          if (m.inner) m.inner.setAttribute('transform', `scale(${innerSc.toFixed(3)})`);
+          m.el.setAttribute('opacity', (0.56 + s * 0.34).toFixed(2));
+        }
+
+        // Layer 3b: Diagonal X-sprigs grow & retract symmetrically (zero rotation, intact arms)
+        for (const sp of tap.sprigs) {
+          const s = (Math.sin(wave * 1.2 + sp.phase) + 1) * 0.5;
+          const reach = 0.45 + s * 0.68;
+          const seedSc = 1.3 - s * 0.45;
+          if (sp.arms) {
+            sp.arms.setAttribute('transform', `scale(${reach.toFixed(3)})`);
+            sp.arms.setAttribute('opacity', (0.35 + s * 0.65).toFixed(2));
+          }
+          if (sp.seed) {
+            sp.seed.setAttribute('transform', `scale(${seedSc.toFixed(3)})`);
+          }
+          sp.el.setAttribute('opacity', (0.42 + s * 0.46).toFixed(2));
+        }
+
+        // Layer 4a: Foreground florets — pure symmetrical radial bloom & geometric morph (0° rotation!)
+        for (const fl of tap.florets) {
+          const s = (Math.sin(wave * 1.1 + fl.phase) + 1) * 0.5;
+          const wholeScale = 0.76 + s * 0.38;
+          fl.el.setAttribute('transform', `scale(${wholeScale.toFixed(3)})`);
+          fl.el.setAttribute('opacity', (0.46 + s * 0.44).toFixed(2));
+
+          // Cardinal petals expand radially outward & scale smoothly while remaining 100% intact
+          const spread = (s - 0.35) * 6.5;
+          const pSc = 0.65 + s * 0.42;
+          const pOp = (0.42 + s * 0.58).toFixed(2);
+          if (fl.pN) {
+            fl.pN.setAttribute('transform', `translate(0 ${(-spread).toFixed(2)}) scale(${pSc.toFixed(3)})`);
+            fl.pN.setAttribute('opacity', pOp);
+          }
+          if (fl.pS) {
+            fl.pS.setAttribute('transform', `translate(0 ${spread.toFixed(2)}) scale(${pSc.toFixed(3)})`);
+            fl.pS.setAttribute('opacity', pOp);
+          }
+          if (fl.pW) {
+            fl.pW.setAttribute('transform', `translate(${(-spread).toFixed(2)} 0) scale(${pSc.toFixed(3)})`);
+            fl.pW.setAttribute('opacity', pOp);
+          }
+          if (fl.pE) {
+            fl.pE.setAttribute('transform', `translate(${spread.toFixed(2)} 0) scale(${pSc.toFixed(3)})`);
+            fl.pE.setAttribute('opacity', pOp);
           }
 
-          const gold = el.querySelector<SVGPathElement>('[data-bw-gold="1"]');
-          if (gold) {
-            const glint = Math.max(0, (s - 0.62) / 0.38);
-            gold.setAttribute('opacity', (glint * 0.85).toFixed(2));
+          if (fl.stems) {
+            const stemSc = 0.38 + s * 0.76;
+            fl.stems.setAttribute('transform', `scale(${stemSc.toFixed(3)})`);
+            fl.stems.setAttribute('opacity', (0.18 + s * 0.62).toFixed(2));
           }
-        });
+
+          if (fl.frame) {
+            const frameSc = 1.28 - s * 0.62;
+            fl.frame.setAttribute('transform', `scale(${frameSc.toFixed(3)})`);
+            fl.frame.setAttribute('opacity', (0.22 + (1 - s) * 0.48).toFixed(2));
+          }
+
+          if (fl.gold) {
+            const glint = Math.max(0, (s - 0.48) / 0.52);
+            const gSc = 0.65 + glint * 0.55;
+            fl.gold.setAttribute('transform', `scale(${gSc.toFixed(3)})`);
+            fl.gold.setAttribute('opacity', (glint * 0.9).toFixed(2));
+          }
+        }
+
+        // Layer 4b: Foreground diamond eyelets pulse cleanly between nested diamond & cross-star
+        for (const ey of tap.eyelets) {
+          const s = (Math.sin(wave * 1.35 + ey.phase) + 1) * 0.5;
+          const outerSc = 0.55 + s * 0.75;
+          const coreSc = 1.25 - s * 0.55;
+          if (ey.outer) ey.outer.setAttribute('transform', `scale(${outerSc.toFixed(3)})`);
+          if (ey.core) ey.core.setAttribute('transform', `scale(${coreSc.toFixed(3)})`);
+          ey.el.setAttribute('opacity', (0.28 + s * 0.44).toFixed(2));
+        }
       }
     };
 
