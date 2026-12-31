@@ -23,7 +23,7 @@ function goalTargetView(linkedTab: string): { view: ViewId; label: string; ancho
 export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) {
   const [spotlightView, setSpotlightView] = useState<ViewId | null>(null);
 
-  const mentorshipSessions = 82;
+  const mentorshipSessions = 89;
   const mentorshipDelta = mentorshipSessions - data.mentorship.baseline2025.sessions;
   const daysOutDelta = data.travel.daysOutOfUk - data.travel.baseline2025.daysOutOfUk;
   const museumsCount = data.museums?.total ?? 0;
@@ -67,8 +67,8 @@ export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) 
       view: 'mentorship',
       title: 'Mentorship',
       color: 'var(--chart-gold)',
-      story: `${mentorshipSessions} conversations across 12+ countries (+24% on 2025), with a quiet summer pause in between.`,
-      stat: '3× Top 1%',
+      story: `${mentorshipSessions} sessions with 43 designers (+35% on 2025), 6 ADPList awards & a full write-up.`,
+      stat: 'Top 2% Gold',
     },
     {
       roman: 'IV',
@@ -154,7 +154,7 @@ export function OverviewView({ data, onNavigate, theme, onToggleTheme }: Props) 
           <span className="kpi-label">Mentorship</span>
           <span className="kpi-value">{mentorshipSessions}</span>
           <span className="kpi-note">
-            {mentorshipDelta >= 0 ? `+${mentorshipDelta}` : mentorshipDelta} vs 2025 · 39 mentees
+            {mentorshipDelta >= 0 ? `+${mentorshipDelta}` : mentorshipDelta} vs 2025 · 43 mentees
           </span>
         </button>
 

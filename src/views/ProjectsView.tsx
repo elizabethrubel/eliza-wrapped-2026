@@ -9,6 +9,8 @@ import {
   BlackworkPageHeader,
   BlackworkStar,
 } from '../components/BlackworkOrnaments';
+import { ChartTooltip, InsightHeader } from '../components/ChartTooltip';
+import { useChartTooltip } from '../components/useChartTooltip';
 import type { ProjectItem, Wrapped2026Data } from '../types';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
@@ -66,6 +68,7 @@ export function ProjectsView({ data }: Props) {
   const [hoveredTimeline, setHoveredTimeline] = useState<string | null>(null);
   const [activeGalleryProj, setActiveGalleryProj] = useState<ProjectItem | null>(null);
   const [stepIdx, setStepIdx] = useState(0);
+  const { tip, showTip, moveTip, hideTip } = useChartTooltip();
 
   const analogCount = useMemo(() => data.projects.filter(isAnalogProject).length, [data.projects]);
   const digitalCount = data.projects.length - analogCount;
@@ -92,8 +95,6 @@ export function ProjectsView({ data }: Props) {
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
   }, [data.projects]);
-
-  const hoveredObj = datedProjects.find((d) => d.proj.name === hoveredTimeline) ?? null;
 
   const activePhotos = useMemo(() => {
     if (!activeGalleryProj) return [];
@@ -147,29 +148,28 @@ export function ProjectsView({ data }: Props) {
       />
 
       <section className="bare-section bare-section-first">
-        <div className="section-bar">
-          <div>
-            <h2 className="block-title">
-              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-              2026 Making Timeline
-            </h2>
-            <p className="block-sub">
-              {hoveredObj
-                ? `${hoveredObj.proj.name} (${hoveredObj.proj.gallery?.dateRangeLabel ?? hoveredObj.proj.date})`
-                : 'Hover a dot to inspect · Click to view gallery'}
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: '1.1rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-blue)' }} />
-              Digital ({digitalCount})
-            </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-gold)' }} />
-              Analog ({analogCount})
-            </span>
-          </div>
-        </div>
+        <InsightHeader
+          kicker="Insight · Needle & Code"
+          headline={`More than half of my ${data.projects.length} builds were made by hand—right alongside silly web apps.`}
+          summary={
+            <>
+              From <strong>{analogCount} analog &amp; textile pieces</strong> (Elizabethan blackwork, a goldwork dragon, upcycled clothes, and a Ghent murder mystery) to <strong>{digitalCount} digital builds</strong>. Hover any diamond or goldwork floret for details, or click to open its photo gallery.
+            </>
+          }
+          accentColor="var(--chart-gold)"
+          controls={
+            <div style={{ display: 'flex', gap: '1.1rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-blue)' }} />
+                Digital ({digitalCount})
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ display: 'inline-block', width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--chart-gold)' }} />
+                Analog ({analogCount})
+              </span>
+            </div>
+          }
+        />
 
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <svg viewBox="0 0 760 206" style={{ width: '100%', height: 'auto', minWidth: 540, display: 'block' }} role="img" aria-label="2026 Digital vs Analog making timeline">
@@ -193,14 +193,34 @@ export function ProjectsView({ data }: Props) {
               const baseY = analog ? 148 : 78;
               const cy = baseY - stack * 18;
               const isHov = hoveredTimeline === proj.name;
+              const hasGallery = Boolean(proj.gallery || proj.image);
+              const payload = {
+                kicker: `${analog ? 'Analog' : 'Digital'} · ${proj.category}`,
+                title: proj.name,
+                subtitle: proj.notes,
+                color: analog ? 'var(--chart-gold)' : 'var(--chart-blue)',
+                lines: [
+                  { label: 'When', value: proj.gallery?.dateRangeLabel ?? proj.date },
+                  ...(proj.gallery ? [{ label: 'Photos', value: `${proj.gallery.photoCount} progress shots` }] : []),
+                ],
+                footer: hasGallery ? 'Click marker to open gallery' : undefined,
+              };
               return (
                 <g
                   key={proj.name}
                   style={{ cursor: 'pointer' }}
-                  onMouseEnter={() => setHoveredTimeline(proj.name)}
-                  onMouseLeave={() => setHoveredTimeline(null)}
-                  onClick={() => (proj.gallery || proj.image) && openGallery(proj)}
+                  onMouseEnter={(e) => {
+                    setHoveredTimeline(proj.name);
+                    showTip(e, payload);
+                  }}
+                  onMouseMove={(e) => moveTip(e, payload)}
+                  onMouseLeave={() => {
+                    setHoveredTimeline(null);
+                    hideTip();
+                  }}
+                  onClick={() => hasGallery && openGallery(proj)}
                 >
+                  <circle cx={x} cy={cy} r={11} fill="transparent" />
                   {analog ? (
                     <FlorilegiumFloret
                       cx={x}
@@ -408,6 +428,7 @@ export function ProjectsView({ data }: Props) {
           </div>
         </div>
       )}
+      <ChartTooltip tip={tip} />
     </div>
   );
 }

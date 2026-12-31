@@ -6,7 +6,9 @@ import {
   EmbroideredBaseline,
 } from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
-import type { MuseumVisit, Wrapped2026Data } from '../types';
+import { ChartTooltip, InsightHeader } from '../components/ChartTooltip';
+import { useChartTooltip } from '../components/useChartTooltip';
+import type { EventItem, MuseumVisit, Wrapped2026Data } from '../types';
 
 interface Props {
   data: Wrapped2026Data;
@@ -51,36 +53,46 @@ export function MomentsView({ data }: Props) {
   const [activeMuseumMonth, setActiveMuseumMonth] = useState<number | null>(null);
   const [hoveredPhotoMonth, setHoveredPhotoMonth] = useState<number | null>(null);
   const [cameraFilter, setCameraFilter] = useState<'all' | 'phone' | 'sony' | 'digicam'>('all');
+  const { tip, showTip, moveTip, hideTip } = useChartTooltip();
 
-  // Offline moments data
+  // Offline moments data with event names per category/month for rich tooltips
   const offlineCategories = useMemo(() => {
-    const map: Record<string, number[]> = {};
+    const map: Record<string, { monthly: number[]; byMonth: EventItem[][] }> = {};
     for (const ev of data.events) {
       const cat = normalizeCategory(ev.category);
-      if (!map[cat]) map[cat] = Array(12).fill(0) as number[];
+      if (!map[cat]) {
+        map[cat] = {
+          monthly: Array(12).fill(0) as number[],
+          byMonth: Array.from({ length: 12 }, () => []),
+        };
+      }
       const m = Number(ev.date.slice(5, 7));
-      if (m >= 1 && m <= 12) map[cat][m - 1] += 1;
+      if (m >= 1 && m <= 12) {
+        map[cat].monthly[m - 1] += 1;
+        map[cat].byMonth[m - 1].push(ev);
+      }
     }
     return Object.entries(map)
-      .map(([label, monthly], idx) => ({
+      .map(([label, info], idx) => ({
         label,
-        monthly,
-        total: monthly.reduce((a, b) => a + b, 0),
+        monthly: info.monthly,
+        byMonth: info.byMonth,
+        total: info.monthly.reduce((a, b) => a + b, 0),
         color: CATEGORY_COLORS[idx % CATEGORY_COLORS.length],
       }))
       .sort((a, b) => b.total - a.total);
   }, [data.events]);
 
   const waffleTiles = useMemo(() => {
-    const tiles: { label: string; color: string }[] = [];
+    const tiles: { label: string; color: string; total: number }[] = [];
     for (const c of offlineCategories) {
-      for (let i = 0; i < c.total; i++) tiles.push({ label: c.label, color: c.color });
+      for (let i = 0; i < c.total; i++) tiles.push({ label: c.label, color: c.color, total: c.total });
     }
     return tiles;
   }, [offlineCategories]);
 
   const totalOffline = data.events.length;
-  const focusedCat = offlineCategories.find((c) => c.label === activeCat) ?? null;
+  const topOfflineCat = offlineCategories[0];
 
   // Museums data
   const museums = data.museums;
@@ -105,16 +117,18 @@ export function MomentsView({ data }: Props) {
     });
   }, [museumItems, museumFilter, activeMuseumMonth]);
 
-  // Travel data
+  // Travel data with trips per country for tooltips
   const countryDays = useMemo(() => {
-    const map: Record<string, number> = {};
+    const map: Record<string, { days: number; trips: typeof data.travel.trips }> = {};
     for (const t of data.travel.trips) {
-      map[t.country] = (map[t.country] ?? 0) + t.daysOut;
+      if (!map[t.country]) map[t.country] = { days: 0, trips: [] };
+      map[t.country].days += t.daysOut;
+      map[t.country].trips.push(t);
     }
-    return Object.entries(map).sort((a, b) => b[1] - a[1]);
+    return Object.entries(map).sort((a, b) => b[1].days - a[1].days);
   }, [data.travel.trips]);
 
-  const maxCountryDays = Math.max(...countryDays.map(([, d]) => d), 1);
+  const maxCountryDays = Math.max(...countryDays.map(([, info]) => info.days), 1);
 
   // Camera roll / off-phone photography data
   const p = data.photos;
@@ -127,7 +141,6 @@ export function MomentsView({ data }: Props) {
     return m.total;
   };
   const maxPhotoMonth = Math.max(...photoMonthly.map(valOfPhoto), 1);
-  const activePhotoMonth = hoveredPhotoMonth != null ? photoMonthly[hoveredPhotoMonth] : null;
   const maxCamCount = Math.max(...(p.topCameras ?? []).map((c) => c.count), 1);
   const dedicatedPct = p.summary.dedicatedSharePct ?? p.summary.digicamSharePct ?? 0;
 
@@ -170,37 +183,48 @@ export function MomentsView({ data }: Props) {
 
       <BlackworkDivider variant="floret" />
 
-      {/* SECTION 1: OFFLINE MOMENTS (LEAD) */}
+      {/* INSIGHT 1: OFFLINE MOMENTS */}
       <section id="moments-offline" className="bare-section section-anchor">
-        <div className="section-bar">
-          <div>
-            <h2 className="block-title">
-              <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-              Time Off Screens ({totalOffline})
-            </h2>
-            <p className="block-sub">
-              {focusedCat
-                ? `${focusedCat.label}: ${focusedCat.total} (${Math.round((focusedCat.total / totalOffline) * 100)}%)`
-                : 'What filled the year after leaving social media · Click a tile or category to spotlight'}
-            </p>
-          </div>
-          {activeCat && (
-            <button className="toggle-btn" onClick={() => setActiveCat(null)}>
-              Show all
-            </button>
-          )}
-        </div>
+        <InsightHeader
+          kicker="Insight 1 of 4 · Time Off Screens"
+          headline={`${totalOffline} logged offline moments—led by ${topOfflineCat?.label.toLowerCase() ?? 'in-person time'} and live arts.`}
+          summary={
+            <>
+              After disabling social media in January, weekends shifted toward hosting friends, theatre, concerts, and workshops. Hover any diamond in the matrix to see what happened that month, or click a category to spotlight it.
+            </>
+          }
+          accentColor="var(--chart-gold)"
+          controls={
+            activeCat ? (
+              <button className="toggle-btn" onClick={() => setActiveCat(null)}>
+                Show all
+              </button>
+            ) : undefined
+          }
+        />
 
         <div className="two-col" style={{ alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '0.35rem' }}>
               {waffleTiles.map((tile, i) => {
                 const dim = activeCat !== null && activeCat !== tile.label;
+                const payload = {
+                  kicker: 'Offline Moments',
+                  title: tile.label,
+                  color: tile.color,
+                  lines: [
+                    { label: 'Moments logged', value: `${tile.total} of ${totalOffline}` },
+                    { label: 'Share', value: `${Math.round((tile.total / totalOffline) * 100)}%` },
+                  ],
+                  footer: 'Click to spotlight category',
+                };
                 return (
                   <button
                     key={`${tile.label}-${i}`}
-                    title={tile.label}
                     onClick={() => setActiveCat(activeCat === tile.label ? null : tile.label)}
+                    onMouseEnter={(e) => showTip(e, payload)}
+                    onMouseMove={(e) => moveTip(e, payload)}
+                    onMouseLeave={hideTip}
                     style={{
                       aspectRatio: '1 / 1',
                       border: 'none',
@@ -273,8 +297,24 @@ export function MomentsView({ data }: Props) {
                     {cat.monthly.map((val, mi) => {
                       const cx = 155 + (mi + 0.5) * 31;
                       const r = val === 0 ? 2.2 : val === 1 ? 6 : 9.2;
+                      const evs = cat.byMonth[mi];
+                      const payload = {
+                        kicker: `${MONTH_FULL[mi]} 2026`,
+                        title: cat.label,
+                        subtitle: evs.length > 0 ? evs.map((ev) => ev.name).join(' · ') : 'No logged moments',
+                        color: cat.color,
+                        lines: [{ label: 'Count', value: `${val}` }],
+                      };
                       return (
-                        <g key={`${cat.label}-${mi}`} opacity={dimmed ? 0.14 : 0.94}>
+                        <g
+                          key={`${cat.label}-${mi}`}
+                          opacity={dimmed ? 0.14 : 0.94}
+                          style={{ cursor: val > 0 ? 'pointer' : 'default' }}
+                          onMouseEnter={(e) => val > 0 && showTip(e, payload)}
+                          onMouseMove={(e) => val > 0 && moveTip(e, payload)}
+                          onMouseLeave={hideTip}
+                        >
+                          <circle cx={cx} cy={cy} r={12} fill="transparent" />
                           {val === 0 ? (
                             <BlackworkDiamond cx={cx} cy={cy} color="var(--border-subtle)" size={r} />
                           ) : (
@@ -296,28 +336,31 @@ export function MomentsView({ data }: Props) {
         </div>
       </section>
 
-      {/* SECTION 2: MUSEUMS & EXHIBITIONS */}
+      {/* INSIGHT 2: MUSEUMS & EXHIBITIONS */}
       {museums && museums.total > 0 && (
         <>
           <BlackworkDivider variant="band" />
           <section id="moments-museums" className="bare-section section-anchor">
-            <div className="section-bar">
-              <div>
-                <h2 className="block-title">
-                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                  Museums &amp; Exhibitions ({museums.total})
-                </h2>
-                <p className="block-sub">Click a month or filter below</p>
-              </div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.95rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-                {museums.cities.map((c) => (
-                  <span key={c.city} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <span style={{ width: 7, height: 7, transform: 'rotate(45deg)', background: CITY_COLORS[c.city] ?? 'var(--chart-violet)', display: 'inline-block' }} />
-                    {c.city} ({c.count})
-                  </span>
-                ))}
-              </div>
-            </div>
+            <InsightHeader
+              kicker="Insight 2 of 4 · Museums & Exhibitions"
+              headline={`${museums.total} museum visits across ${museums.cities.length} cities—including ${museums.specialExhibitsCount} special exhibitions.`}
+              summary={
+                <>
+                  From London galleries to Prague castles and Ghent’s Gravensteen. Hover any month bar to preview the museums visited, or click to filter the table below.
+                </>
+              }
+              accentColor="var(--chart-blue)"
+              controls={
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.95rem', fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                  {museums.cities.map((c) => (
+                    <span key={c.city} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <span style={{ width: 7, height: 7, transform: 'rotate(45deg)', background: CITY_COLORS[c.city] ?? 'var(--chart-violet)', display: 'inline-block' }} />
+                      {c.city} ({c.count})
+                    </span>
+                  ))}
+                </div>
+              }
+            />
 
             <div
               style={{
@@ -335,12 +378,22 @@ export function MomentsView({ data }: Props) {
                 const monthNum = idx + 1;
                 const isSelected = activeMuseumMonth === monthNum;
                 const hasVisits = visits.length > 0;
+                const payload = {
+                  kicker: `${MONTH_FULL[idx]} 2026`,
+                  title: `${visits.length} museum visit${visits.length === 1 ? '' : 's'}`,
+                  subtitle: visits.map((v) => v.museum).join(' · '),
+                  color: CITY_COLORS[visits[0]?.city] ?? 'var(--chart-gold)',
+                  footer: 'Click month to filter table',
+                };
                 return (
                   <button
                     key={MONTH_FULL[idx]}
                     type="button"
                     disabled={!hasVisits}
                     onClick={() => setActiveMuseumMonth(isSelected ? null : monthNum)}
+                    onMouseEnter={(e) => hasVisits && showTip(e, payload)}
+                    onMouseMove={(e) => hasVisits && moveTip(e, payload)}
+                    onMouseLeave={hideTip}
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
@@ -445,45 +498,70 @@ export function MomentsView({ data }: Props) {
 
       <BlackworkDivider variant="lattice" />
 
-      {/* SECTION 3: TRAVEL & DAYS ABROAD */}
+      {/* INSIGHT 3: TRAVEL & DAYS ABROAD */}
       <section id="moments-travel" className="bare-section section-anchor">
+        <InsightHeader
+          kicker="Insight 3 of 4 · Travel & Days Abroad"
+          headline={`${data.travel.daysOutOfUk} days abroad across ${data.travel.countriesCount} countries—8 more days than 2025.`}
+          summary={
+            <>
+              Logged carefully ahead of my UK citizenship application: <strong>{data.travel.trips.length} trips</strong> and <strong>{data.travel.weddingsAttended} weddings</strong> spanning the US, Ireland, Czech Republic, Spain, and Belgium. Hover any country stem for trip details.
+            </>
+          }
+          accentColor="var(--chart-green)"
+        />
+
         <div className="two-col" style={{ alignItems: 'start' }}>
           <div>
-            <div className="section-bar">
-              <div>
-                <h2 className="block-title">
-                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                  Travel — Days by Country
-                </h2>
-                <p className="block-sub">
-                  {data.travel.daysOutOfUk} days abroad · {data.travel.weddingsAttended} weddings attended
-                </p>
-              </div>
+            <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+              <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
+                <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
+                Days by Country
+              </h3>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              {countryDays.map(([country, days]) => (
-                <div key={country} className="bar-row" style={{ gridTemplateColumns: '125px 1fr 42px' }}>
-                  <span style={{ fontWeight: 600 }}>{country}</span>
-                  <div className="bar-track">
-                    <div
-                      className="bar-fill"
-                      style={{ width: `${(days / maxCountryDays) * 100}%`, background: 'var(--chart-blue)' }}
-                    />
+              {countryDays.map(([country, info]) => {
+                const payload = {
+                  kicker: '2026 Travel',
+                  title: country,
+                  subtitle: info.trips.map((t) => t.cityOccasion).join(' · '),
+                  color: 'var(--chart-blue)',
+                  lines: [
+                    { label: 'Total days', value: `${info.days}d (${Math.round((info.days / data.travel.daysOutOfUk) * 100)}%)` },
+                    { label: 'Trips', value: `${info.trips.length}` },
+                  ],
+                };
+                return (
+                  <div
+                    key={country}
+                    className="bar-row"
+                    style={{ gridTemplateColumns: '125px 1fr 42px', cursor: 'pointer' }}
+                    onMouseEnter={(e) => showTip(e, payload)}
+                    onMouseMove={(e) => moveTip(e, payload)}
+                    onMouseLeave={hideTip}
+                  >
+                    <span style={{ fontWeight: 600 }}>{country}</span>
+                    <div className="bar-track">
+                      <div
+                        className="bar-fill"
+                        style={{ width: `${(info.days / maxCountryDays) * 100}%`, background: 'var(--chart-blue)' }}
+                      />
+                    </div>
+                    <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)' }}>
+                      {info.days}d
+                    </span>
                   </div>
-                  <span className="mono" style={{ textAlign: 'right', color: 'var(--ink-secondary)' }}>
-                    {days}d
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
           <div style={{ overflowX: 'auto' }}>
-            <div className="section-bar">
-              <h2 className="block-title">
-                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+            <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+              <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
+                <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
                 Trips ({data.travel.trips.length})
-              </h2>
+              </h3>
             </div>
             <table className="data-table">
               <thead>
@@ -511,36 +589,35 @@ export function MomentsView({ data }: Props) {
         </div>
       </section>
 
-      {/* SECTION 4: CAMERA ROLL (CAPTURING LIFE OFF-PHONE) */}
+      {/* INSIGHT 4: CAMERA ROLL (CAPTURING LIFE OFF-PHONE) */}
       {p.ready && (
         <>
           <BlackworkDivider variant="floret" />
 
           <section id="moments-photos" className="bare-section section-anchor">
-            <div className="section-bar">
-              <div>
-                <h2 className="block-title">
-                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                  Camera Roll — Capturing Offline Life ({p.summary.totalMedia.toLocaleString()})
-                </h2>
-                <p className="block-sub">
-                  {activePhotoMonth
-                    ? `${activePhotoMonth.month}: ${activePhotoMonth.total.toLocaleString()} total · ${activePhotoMonth.phone.toLocaleString()} phone${hasSony ? ` · ${(activePhotoMonth.sony ?? 0).toLocaleString()} Sony` : ''} · ${activePhotoMonth.digicam.toLocaleString()} FinePix`
-                    : `${dedicatedPct}% shot on dedicated cameras instead of a phone · Hover a month to inspect`}
-                </p>
-              </div>
-              <div className="control-group">
-                {(['all', 'phone', ...(hasSony ? (['sony'] as const) : []), 'digicam'] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    className={`toggle-btn ${cameraFilter === mode ? 'active' : ''}`}
-                    onClick={() => setCameraFilter(mode)}
-                  >
-                    {mode === 'all' ? 'All' : mode === 'phone' ? 'Pixel' : mode === 'sony' ? 'Sony' : 'FinePix'}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <InsightHeader
+              kicker="Insight 4 of 4 · Camera Roll"
+              headline={`${dedicatedPct}% of my ${p.summary.totalMedia.toLocaleString()} photos came off dedicated cameras instead of a phone.`}
+              summary={
+                <>
+                  Carrying my Sony RX100 VII and a thrifted <strong>2007 FinePix Z10fd</strong> changed how I captured memories—peaking at <strong>{p.summary.busiestMonthCount?.toLocaleString() ?? 949} captures in {p.summary.busiestMonth}</strong>. Hover any month bar or camera stem to inspect the split.
+                </>
+              }
+              accentColor="var(--chart-gold)"
+              controls={
+                <div className="control-group">
+                  {(['all', 'phone', ...(hasSony ? (['sony'] as const) : []), 'digicam'] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      className={`toggle-btn ${cameraFilter === mode ? 'active' : ''}`}
+                      onClick={() => setCameraFilter(mode)}
+                    >
+                      {mode === 'all' ? 'All' : mode === 'phone' ? 'Pixel' : mode === 'sony' ? 'Sony' : 'FinePix'}
+                    </button>
+                  ))}
+                </div>
+              }
+            />
 
             <div style={{ width: '100%', overflowX: 'auto' }}>
               <svg viewBox="0 0 760 248" style={{ width: '100%', height: 'auto', minWidth: 540, display: 'block' }} role="img" aria-label="Monthly photos split by camera">
@@ -576,15 +653,34 @@ export function MomentsView({ data }: Props) {
                   const yBase = 205;
                   const isHov = hoveredPhotoMonth === i;
                   const v = valOfPhoto(m);
+                  const payload = {
+                    kicker: 'Camera Roll EXIF',
+                    title: `${m.month} 2026`,
+                    subtitle: m.monthIndex === 9 ? 'Welcomed Odin in September' : undefined,
+                    color: 'var(--chart-gold)',
+                    lines: [
+                      { label: 'Total captures', value: m.total.toLocaleString() },
+                      { label: 'Pixel Phone', value: m.phone.toLocaleString(), color: 'var(--chart-blue)' },
+                      ...(hasSony ? [{ label: 'Sony RX100 / a6700', value: sonyVal.toLocaleString(), color: 'var(--chart-green)' }] : []),
+                      { label: '2007 FinePix', value: m.digicam.toLocaleString(), color: 'var(--chart-gold)' },
+                    ],
+                  };
 
                   return (
                     <g
                       key={m.month}
-                      onMouseEnter={() => setHoveredPhotoMonth(i)}
-                      onMouseLeave={() => setHoveredPhotoMonth(null)}
+                      onMouseEnter={(e) => {
+                        setHoveredPhotoMonth(i);
+                        showTip(e, payload);
+                      }}
+                      onMouseMove={(e) => moveTip(e, payload)}
+                      onMouseLeave={() => {
+                        setHoveredPhotoMonth(null);
+                        hideTip();
+                      }}
                       style={{ cursor: 'pointer' }}
                     >
-                      {isHov && <rect x={x - 5} y={24} width={colW + 10} height={181} fill="var(--bg-subtle)" />}
+                      <rect x={x - 5} y={24} width={colW + 10} height={181} fill={isHov ? 'var(--bg-subtle)' : 'transparent'} />
                       {phoneH > 0 && <rect x={x} y={yBase - phoneH} width={colW} height={phoneH} fill="var(--chart-blue)" fillOpacity={0.86} />}
                       {sonyH > 0 && <rect x={x} y={yBase - phoneH - sonyH} width={colW} height={sonyH} fill="var(--chart-green)" fillOpacity={0.88} />}
                       {otherH > 0 && <rect x={x} y={yBase - phoneH - sonyH - otherH} width={colW} height={otherH} fill="var(--chart-neutral)" fillOpacity={0.75} />}
@@ -673,8 +769,32 @@ export function MomentsView({ data }: Props) {
                 {p.topCameras.slice(0, 8).map((c) => {
                   const isFinePix = /finepix|z10fd/i.test(c.camera);
                   const isSony = /sony|rx100|ilce/i.test(c.camera);
+                  const col = isFinePix
+                    ? 'var(--chart-gold)'
+                    : isSony
+                      ? 'var(--chart-green)'
+                      : c.camera.includes('Unknown') || c.camera.includes('Web')
+                        ? 'var(--chart-neutral)'
+                        : 'var(--chart-blue)';
+                  const share = ((c.count / Math.max(1, p.summary.totalMedia)) * 100).toFixed(1);
+                  const payload = {
+                    kicker: 'EXIF Camera',
+                    title: c.camera,
+                    color: col,
+                    lines: [
+                      { label: 'Captures', value: c.count.toLocaleString() },
+                      { label: 'Share of roll', value: `${share}%` },
+                    ],
+                  };
                   return (
-                    <div key={c.camera} className="bar-row" style={{ gridTemplateColumns: '190px 1fr 64px' }}>
+                    <div
+                      key={c.camera}
+                      className="bar-row"
+                      style={{ gridTemplateColumns: '190px 1fr 64px', cursor: 'pointer' }}
+                      onMouseEnter={(e) => showTip(e, payload)}
+                      onMouseMove={(e) => moveTip(e, payload)}
+                      onMouseLeave={hideTip}
+                    >
                       <span style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={c.camera}>
                         {c.camera}
                       </span>
@@ -683,13 +803,7 @@ export function MomentsView({ data }: Props) {
                           className="bar-fill"
                           style={{
                             width: `${Math.max(3, (c.count / maxCamCount) * 100)}%`,
-                            background: isFinePix
-                              ? 'var(--chart-gold)'
-                              : isSony
-                                ? 'var(--chart-green)'
-                                : c.camera.includes('Unknown') || c.camera.includes('Web')
-                                  ? 'var(--chart-neutral)'
-                                  : 'var(--chart-blue)',
+                            background: col,
                           }}
                         />
                       </div>
@@ -704,6 +818,8 @@ export function MomentsView({ data }: Props) {
           </section>
         </>
       )}
+
+      <ChartTooltip tip={tip} />
     </div>
   );
 }

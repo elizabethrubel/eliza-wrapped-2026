@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   BlackworkDiamond,
@@ -6,6 +6,8 @@ import {
   FlorilegiumFloret,
 } from './BlackworkChartPrimitives';
 import { BlackworkStar } from './BlackworkOrnaments';
+import { ChartTooltip } from './ChartTooltip';
+import { useChartTooltip } from './useChartTooltip';
 import type { ProjectItem, ViewId, Wrapped2026Data } from '../types';
 
 interface Props {
@@ -17,8 +19,8 @@ interface Props {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// Verified 2026 monthly ADPList sessions (82 total)
-const MENTORSHIP_MONTHLY = [9, 12, 9, 10, 15, 4, 0, 0, 0, 15, 8, 0];
+// Verified 2026 monthly ADPList sessions (89 documented sessions total)
+const MENTORSHIP_MONTHLY = [9, 12, 9, 10, 15, 4, 0, 0, 0, 15, 8, 7];
 
 const MILESTONES: {
   m: number;
@@ -39,7 +41,7 @@ const MILESTONES: {
 const CHAPTER_INSIGHTS: Record<Exclude<ViewId, 'overview'>, string> = {
   moments: 'Summer peaked with Ghent in June and 16 days abroad in August, while 33 offline moments filled the year in between.',
   projects: 'Making came in creative bursts—spring web apps & the Belgium murder mystery, then autumn embroidery & Odin’s cape.',
-  mentorship: 'Two big waves of 15 sessions in May and October bookended a deliberate Jul–Sep summer pause.',
+  mentorship: '89 sessions across the year—peaking at 15 in May and 15 in October around a deliberate Jul–Sep summer pause.',
   books: 'Steady all year and peaking at 7 books in June—finishing 50/50 and beating 2025’s page record by over 2,100 pages.',
   media: 'Intentional deep-watches climbed through autumn, spiking with dog-training & home searches once Odin arrived.',
 };
@@ -88,6 +90,7 @@ export function YearPulseChart({
   });
   const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
   const [hoveredSeries, setHoveredSeries] = useState<LayerKey | null>(null);
+  const { tip, showTip, moveTip, hideTip } = useChartTooltip();
 
   const seriesDefs = useMemo<SeriesDef[]>(() => {
     const booksByMonth = Array(12).fill(0) as number[];
@@ -267,6 +270,33 @@ export function YearPulseChart({
   const activeChapterInsight =
     spotlightView && spotlightView !== 'overview' ? CHAPTER_INSIGHTS[spotlightView] : null;
 
+  const buildMonthTooltip = (monthIdx: number) => {
+    const ms = MILESTONES.find((item) => item.m === monthIdx);
+    const visible = seriesDefs.filter((s) => isStreamVisible(s));
+    return {
+      kicker: ms ? `Milestone · ${ms.label}` : '2026 Monthly Rhythm',
+      title: `${MONTHS[monthIdx]} 2026`,
+      subtitle: ms ? ms.sub : undefined,
+      color: 'var(--chart-gold)',
+      lines: visible.map((s) => ({
+        label: s.label,
+        value: s.format(s.data[monthIdx]),
+        color: s.color,
+      })),
+      footer: 'Click any thread or milestone to open that chapter',
+    };
+  };
+
+  const handleSvgMove = (e: MouseEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const svgX = ((e.clientX - rect.left) / rect.width) * W;
+    const rawIdx = Math.round(((svgX - PL) / cw) * 11);
+    const monthIdx = Math.max(0, Math.min(11, rawIdx));
+    setHoveredMonth(monthIdx);
+    showTip(e, buildMonthTooltip(monthIdx));
+  };
+
   return (
     <section className="bare-section bare-section-first">
       <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
@@ -394,9 +424,11 @@ export function YearPulseChart({
           style={{ width: '100%', minWidth: 520, height: 'auto', display: 'block' }}
           role="img"
           aria-label="2026 Monthly Rhythm interactive hub overlaying books, mentorship, travel, offline moments, projects, museums, photos, and media"
+          onMouseMove={handleSvgMove}
           onMouseLeave={() => {
             setHoveredMonth(null);
             handleSeriesHover(null);
+            hideTip();
           }}
         >
           {hoveredMonth != null && (
@@ -438,19 +470,6 @@ export function YearPulseChart({
 
           <EmbroideredBaseline x1={PL - 4} x2={W - PR + 4} y={baseY} />
 
-          {/* Background hover columns underneath interactive threads & milestones */}
-          {MONTHS.map((m, i) => (
-            <rect
-              key={`hz-${m}`}
-              x={xAt(i) - colW / 2}
-              y={PT - 6}
-              width={colW}
-              height={ch + 14}
-              fill="transparent"
-              onMouseEnter={() => setHoveredMonth(i)}
-            />
-          ))}
-
           {MILESTONES.map((ms) => {
             const x = xAt(ms.m);
             const dotY = ms.tier === 1 ? PT - 32 : PT - 12;
@@ -459,7 +478,10 @@ export function YearPulseChart({
               <g
                 key={ms.label}
                 style={{ cursor: 'pointer' }}
-                onMouseEnter={() => setHoveredMonth(ms.m)}
+                onMouseEnter={(e) => {
+                  setHoveredMonth(ms.m);
+                  moveTip(e, buildMonthTooltip(ms.m));
+                }}
                 onClick={() => onNavigate(ms.targetView, ms.targetAnchor)}
               >
                 <line x1={x} y1={dotY + 4} x2={x} y2={baseY} stroke="var(--embroidery)" strokeWidth="0.9" opacity="0.22" />
@@ -548,7 +570,7 @@ export function YearPulseChart({
                   const isPeak = s.data[i] === peakVal && peakVal > 0;
                   if (isPeak) {
                     return (
-                      <g key={`${s.key}-${i}`} onMouseEnter={() => setHoveredMonth(i)}>
+                      <g key={`${s.key}-${i}`}>
                         <FlorilegiumFloret
                           cx={px}
                           cy={py}
@@ -561,7 +583,7 @@ export function YearPulseChart({
                   }
                   if (s.data[i] === 0 && !isHov) return null;
                   return (
-                    <g key={`${s.key}-${i}`} onMouseEnter={() => setHoveredMonth(i)}>
+                    <g key={`${s.key}-${i}`}>
                       <BlackworkDiamond
                         cx={px}
                         cy={py}
@@ -577,6 +599,8 @@ export function YearPulseChart({
           })}
         </svg>
       </div>
+
+      <ChartTooltip tip={tip} />
     </section>
   );
 }

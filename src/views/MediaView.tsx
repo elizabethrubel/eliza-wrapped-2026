@@ -6,6 +6,8 @@ import {
   FlorilegiumFloret,
 } from '../components/BlackworkChartPrimitives';
 import { BlackworkDivider, BlackworkPageHeader, BlackworkStar } from '../components/BlackworkOrnaments';
+import { ChartTooltip, InsightHeader } from '../components/ChartTooltip';
+import { useChartTooltip } from '../components/useChartTooltip';
 import type { Wrapped2026Data } from '../types';
 
 interface Props {
@@ -69,6 +71,7 @@ export function MediaView({ data }: Props) {
   const [hoveredCell, setHoveredCell] = useState<{ d: number; h: number; v: number } | null>(null);
   const [quadFilter, setQuadFilter] = useState<string>('all');
   const [hoveredCreator, setHoveredCreator] = useState<string | null>(null);
+  const { tip, showTip, moveTip, hideTip } = useChartTooltip();
 
   const ytHourly = yt?.hourly ?? [];
   const morningCount = ytHourly
@@ -98,7 +101,6 @@ export function MediaView({ data }: Props) {
   const maxInt = yt ? Math.max(...yt.creatorQuadrant.map((c) => c.intentional), 60) : 60;
   const qx = (shortsPct: number) => QPL + (shortsPct / 100) * qInnerW;
   const qy = (intent: number) => QPT + qInnerH - (intent / (maxInt + 6)) * qInnerH;
-  const hoveredCreatorObj = yt?.creatorQuadrant.find((c) => c.channel === hoveredCreator) ?? null;
 
   const totalLoyaltyChannels = yt ? yt.loyaltySpectrum.reduce((a, b) => a + b.channels, 0) : 0;
   const totalLoyaltyPlays = yt ? yt.loyaltySpectrum.reduce((a, b) => a + b.plays, 0) : 0;
@@ -159,31 +161,33 @@ export function MediaView({ data }: Props) {
         <>
           <BlackworkDivider variant="floret" />
 
-          {/* PANEL 1: 5-YEAR TRAJECTORY & MONTHLY COMPARISON */}
+          {/* INSIGHT 1: 5-YEAR TRAJECTORY */}
           <section className="bare-section">
-            <div className="section-bar">
-              <h2 className="block-title">
-                <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                {arcMode === 'yearly'
-                  ? 'YouTube — 5-Year Watch Trajectory'
-                  : arcMode === 'monthly'
-                    ? 'YouTube — 2026 vs. 2025 Monthly Plays'
-                    : 'YouTube — Intentional Deep-Watches (2022–2026)'}
-              </h2>
-              <div className="control-group">
-                {(
-                  [
-                    ['yearly', '5-Year'],
-                    ['intentional', 'Intentional'],
-                    ['monthly', '2026 vs 2025'],
-                  ] as const
-                ).map(([k, lbl]) => (
-                  <button key={k} className={`toggle-btn ${arcMode === k ? 'active' : ''}`} onClick={() => setArcMode(k)}>
-                    {lbl}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <InsightHeader
+              kicker="Insight 1 of 5 · Long-Term Watch Arc"
+              headline={`Intentional deep-watches climbed +${s.yoyIntentionalDeltaPct}% YoY—reaching ${s.intentionalCount.toLocaleString()} across 2026.`}
+              summary={
+                <>
+                  While Shorts inflated total plays to <strong>{s.totalVideosWatched.toLocaleString()}</strong>, long-form intentional watching grew steadily for a fifth straight year. Hover any bar to inspect exact plays and channels.
+                </>
+              }
+              accentColor="var(--chart-gold)"
+              controls={
+                <div className="control-group">
+                  {(
+                    [
+                      ['yearly', '5-Year'],
+                      ['intentional', 'Intentional'],
+                      ['monthly', '2026 vs 2025'],
+                    ] as const
+                  ).map(([k, lbl]) => (
+                    <button key={k} className={`toggle-btn ${arcMode === k ? 'active' : ''}`} onClick={() => setArcMode(k)}>
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              }
+            />
 
             <div style={{ width: '100%', overflowX: 'auto' }}>
               {arcMode !== 'monthly' ? (
@@ -215,10 +219,27 @@ export function MediaView({ data }: Props) {
                           const bw = 62;
                           const x = 54 + idx * slot + (slot - bw) / 2;
                           const yBase = 195;
+                          const payload = {
+                            kicker: 'YouTube Archive',
+                            title: `${yItem.year}${yItem.inProgress ? ' (YTD)' : ''}`,
+                            color: yItem.year === 2026 ? 'var(--chart-gold)' : 'var(--chart-blue)',
+                            lines: [
+                              { label: 'Total plays', value: yItem.total.toLocaleString() },
+                              { label: 'Intentional deep-watches', value: yItem.intentional.toLocaleString(), color: 'var(--chart-blue)' },
+                              { label: 'Shorts swipes', value: `${yItem.rapid.toLocaleString()} (${yItem.rapidPct}%)`, color: 'var(--chart-gold)' },
+                              { label: 'Intentional channels', value: yItem.intentionalChannels.toLocaleString() },
+                            ],
+                          };
                           if (arcMode === 'intentional') {
                             const h = (yItem.intentional / maxVal) * 160;
                             return (
-                              <g key={yItem.year}>
+                              <g
+                                key={yItem.year}
+                                style={{ cursor: 'pointer' }}
+                                onMouseEnter={(e) => showTip(e, payload)}
+                                onMouseMove={(e) => moveTip(e, payload)}
+                                onMouseLeave={hideTip}
+                              >
                                 <rect x={x} y={yBase - h} width={bw} height={h} fill={yItem.year === 2026 ? 'var(--chart-gold)' : 'var(--chart-blue)'} fillOpacity={0.9} />
                                 <rect x={x} y={yBase - h} width={bw} height={h} fill="url(#yt-arc-lattice)" />
                                 <text x={x + bw / 2} y={yBase - h - 7} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink-primary)">
@@ -237,7 +258,13 @@ export function MediaView({ data }: Props) {
                           const rapH = (yItem.rapid / maxVal) * 160;
                           const totH = intH + rapH;
                           return (
-                            <g key={yItem.year}>
+                            <g
+                              key={yItem.year}
+                              style={{ cursor: 'pointer' }}
+                              onMouseEnter={(e) => showTip(e, payload)}
+                              onMouseMove={(e) => moveTip(e, payload)}
+                              onMouseLeave={hideTip}
+                            >
                               <rect x={x} y={yBase - intH} width={bw} height={Math.max(2, intH)} fill="var(--chart-blue)" fillOpacity={0.9} />
                               <rect x={x} y={yBase - totH} width={bw} height={rapH} fill={yItem.year === 2026 ? 'var(--chart-gold)' : 'var(--chart-orange)'} fillOpacity={yItem.year === 2026 ? 0.92 : 0.45} />
                               <rect x={x} y={yBase - totH} width={bw} height={totH} fill="url(#yt-arc-lattice)" />
@@ -283,8 +310,27 @@ export function MediaView({ data }: Props) {
                           const cx = 54 + i * slot + slot / 2;
                           const h25 = (m.prev2025 / maxM) * 160;
                           const h26 = (m.count / maxM) * 160;
+                          const diff = m.count - m.prev2025;
+                          const payload = {
+                            kicker: 'Year-over-Year Monthly Plays',
+                            title: m.month,
+                            color: 'var(--chart-gold)',
+                            lines: [
+                              { label: '2026 plays', value: m.count.toLocaleString(), color: 'var(--chart-gold)' },
+                              { label: '2025 plays', value: m.prev2025.toLocaleString(), color: 'var(--chart-neutral)' },
+                              { label: 'Intentional (2026)', value: m.intentional.toLocaleString(), color: 'var(--chart-blue)' },
+                              { label: 'YoY delta', value: `${diff >= 0 ? '+' : ''}${diff.toLocaleString()}` },
+                            ],
+                          };
                           return (
-                            <g key={m.month}>
+                            <g
+                              key={m.month}
+                              style={{ cursor: 'pointer' }}
+                              onMouseEnter={(e) => showTip(e, payload)}
+                              onMouseMove={(e) => moveTip(e, payload)}
+                              onMouseLeave={hideTip}
+                            >
+                              <rect x={cx - 18} y={30} width={36} height={165} fill="transparent" />
                               <rect x={cx - 16} y={195 - h25} width={14} height={h25} fill="var(--chart-neutral)" fillOpacity={0.78} />
                               <rect x={cx + 2} y={195 - h26} width={14} height={h26} fill="var(--chart-gold)" fillOpacity={0.92} />
                               <rect x={cx + 2} y={195 - h26} width={14} height={h26} fill="url(#yt-mo-stitch)" />
@@ -332,17 +378,18 @@ export function MediaView({ data }: Props) {
 
           <BlackworkDivider variant="band" />
 
-          {/* PANEL 2: TOPIC SPARKLINES */}
+          {/* INSIGHT 2: TOPIC SPARKLINES */}
           <section className="bare-section">
-            <div className="section-bar">
-              <div>
-                <h2 className="block-title">
-                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                  Topic Trends (Jan–Nov)
-                </h2>
-                <p className="block-sub">Click a topic to inspect top channels and searches</p>
-              </div>
-            </div>
+            <InsightHeader
+              kicker="Insight 2 of 5 · Topic Trends"
+              headline="What I watched mirrored real life—craft & sewing in spring, then Odin & flat setup in autumn."
+              summary={
+                <>
+                  Hover any sparkline for top channels and peak volume, or click to pin its full channel &amp; search breakdown below.
+                </>
+              }
+              accentColor="var(--chart-rose)"
+            />
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))', gap: '1.35rem 1.75rem', marginBottom: '1.25rem' }}>
               {topics.map((t) => {
@@ -356,10 +403,25 @@ export function MediaView({ data }: Props) {
                 const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
                 const areaD = `${lineD} L ${pts[pts.length - 1][0].toFixed(1)} ${sh - 5} L ${pts[0][0].toFixed(1)} ${sh - 5} Z`;
                 const peakIdx = vals.indexOf(mx);
+                const payload = {
+                  kicker: 'YouTube Topic Trend',
+                  title: t.label,
+                  subtitle: t.topChannels[0] ? `Top channel: ${t.topChannels[0].channel} (${t.topChannels[0].count})` : undefined,
+                  color: col,
+                  lines: [
+                    { label: 'Total plays', value: t.totalAll.toLocaleString() },
+                    { label: 'Intentional', value: t.totalIntentional.toLocaleString() },
+                    { label: 'Peak month', value: `${t.peakMonth} (${t.peakMonthCount})` },
+                  ],
+                  footer: 'Click to inspect searches & channels',
+                };
                 return (
                   <button
                     key={t.id}
                     onClick={() => setSelectedTopicId(t.id)}
+                    onMouseEnter={(e) => showTip(e, payload)}
+                    onMouseMove={(e) => moveTip(e, payload)}
+                    onMouseLeave={hideTip}
                     style={{
                       textAlign: 'left',
                       padding: '0.2rem 0 0.65rem',
@@ -425,29 +487,28 @@ export function MediaView({ data }: Props) {
 
           <BlackworkDivider variant="lattice" />
 
-          {/* PANEL 3: 7x24 CIRCADIAN HEATMAP */}
+          {/* INSIGHT 3: 7x24 CIRCADIAN HEATMAP */}
           <section className="bare-section">
-            <div className="section-bar">
-              <div>
-                <h2 className="block-title">
-                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                  Day × Hour Watch Rhythm
-                </h2>
-                <p className="block-sub">
-                  {hoveredCell
-                    ? `${yt.heatmap.days[hoveredCell.d]} ${fmtHour(hoveredCell.h)}: ${hoveredCell.v.toLocaleString()} ${heatMode === 'all' ? 'plays' : 'intentional'}`
-                    : `${morningPct}% of plays happen between 7–9 AM · Hover any cell to inspect`}
-                </p>
-              </div>
-              <div className="control-group">
-                <button className={`toggle-btn ${heatMode === 'all' ? 'active' : ''}`} onClick={() => setHeatMode('all')}>
-                  All ({s.totalVideosWatched.toLocaleString()})
-                </button>
-                <button className={`toggle-btn ${heatMode === 'intentional' ? 'active' : ''}`} onClick={() => setHeatMode('intentional')}>
-                  Intentional ({s.intentionalCount.toLocaleString()})
-                </button>
-              </div>
-            </div>
+            <InsightHeader
+              kicker="Insight 3 of 5 · Daily Rhythm"
+              headline={`${morningPct}% of my YouTube watching happens over morning coffee between 7 and 9 AM.`}
+              summary={
+                <>
+                  A remarkably consistent morning ritual—with a smaller secondary pocket around 6–7 PM and near-silence overnight. Hover any cell to inspect exact play counts by day and hour.
+                </>
+              }
+              accentColor="var(--chart-gold)"
+              controls={
+                <div className="control-group">
+                  <button className={`toggle-btn ${heatMode === 'all' ? 'active' : ''}`} onClick={() => setHeatMode('all')}>
+                    All ({s.totalVideosWatched.toLocaleString()})
+                  </button>
+                  <button className={`toggle-btn ${heatMode === 'intentional' ? 'active' : ''}`} onClick={() => setHeatMode('intentional')}>
+                    Intentional ({s.intentionalCount.toLocaleString()})
+                  </button>
+                </div>
+              }
+            />
 
             <div style={{ width: '100%', overflowX: 'auto' }}>
               <svg viewBox="0 0 760 214" style={{ width: '100%', height: 'auto', minWidth: 580, display: 'block' }} role="img" aria-label="7 by 24 YouTube watch heatmap">
@@ -464,6 +525,12 @@ export function MediaView({ data }: Props) {
                     {heatGrid[dIdx].map((val, hIdx) => {
                       const intensity = val / heatMax;
                       const isHov = hoveredCell?.d === dIdx && hoveredCell?.h === hIdx;
+                      const payload = {
+                        kicker: heatMode === 'all' ? 'All Plays' : 'Intentional Watches',
+                        title: `${day} · ${fmtHour(hIdx)}`,
+                        color: heatMode === 'all' ? 'var(--chart-gold)' : 'var(--chart-blue)',
+                        lines: [{ label: 'Plays logged', value: val.toLocaleString() }],
+                      };
                       return (
                         <rect
                           key={hIdx}
@@ -476,8 +543,15 @@ export function MediaView({ data }: Props) {
                           stroke={isHov ? 'var(--ink-primary)' : 'transparent'}
                           strokeWidth="1.4"
                           style={{ cursor: 'pointer' }}
-                          onMouseEnter={() => setHoveredCell({ d: dIdx, h: hIdx, v: val })}
-                          onMouseLeave={() => setHoveredCell(null)}
+                          onMouseEnter={(e) => {
+                            setHoveredCell({ d: dIdx, h: hIdx, v: val });
+                            showTip(e, payload);
+                          }}
+                          onMouseMove={(e) => moveTip(e, payload)}
+                          onMouseLeave={() => {
+                            setHoveredCell(null);
+                            hideTip();
+                          }}
                         />
                       );
                     })}
@@ -489,28 +563,27 @@ export function MediaView({ data }: Props) {
 
           <BlackworkDivider variant="floret" />
 
-          {/* PANEL 4: CREATOR QUADRANT */}
+          {/* INSIGHT 4: CREATOR QUADRANT */}
           <section className="bare-section">
-            <div className="section-bar">
-              <div>
-                <h2 className="block-title">
-                  <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
-                  Creator Quadrant (Top 36)
-                </h2>
-                <p className="block-sub">
-                  {hoveredCreatorObj
-                    ? `${hoveredCreatorObj.channel}: ${hoveredCreatorObj.intentional} intentional · ${hoveredCreatorObj.rapid} Shorts (${hoveredCreatorObj.shortsSharePct}%)`
-                    : 'Diamond size = total plays · Hover marker to inspect'}
-                </p>
-              </div>
-              <div className="control-group">
-                {['all', 'sewing_fashion', 'food_drink', 'history_museums', 'art_diy', 'tech_ux', 'dogs_odin', 'comedy_culture'].map((cat) => (
-                  <button key={cat} className={`toggle-btn ${quadFilter === cat ? 'active' : ''}`} onClick={() => setQuadFilter(cat)}>
-                    {cat === 'all' ? 'All' : TOPIC_LABELS_SHORT[cat]}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <InsightHeader
+              kicker="Insight 4 of 5 · Creator Map"
+              headline="Two distinct YouTube habits: long-form craft & history versus quick-hit Shorts."
+              summary={
+                <>
+                  Top 36 creators mapped by intentional deep-watches (vertical) against Shorts share (horizontal). Diamond size reflects total plays—hover any marker to inspect the creator.
+                </>
+              }
+              accentColor="var(--chart-blue)"
+              controls={
+                <div className="control-group">
+                  {['all', 'sewing_fashion', 'food_drink', 'history_museums', 'art_diy', 'tech_ux', 'dogs_odin', 'comedy_culture'].map((cat) => (
+                    <button key={cat} className={`toggle-btn ${quadFilter === cat ? 'active' : ''}`} onClick={() => setQuadFilter(cat)}>
+                      {cat === 'all' ? 'All' : TOPIC_LABELS_SHORT[cat]}
+                    </button>
+                  ))}
+                </div>
+              }
+            />
 
             <div style={{ width: '100%', overflowX: 'auto' }}>
               <svg viewBox={`0 0 ${QW} ${QH}`} style={{ width: '100%', height: 'auto', minWidth: 580, display: 'block' }} role="img" aria-label="Creator quadrant plotting intentional watches vs Shorts share">
@@ -546,12 +619,29 @@ export function MediaView({ data }: Props) {
                   const col = TOPIC_COLORS[c.topic] ?? 'var(--ink-secondary)';
                   const isHov = hoveredCreator === c.channel;
                   const showLabel = isHov || (match && (quadFilter !== 'all' || LABELLED_CREATORS.has(c.channel)));
+                  const payload = {
+                    kicker: TOPIC_LABELS_SHORT[c.topic] ?? 'Creator',
+                    title: c.channel,
+                    color: col,
+                    lines: [
+                      { label: 'Total plays', value: c.total.toLocaleString() },
+                      { label: 'Intentional watches', value: c.intentional.toLocaleString() },
+                      { label: 'Shorts swipes', value: `${c.rapid.toLocaleString()} (${c.shortsSharePct}%)` },
+                    ],
+                  };
                   return (
                     <g
                       key={c.channel}
                       style={{ cursor: 'pointer', opacity: match ? 1 : 0.12 }}
-                      onMouseEnter={() => setHoveredCreator(c.channel)}
-                      onMouseLeave={() => setHoveredCreator(null)}
+                      onMouseEnter={(e) => {
+                        setHoveredCreator(c.channel);
+                        showTip(e, payload);
+                      }}
+                      onMouseMove={(e) => moveTip(e, payload)}
+                      onMouseLeave={() => {
+                        setHoveredCreator(null);
+                        hideTip();
+                      }}
                     >
                       {isHov ? (
                         <FlorilegiumFloret cx={cx} cy={cy} color="var(--chart-gold)" size={Math.max(8, r * 0.85)} gilded />
@@ -582,23 +672,49 @@ export function MediaView({ data }: Props) {
 
           <BlackworkDivider variant="band" />
 
-          {/* PANEL 5: LOYALTY SPECTRUM + SEARCH THEMES */}
+          {/* INSIGHT 5: LOYALTY SPECTRUM + SEARCH THEMES */}
           <section className="bare-section">
+            <InsightHeader
+              kicker="Insight 5 of 5 · Loyalty & Curiosities"
+              headline={`A tiny circle of favourite creators drove the bulk of plays—alongside ${s.searches2026} deliberate searches.`}
+              summary={
+                <>
+                  Hover any loyalty tier stem to compare its share of channels against its share of total plays.
+                </>
+              }
+              accentColor="var(--chart-green)"
+            />
+
             <div className="two-col" style={{ alignItems: 'start' }}>
               <div>
-                <div className="section-bar">
-                  <h2 className="block-title">
-                    <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+                  <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
+                    <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
                     Channel Loyalty Spectrum
-                  </h2>
+                  </h3>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {yt.loyaltySpectrum.map((b, idx) => {
                     const chPct = (b.channels / Math.max(1, totalLoyaltyChannels)) * 100;
                     const plPct = (b.plays / Math.max(1, totalLoyaltyPlays)) * 100;
                     const col = ['var(--chart-neutral)', 'var(--ink-muted)', 'var(--chart-blue)', 'var(--chart-green)', 'var(--chart-gold)'][idx] ?? 'var(--chart-blue)';
+                    const payload = {
+                      kicker: 'Channel Loyalty Tier',
+                      title: b.tier,
+                      color: col,
+                      lines: [
+                        { label: 'Channels', value: `${b.channels.toLocaleString()} (${chPct.toFixed(1)}%)` },
+                        { label: 'Plays driven', value: `${b.plays.toLocaleString()} (${plPct.toFixed(1)}%)` },
+                      ],
+                    };
                     return (
-                      <div key={b.tier}>
+                      <div
+                        key={b.tier}
+                        style={{ cursor: 'pointer' }}
+                        onMouseEnter={(e) => showTip(e, payload)}
+                        onMouseMove={(e) => moveTip(e, payload)}
+                        onMouseLeave={hideTip}
+                      >
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '0.28rem' }}>
                           <strong>{b.tier}</strong>
                           <span className="mono" style={{ color: 'var(--ink-secondary)' }}>
@@ -615,11 +731,11 @@ export function MediaView({ data }: Props) {
               </div>
 
               <div>
-                <div className="section-bar">
-                  <h2 className="block-title">
-                    <span className="bw-inline-mark"><BlackworkStar size={12} /></span>
+                <div className="section-bar" style={{ marginBottom: '0.75rem' }}>
+                  <h3 className="block-title" style={{ fontSize: '1.05rem' }}>
+                    <span className="bw-inline-mark"><BlackworkStar size={11} /></span>
                     Top Search Themes ({s.searches2026})
-                  </h2>
+                  </h3>
                 </div>
                 <table className="data-table">
                   <thead>
@@ -644,6 +760,8 @@ export function MediaView({ data }: Props) {
           </section>
         </>
       )}
+
+      <ChartTooltip tip={tip} />
     </div>
   );
 }
