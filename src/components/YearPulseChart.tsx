@@ -344,76 +344,35 @@ export function YearPulseChart({
 
       <div
         style={{
-          minHeight: 38,
+          minHeight: 46,
           display: 'flex',
-          flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '0.5rem 0.85rem',
-          paddingBottom: '0.6rem',
+          gap: '0.75rem',
+          paddingBottom: '0.55rem',
           marginBottom: '0.45rem',
           borderBottom: '1px solid var(--border-subtle)',
           fontSize: '0.9rem',
           color: 'var(--ink-secondary)',
         }}
       >
-        {hoveredMonth != null ? (
-          <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-              <strong style={{ color: 'var(--ink-primary)' }}>{MONTHS[hoveredMonth]} 2026</strong>
-              {activeMilestone && (
-                <button
-                  type="button"
-                  className="bare-link"
-                  style={{ background: 'none', border: 'none', padding: 0, fontStyle: 'italic', fontWeight: 500 }}
-                  onClick={() => onNavigate(activeMilestone.targetView, activeMilestone.targetAnchor)}
-                >
-                  {activeMilestone.label} — {activeMilestone.sub} <ArrowUpRight size={12} />
-                </button>
-              )}
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-              {seriesDefs
-                .filter((s) => isStreamVisible(s))
-                .map((s) => (
-                  <button
-                    key={s.key}
-                    type="button"
-                    onClick={() => onNavigate(s.targetView, s.targetAnchor)}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.32rem',
-                      background: 'none',
-                      border: 'none',
-                      padding: 0,
-                      fontSize: 'inherit',
-                      color: 'inherit',
-                    }}
-                    title={`Open ${s.label}`}
-                  >
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        transform: 'rotate(45deg)',
-                        background: s.color,
-                        display: 'inline-block',
-                      }}
-                    />
-                    <span>{s.label}:</span>
-                    <strong style={{ color: 'var(--ink-primary)' }}>{s.format(s.data[hoveredMonth])}</strong>
-                  </button>
-                ))}
-            </div>
-          </>
-        ) : activeChapterInsight ? (
+        {activeChapterInsight ? (
           <span style={{ color: 'var(--ink-primary)', fontStyle: 'italic' }}>
             {activeChapterInsight}
           </span>
+        ) : hoveredMonth != null && activeMilestone ? (
+          <button
+            type="button"
+            className="bare-link"
+            style={{ background: 'none', border: 'none', padding: 0, fontStyle: 'italic', fontWeight: 500 }}
+            onClick={() => onNavigate(activeMilestone.targetView, activeMilestone.targetAnchor)}
+          >
+            <strong>{MONTHS[hoveredMonth]} 2026</strong> — {activeMilestone.label}: {activeMilestone.sub}{' '}
+            <ArrowUpRight size={12} />
+          </button>
         ) : (
           <span style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
-            Hover a chapter on the left or any month below to see how the year unfolded · Click any thread or milestone to open it
+            Hover any month for details, or hover a theme on the left to isolate its thread.
           </span>
         )}
       </div>
